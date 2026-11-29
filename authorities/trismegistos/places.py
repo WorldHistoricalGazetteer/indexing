@@ -21,6 +21,7 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 from processing.helpers import enrich_geometry, write_staged_place_doc
@@ -181,12 +182,102 @@ STATUS_TYPE_MAP: dict[str, str] = {
     "bridge": "bridge",
 }
 
-# Script/language tag for non-Latin name fields
+# Script/language tag for non-Latin name fields. ``greek_unicode`` is the
+# DEFAULT tag only: a value in that field is re-tagged by
+# ``greek_field_lang`` when it is recognisably Latin (place#315).
 NAME_FIELD_LANGS = {
     "greek_unicode": "grc",     # Ancient Greek
     "coptic_unicode": "cop",    # Coptic
     "egyptian_unicode": "egy",  # Ancient Egyptian
 }
+
+# -------------------------------------------------------------------------
+# Lacunae (place#315)
+# -------------------------------------------------------------------------
+# TM records a place whose name is lost in the source as an editorial lacuna
+# (``[ ]``, ``.[ ]``, ``...``, ``[ ]...``) in whichever name fields it fills.
+# Those are not names: indexed, they became toponyms such as ``[ ]@grc`` and
+# ``...@egy``. A value made ONLY of brackets, dots and whitespace is skipped
+# from every name field. A value with any letter or digit is kept, so a
+# partially preserved name (``Ker[ ]is``, ``[ ]polis``) is still a name.
+_LACUNA_CHARS = frozenset("[]⟦⟧⟨⟩().…·?")
+
+
+def is_lacuna(value: str) -> bool:
+    """True if ``value`` is only an editorial lacuna (no recoverable name).
+
+    Brackets, dots (incl. ``…``), uncertainty marks and whitespace only. An
+    empty string is not a lacuna (it is simply absent; callers skip it anyway).
+    """
+    if not value or not value.strip():
+        return False
+    return all(ch in _LACUNA_CHARS or ch.isspace() for ch in value)
+
+
+# -------------------------------------------------------------------------
+# Latin in the Greek field (place#315)
+# -------------------------------------------------------------------------
+# TM's ``greek_unicode`` occasionally holds a LATIN name (tm:66146 "templum
+# Mercurii", tm:66147 "mons Arueri" — Roman Britain, where there is no Greek
+# form), which was blindly tagged ``grc``.
+#
+# Heuristic, deliberately conservative — a value is re-tagged ``la`` only if
+# ALL of these hold:
+#   1. it contains no Greek-script character (Greek and Coptic block
+#      U+0370–U+03FF, Greek Extended U+1F00–U+1FFF). Real Greek in this field
+#      is in Greek script, so it can never be re-tagged;
+#   2. every letter in it is Latin script (so a Coptic/Demotic/other-script
+#      value is never re-tagged);
+#   3. at least one word is in ``_LATIN_PLACE_WORDS``, a closed list of Latin
+#      topographic nouns / prepositions common in Roman place names.
+#
+# Condition 3 is what keeps TRANSLITERATED Greek as ``grc``: "Kome Ibion",
+# "Nesos Ptolemaiou", "Psenarpsenesis topos" contain no listed word, so they
+# keep the default tag. The listed words were chosen because they do not
+# occur as Greek words in transliteration.
+#
+# Limits (known and accepted): a Latin name in the Greek field WITHOUT a
+# listed word (a bare "Londinium", "Mercurii") stays ``grc`` — a miss, not a
+# mis-tag; extend the list rather than loosen the rule. A transliterated-Greek
+# name that happens to contain a listed word (e.g. a hybrid "Ad ...") would be
+# tagged ``la``. Measured against tm_geo.db (64,196 non-ghost records,
+# 2026-11-29): the field holds exactly 2 Latin-script values that are not
+# lacunae, both re-tagged; no transliterated Greek occurs there at all.
+_LATIN_PLACE_WORDS = frozenset({
+    "ad", "aquae", "campus", "canabae", "castellum", "castra", "castrum",
+    "civitas", "collis", "colonia", "fanum", "flumen", "fluvius", "fons",
+    "fontes", "forum", "horrea", "insula", "lacus", "lucus", "mansio",
+    "mons", "montes", "municipium", "mutatio", "oppidum", "pagus", "palus",
+    "pons", "porta", "portus", "praetorium", "promontorium", "promunturium",
+    "ripa", "saltus", "silva", "sinus", "statio", "templum", "turris",
+    "vallis", "via", "vicus", "villa",
+})
+
+
+def _is_greek_char(ch: str) -> bool:
+    cp = ord(ch)
+    return 0x0370 <= cp <= 0x03FF or 0x1F00 <= cp <= 0x1FFF
+
+
+def _is_latin_letter(ch: str) -> bool:
+    return unicodedata.name(ch, "").startswith("LATIN ")
+
+
+def greek_field_lang(name: str) -> str:
+    """Language tag for one name taken from TM's ``greek_unicode`` field.
+
+    ``"la"`` when the value is recognisably Latin (see the heuristic above),
+    otherwise ``"grc"`` (the field's default, unchanged).
+    """
+    if any(_is_greek_char(ch) for ch in name):
+        return "grc"
+    letters = [ch for ch in name if ch.isalpha()]
+    if not letters or not all(_is_latin_letter(ch) for ch in letters):
+        return "grc"
+    words = re.findall(r"[^\W\d_]+", name.lower())
+    if any(w in _LATIN_PLACE_WORDS for w in words):
+        return "la"
+    return "grc"
 
 
 def parse_coordinates(coord_str: str) -> tuple[float, float] | None:
@@ -338,7 +429,15 @@ def build_place_doc(row: dict, relations: list[tuple[str, str]]) -> dict:
     )
 
     def add_toponym(name: str, lang: str = "und"):
-        """Add a toponym if not already seen."""
+        """Add a toponym if not already seen.
+
+        Lacuna-only values are dropped here, so the rule covers every name
+        field (and the title fallback) in one place (place#315). A record
+        whose every name is a lacuna therefore gets NO toponyms: it is a
+        real attested place whose name is lost, findable by id, not by name.
+        """
+        if is_lacuna(name):
+            return
         tid = f"{name}@{lang}"
         if tid not in seen_ids:
             seen_ids.add(tid)
@@ -372,7 +471,10 @@ def build_place_doc(row: dict, relations: list[tuple[str, str]]) -> dict:
         raw = row.get(field, "")
         if raw and raw != "a":  # Some records have placeholder "a"
             for name in parse_name_variants(raw):
-                add_toponym(name, lang)
+                if field == "greek_unicode":
+                    add_toponym(name, greek_field_lang(name))
+                else:
+                    add_toponym(name, lang)
 
     # Ethnicon (inhabitants' name) — useful for search but different kind
     if row["ethnicon"]:
