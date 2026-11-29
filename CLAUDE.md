@@ -444,6 +444,9 @@ for maintainability:
 | `es es-start` / `es-stop` / `es-restart` | ES only |
 | `es kibana-start` / `kibana-stop` / `kibana-restart` | Kibana only |
 | `es gateway-start` / `gateway-stop` / `gateway-restart` | Gateway only |
+
+> **Restart runbook (place#318):** `gateway-restart` pulls as `gazetteer` (read-only deploy key) and prints the running HEAD beside `origin/main`; a WARNING + exit 3 means the pull failed and old code is running. A pull run as `stg135` fails and proves nothing about the restart.
+
 | `es -health` | Production health check (cluster, indices, disk, memory) |
 
 ### Staging ES (Slurm compute node)
