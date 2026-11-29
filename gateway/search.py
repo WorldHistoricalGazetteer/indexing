@@ -480,6 +480,7 @@ async def search(req: SearchRequest):
 
         scope = spatial.build_scope_info(
             region=region, contained_in=req.contained_in, bounds=req.bounds)
+        spatially_scoped = region is not None or bool(req.bounds)
 
         if scope is not None and not scope.applied:
             # FAIL CLOSED. Until 2026-08-31 search answered this case
@@ -579,7 +580,7 @@ async def search(req: SearchRequest):
                                 exclude_prefixes, include_prefixes, match_names)
             else:
                 text_body = build_toponym_query(
-                    req.query, req.mode, size=discovery_window(wildcard_mode, region is not None or bool(req.bounds)),
+                    req.query, req.mode, size=discovery_window(wildcard_mode, spatially_scoped),
                     namespaces=req.namespaces or None
                 )
                 if wildcard_mode:
@@ -653,6 +654,37 @@ async def search(req: SearchRequest):
                 raise
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"Wildcard importance ranking failed (non-fatal): {e}")
+        elif spatially_scoped and place_scores and not pure_spatial:
+            # AREA SCOPE MUST NOT BE APPLIED AFTER THE POOL IS CUT (place#357). `pool_k` below keeps only
+            # the top (offset+size)*4 candidates by discovery score, and the area filter ran on that
+            # slice, so a common substring ('Loh' in Uusimaa: Lohja ranks ~1000th worldwide) lost every
+            # in-area match to out-of-area names with a higher score. Like the wildcard pass above, ask
+            # the places index which of the WHOLE discovery window pass the filters (ids only, no
+            # geometry), keep those, and let the pool cut run on what is left. If the pass fails, fall
+            # back to the old behaviour rather than failing the search.
+            try:
+                window_ids = rank_candidate_ids(place_scores, SCOPED_DISCOVERY_WINDOW)
+                light = build_places_filter(
+                    place_ids=window_ids, ccodes=req.ccodes,
+                    bounds=(req.bounds if region is None else None), region=region,
+                    start_year=req.start_year, end_year=req.end_year, undated=req.undated,
+                    temporal_mode=req.temporal_mode, size=len(window_ids),
+                    exclude_namespaces=req.exclude_namespaces or None, namespaces=req.namespaces,
+                    fclasses=req.fclasses, types=req.types, aat_types=req.aat_types,
+                    geom="none")
+                lresp = await client.post(f"{ES_BACKEND}/{PLACES_INDEX}/_search", json=light,
+                                          auth=auth, headers=ES_HEADERS)
+                lresp.raise_for_status()
+                in_scope = {(lh.get("_source") or {}).get("place_id")
+                            for lh in lresp.json().get("hits", {}).get("hits", [])}
+                place_scores = {pid: sc for pid, sc in place_scores.items() if pid in in_scope}
+                if not place_scores:
+                    return SearchResponse(namespaces_searched=ns_searched, namespaces_excluded=ns_excluded,
+                                          derived_forms=derived_forms, scope=scope)
+            except HTTPException:
+                raise
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"Scoped candidate pre-filter failed (non-fatal): {e}")
         # Deterministic candidate pool for STABLE pagination + correct ranking:
         # take the top-K place_ids BY DISCOVERY SCORE (tiebreak place_id), not an
         # arbitrary doc-order page. This makes a larger offset fetch a consistent

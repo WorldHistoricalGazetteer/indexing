@@ -38,12 +38,18 @@ class _Resp:
 
 
 class _Client:
-    def __init__(self, *a, **k): self.toponym_bodies = []
+    def __init__(self, *a, **k):
+        self.toponym_bodies = []
+        self.places_bodies = []
+        self.toponym_hits = []
     async def __aenter__(self): return self
     async def __aexit__(self, *e): return False
     async def post(self, url, json=None, auth=None, headers=None):
         if "/toponyms" in url:
             self.toponym_bodies.append(json)
+            return _Resp({"hits": {"hits": self.toponym_hits, "total": {"value": len(self.toponym_hits)}}})
+        if "/places" in url:
+            self.places_bodies.append(json)
         return _Resp({"hits": {"hits": [], "total": {"value": 0}}, "aggregations": {}})
 
 
@@ -85,6 +91,35 @@ class TestSearchDiscoverySize(unittest.IsolatedAsyncioTestCase):
         bounds = {"type": "Polygon", "coordinates": [
             [[24.0, 60.0], [25.0, 60.0], [25.0, 61.0], [24.0, 61.0], [24.0, 60.0]]]}
         self.assertEqual(SCOPED_DISCOVERY_WINDOW, await self._size(bounds=bounds))
+
+
+class TestScopedPrefilter(unittest.IsolatedAsyncioTestCase):
+    """place#357: the area filter must see the WHOLE discovery window, not the top-K pool slice."""
+
+    def _hits(self, n):
+        return [{"_score": 100.0 - i * 0.01,
+                 "_source": {"name": f"Loh{i}", "attestations": [f"gn:{i}"]}}
+                for i in range(n)]
+
+    async def _run(self, **kw):
+        client = _Client()
+        client.toponym_hits = self._hits(1000)
+        with mock.patch.object(spatial, "resolve_region",
+                               new=mock.AsyncMock(return_value=_region())), \
+             mock.patch("gateway.search.httpx.AsyncClient",
+                        side_effect=lambda *a, **k: client):
+            await search(SearchRequest(query="Loh", mode="in", size=50, **kw))
+        return client
+
+    async def test_scoped_search_prefilters_the_whole_window_without_geometry(self):
+        client = await self._run(contained_in=["un:fin"])
+        light = [b for b in client.places_bodies if b.get("size", 0) >= 1000]
+        self.assertTrue(light, "no pre-filter request covering the discovery window was sent")
+        self.assertEqual(1000, light[0]["size"])
+
+    async def test_unscoped_search_sends_no_prefilter(self):
+        client = await self._run()
+        self.assertFalse([b for b in client.places_bodies if b.get("size", 0) >= 1000])
 
 
 if __name__ == "__main__":
