@@ -342,6 +342,11 @@ class ResolvedRegion:
     linked_ids: tuple[str, ...] = ()       # co-referents whose polygon was borrowed
     point_ids: tuple[str, ...] = ()        # containers that contributed only a point
     unresolved_ids: tuple[str, ...] = ()   # requested ids with no usable geometry
+    # --- size of the constraint (place#276): "applied" alone cannot tell a parish
+    #     from a country. Filled once when the region is built (and cached with
+    #     it), from data already in hand — never a geom-store or extra ES read.
+    area_km2: Optional[float] = None
+    area_basis: Optional[str] = None       # indexed | h3-cover | h3-disc (see _cells_area_km2)
     # The geom-store generation epoch this region was cached under. The store
     # can change under a running gateway (an overlay written by a dataset job,
     # a compaction replacing index.sqlite); a region whose `union` was loaded
@@ -567,6 +572,8 @@ def region_from_geojson(bounds: dict) -> Optional[ResolvedRegion]:
         union=union,
         prepared=_prep(union),
         source="geojson",
+        area_km2=_cells_area_km2(cover) if union.area > 0 else None,
+        area_basis="h3-cover" if union.area > 0 and cover else None,
         _geom_loaded=True,
     )
     _cache_put(key, region)
@@ -676,6 +683,10 @@ def region_from_circle(lat: float, lng: float, radius_km: float) -> Optional[Res
             [minx, miny], [maxx, miny], [maxx, maxy], [minx, maxy], [minx, miny]]]},
         h3_terms=_es_h3_terms(cover),
         source="h3-disc",
+        # The disc IS the constraint applied (it reaches up to ~1.3 × the radius,
+        # see above), so its own cell area is the honest size to report.
+        area_km2=_cells_area_km2(cover),
+        area_basis="h3-disc",
         # No `union`/`prepared`: an exact test would need a real polygon, and the
         # point of this path is not to build one. `hit_matches` falls back to the
         # fuzzy H3 test, which is what a radial filter wants anyway.
@@ -788,6 +799,10 @@ _CONTAINER_SOURCE = [
     "geometries.repr_point",
     "geometries.has_geom",
     "geometries.geom_class",
+    # Place-level area of the container's own boundary, where its authority
+    # import computed one (ukhc, un, kain_par, vob, nativeland): reported in the
+    # scope as the size of the constraint (place#276). Same request, one more field.
+    "area_km2",
 ]
 
 
@@ -819,6 +834,7 @@ class _ContainerGeoms:
     geom_keys: list[str] = field(default_factory=list)
     area_ids: list[str] = field(default_factory=list)
     point_ids: list[str] = field(default_factory=list)
+    area_km2_by_id: dict[str, float] = field(default_factory=dict)  # indexed area, areal pids
 
 
 def _collect_containers(hits: list[dict]) -> _ContainerGeoms:
@@ -826,6 +842,7 @@ def _collect_containers(hits: list[dict]) -> _ContainerGeoms:
     for h in hits:
         src = h.get("_source", {})
         pid = src.get("place_id")
+        indexed_area = src.get("area_km2")
         for idx, g in enumerate(src.get("geometries", []) or []):
             if not isinstance(g, dict):
                 continue
@@ -849,6 +866,10 @@ def _collect_containers(hits: list[dict]) -> _ContainerGeoms:
                     out.geom_keys.append(geom_store_key(pid, g, idx))
                     if pid not in out.area_ids:
                         out.area_ids.append(pid)
+                    if (isinstance(indexed_area, (int, float))
+                            and not isinstance(indexed_area, bool)
+                            and indexed_area > 0):
+                        out.area_km2_by_id[pid] = float(indexed_area)
                 continue
             # Located, but not an area — it cannot define a region itself. It is
             # still recorded so the endpoint can report which containers were
@@ -863,14 +884,54 @@ def _region_from_area(found: _ContainerGeoms, **provenance) -> Optional[Resolved
     if not cover_by_res:
         return None
     bbox = _bbox_geojson_from_bounds(found.bounds) or _bbox_from_cells(found.cells)
+    if found.area_ids and all(p in found.area_km2_by_id for p in found.area_ids):
+        # Every polygon container carries its indexed area. Summed: containers that
+        # overlap one another are counted twice, which a caller asking for several
+        # containers can see from containers_polygon.
+        area, basis = round(sum(found.area_km2_by_id[p] for p in found.area_ids), 2), "indexed"
+    else:
+        # At least one container (typically a borrowed wd/gn boundary) has no
+        # indexed area: estimate from the H3 cover already in hand rather than
+        # mix indexed and estimated figures, or report a partial sum as a total.
+        area, basis = _cells_area_km2(cover_by_res), "h3-cover"
+        if area is None:
+            basis = None
     return ResolvedRegion(
         cover_by_res=cover_by_res,
         resolutions=tuple(sorted(cover_by_res.keys())),
         bbox_geojson=bbox,
         h3_terms=_es_h3_terms(cover_by_res),
         geom_keys=tuple(found.geom_keys),
+        area_km2=area,
+        area_basis=basis,
         **provenance,
     )
+
+
+def _cells_area_km2(cover_by_res: dict[int, set[str]]) -> Optional[float]:
+    """Area in km² of an H3 cover, counting each patch of ground once.
+
+    A cover may hold a cell AND one of its own ancestors (mixed-resolution covers
+    of overlapping containers); the finer cell is then dropped, since its ground
+    is already inside the coarser one. Cells are those that touch the polygon, so
+    for a polygon cover this is an UPPER BOUND on the polygon's area — close for a
+    large region, generous for one only a few cells across. Pure H3 arithmetic over
+    cells already in memory; no I/O.
+    """
+    if not _H3_AVAILABLE or not cover_by_res:
+        return None
+    resolutions = sorted(cover_by_res)
+    total = 0.0
+    try:
+        for i, res in enumerate(resolutions):
+            coarser = resolutions[:i]
+            for cell in cover_by_res[res]:
+                if any(_h3.cell_to_parent(cell, r) in cover_by_res[r] for r in coarser):
+                    continue
+                total += _h3.cell_area(cell, unit="km^2")
+    except Exception:
+        return None
+    return round(total, 2) if total > 0 else None
 
 
 async def resolve_region(
@@ -1329,6 +1390,31 @@ class ScopeInfo(BaseModel):
                                              # when a polygon container was also given)
     containers_unresolved: list[str] = []  # requested ids with no usable geometry at all
     message: Optional[str] = None
+    # --- size of the constraint (place#276). Additive and optional: None when no
+    #     region was built or its size is unknown. ---
+    container_area_km2: Optional[float] = None
+    #   "indexed"  — sum of the polygon containers' own indexed ``area_km2``
+    #                (overlapping containers counted twice);
+    #   "h3-cover" — area of the region's H3 cover: an upper bound on the polygon
+    #                (used when any container, e.g. a borrowed boundary, has no
+    #                indexed area, and for ``bounds`` GeoJSON);
+    #   "h3-disc"  — area of the H3 disc a radial scope was applied as.
+    container_area_basis: Optional[str] = None
+    container_bbox: Optional[list[float]] = None  # [west, south, east, north] envelope
+                                                  # of the region (H3-derived ones padded)
+
+
+def _bbox_list(bbox_geojson: Optional[dict]) -> Optional[list[float]]:
+    """``[w, s, e, n]`` of a region's envelope polygon, or None if it has none."""
+    try:
+        ring = bbox_geojson["coordinates"][0]
+        xs = [float(pt[0]) for pt in ring]
+        ys = [float(pt[1]) for pt in ring]
+    except Exception:
+        return None
+    if not xs:
+        return None
+    return [round(min(xs), 6), round(min(ys), 6), round(max(xs), 6), round(max(ys), 6)]
 
 
 def scope_message(region: ResolvedRegion) -> Optional[str]:
@@ -1412,6 +1498,9 @@ def build_scope_info(
             containers_approximated=list(region.point_ids),
             containers_unresolved=list(region.unresolved_ids),
             message=scope_message(region),
+            container_area_km2=getattr(region, "area_km2", None),
+            container_area_basis=getattr(region, "area_basis", None),
+            container_bbox=_bbox_list(getattr(region, "bbox_geojson", None)),
         )
 
     if bounds and _has_geometries(bounds):
