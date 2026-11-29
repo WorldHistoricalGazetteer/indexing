@@ -2031,6 +2031,116 @@ def partial_update_es_from_db(
 
 # --- MAIN ---
 
+# ---------------------------------------------------------------------------
+# Free-space assertion (place#255, fix 2)
+# ---------------------------------------------------------------------------
+#
+# On 7 Sep 2026 this stage's DuckDB grew to 198 GB on /vast, the volume reached
+# 98 % and Elasticsearch set read_only_allow_delete on all 22 indices, production
+# included. The CHECKPOINT fix removed that cause; this guard is for the next one.
+#
+# DEFAULT 250 GB, chosen as: the largest file this stage has written (198 GB, the
+# bloated working DB — 121 GB once checkpointed) PLUS Elasticsearch's flood-stage
+# watermark on a shared 1 TB volume (~51.2 GB free). With 250 GB free at a stage
+# boundary, even a repeat of the worst growth on record leaves a co-resident ES
+# above flood stage. It is deliberately BELOW the sbatch template's 300 GB
+# (/scratch) / 400 GB (/ix1) preflight, which is tuned to one known configuration;
+# this floor applies to every invocation, so it is the minimum, not the plan.
+#
+# Measured with shutil.disk_usage on the path that will be written — never `df`
+# on a mount point: `df -h /vast` reports the 61 G ROOT filesystem while
+# statvfs("/vast/ishi") sees the 1 TB quota (place#255, 2026-09-21).
+DEFAULT_MIN_FREE_GB = 250.0
+MIN_FREE_GB_ENV = "REBUILD_MIN_FREE_GB"
+_GB = 1024 ** 3
+
+
+def resolve_min_free_gb(cli_value: Optional[float]) -> float:
+    """``--min-free-gb`` beats ``$REBUILD_MIN_FREE_GB`` beats the default.
+
+    An unparseable or negative value aborts rather than falling back: a guard
+    silently replaced by its default is a guard nobody configured.
+    """
+    if cli_value is not None:
+        value, origin = cli_value, "--min-free-gb"
+    elif os.environ.get(MIN_FREE_GB_ENV, "").strip():
+        raw = os.environ[MIN_FREE_GB_ENV].strip()
+        try:
+            value = float(raw)
+        except ValueError:
+            raise SystemExit(f"ABORT: {MIN_FREE_GB_ENV}={raw!r} is not a number of GB")
+        origin = MIN_FREE_GB_ENV
+    else:
+        return DEFAULT_MIN_FREE_GB
+    if value < 0:
+        raise SystemExit(f"ABORT: {origin}={value} is negative; use 0 to disable the check")
+    return float(value)
+
+
+def _existing_ancestor(path: Path) -> Path:
+    """The path itself, or its nearest existing parent (what will hold it)."""
+    p = Path(path).absolute()
+    while not p.exists() and p != p.parent:
+        p = p.parent
+    return p
+
+
+def assert_free_space(paths, min_free_gb: float, stage: str,
+                      need_bytes: int = 0) -> None:
+    """Abort (SystemExit, non-zero) unless every volume holding ``paths`` has at
+    least ``min_free_gb`` GB free AFTER ``need_bytes`` more are written to it.
+
+    ``min_free_gb == 0`` disables the check entirely (no filesystem call).
+    Volumes are de-duplicated by device so one shared volume is reported once.
+    """
+    if not min_free_gb:
+        return
+    floor = float(min_free_gb) * _GB
+    seen: Set[int] = set()
+    for raw in paths:
+        if raw is None:
+            continue
+        target = _existing_ancestor(Path(raw))
+        try:
+            dev = os.stat(target).st_dev
+        except OSError:
+            dev = None
+        if dev is not None and dev in seen:
+            continue
+        if dev is not None:
+            seen.add(dev)
+        free = shutil.disk_usage(target).free
+        after = free - max(0, int(need_bytes))
+        if after < floor:
+            need_note = (f" after writing {need_bytes / _GB:,.1f} GB more"
+                         if need_bytes else "")
+            msg = (
+                f"ABORT before {stage}: {target} has {free / _GB:,.1f} GB free"
+                f"{need_note}, below the {min_free_gb:g} GB floor "
+                f"(--min-free-gb / ${MIN_FREE_GB_ENV}; 0 disables). This stage "
+                f"writes tens of GB and once took a volume shared with production "
+                f"Elasticsearch to 98 % (place#255). Free space or point "
+                f"--scratch-dir/--db-path/--output-dir at a larger volume."
+            )
+            logger.error(msg)
+            raise SystemExit(msg)
+        logger.info(f"Free space OK before {stage}: {target} {free / _GB:,.1f} GB free"
+                    f" (floor {min_free_gb:g} GB"
+                    + (f", +{need_bytes / _GB:,.1f} GB to write" if need_bytes else "")
+                    + ")")
+
+
+def _copy_need_bytes(src: Path, dst: Path) -> int:
+    """Net bytes a ``shutil.copy2(src, dst)`` adds to dst's volume (an existing
+    dst is truncated, so its size is returned to the volume first)."""
+    size = Path(src).stat().st_size
+    try:
+        size -= Path(dst).stat().st_size
+    except OSError:
+        pass
+    return max(0, size)
+
+
 def _assert_rebuild_target_is_concrete(es, args) -> None:
     """Refuse a full rebuild aimed at an alias — BEFORE the expensive steps run.
 
@@ -2132,8 +2242,14 @@ def main():
     parser.add_argument('--partial-update', action='store_true',
                         help='Perform partial ES update for --languages only (requires --resume and --languages). '
                              'Updates existing ES documents without full index rebuild. Much faster than full rebuild.')
+    parser.add_argument('--min-free-gb', type=float, default=None,
+                        help=f'Abort when any volume this run writes to (scratch, --db-path, '
+                             f'--output-dir) has less than this many GB free, checked before '
+                             f'starting, before STEP 3 and before each copy (place#255). '
+                             f'Default: ${MIN_FREE_GB_ENV} or {DEFAULT_MIN_FREE_GB:g}. 0 disables.')
 
     args = parser.parse_args()
+    min_free_gb = resolve_min_free_gb(args.min_free_gb)
 
     # Force HuggingFace to use local scratch for cache
     if args.scratch_dir:
@@ -2240,6 +2356,13 @@ def main():
     logger.info(f"Using DuckDB database engine")
     logger.info(f"Parallel workers: {args.num_workers}")
 
+    # Pre-flight (place#255): refuse to START on a volume that is already short.
+    # The working DuckDB and JSONL buffer live under the scratch temp dir; the
+    # promoted DuckDB under --db-path; vocab + stats under --output-dir.
+    scratch_root = Path(args.scratch_dir) if args.scratch_dir else Path(tempfile.gettempdir())
+    write_paths = [scratch_root, final_db_path.parent, output_dir]
+    assert_free_space(write_paths, min_free_gb, "STEP 1 (pre-flight)")
+
     with tempfile.TemporaryDirectory(dir=args.scratch_dir) as temp_dir:
         temp_dir_path = Path(temp_dir)
         temp_db_path = temp_dir_path / "toponyms_working.duckdb"
@@ -2249,6 +2372,8 @@ def main():
             if args.resume and final_db_path.exists():
                 logger.info(f"--- RESUMING from {final_db_path} ---")
                 logger.info(f"Copying existing DB to scratch: {temp_db_path}")
+                assert_free_space([temp_dir_path], min_free_gb, "the --resume copy to scratch",
+                                  need_bytes=_copy_need_bytes(final_db_path, temp_db_path))
                 shutil.copy2(final_db_path, temp_db_path)
             else:
                 # STEP 1: EXTRACTION (staged places -> DuckDB)
@@ -2274,6 +2399,9 @@ def main():
                 conn.execute("CHECKPOINT")
                 conn.close()
                 logger.info("--- Promoting database to persistent storage ---")
+                assert_free_space([final_db_path.parent], min_free_gb,
+                                  "promoting the STEP 1 DuckDB",
+                                  need_bytes=_copy_need_bytes(temp_db_path, final_db_path))
                 shutil.copy2(temp_db_path, final_db_path)
 
                 # Record which artefact each namespace contributed. The scan
@@ -2310,6 +2438,11 @@ def main():
             logger.info("=" * 60)
             logger.info("STEP 3: BUFFERING WITH PANPHON (DuckDB -> JSONL)")
             logger.info("=" * 60)
+            # Re-check before the heavy stage: STEP 3 writes the JSONL buffer AND
+            # grows the working DuckDB via the IPA/PanPhon write-back — the growth
+            # that reached 198 GB on 7 Sep 2026. STEP 1 has consumed space since
+            # the pre-flight.
+            assert_free_space(write_paths, min_free_gb, "STEP 3 (IPA/PanPhon write-back)")
 
             # Load precomputed neural phonetics if provided
             precomputed = None
@@ -2344,6 +2477,9 @@ def main():
             conn.close()
 
             logger.info("--- Promoting DuckDB with PanPhon features to persistent storage ---")
+            assert_free_space([final_db_path.parent], min_free_gb,
+                              "promoting the STEP 3 DuckDB",
+                              need_bytes=_copy_need_bytes(temp_db_path, final_db_path))
             shutil.copy2(temp_db_path, final_db_path)
             logger.info(f"DuckDB saved to: {final_db_path}")
 
