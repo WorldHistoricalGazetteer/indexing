@@ -5690,6 +5690,12 @@ seen.contains(newId)                         dedup (legitimate)
 ```
 (plus a `normalized.length() > 200` cap.)
 
+✅ **Resolved 2026-11-29 (branch `fix/places-pipeline-toponym-id`).** The name
+cutting, the `< 2` drop, the 200 truncation and the cut-id dedup are gone:
+`toponym_id` is stored raw and de-duplicated on the raw id. Kept: the malformed-id,
+empty-name and empty-lang drops, plus a Lucene term-length guard (8191 UTF-16
+units). Applies to future writes only — existing generations still hold cut ids.
+
 🛑 **`normalized.length() < 2` is wrong for CJK, and that is a sharper objection
 than "crude".** The 10 tgn places still nameless after the fix include **`麻`** and
 **`多`** — ordinary Chinese names killed by a **character-count** rule. A

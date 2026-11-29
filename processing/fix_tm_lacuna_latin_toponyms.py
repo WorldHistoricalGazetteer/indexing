@@ -29,8 +29,11 @@ Safety:
 * **Refuses on drift.** The plan found live must equal ``EXPECTED_TOPONYMS`` and
   ``EXPECTED_PLACES`` exactly (ids, actions and attestation sets), and every
   checked place's resulting toponym ids must equal what a re-ingest would
-  store: the FIXED extractor's output from ``tm_geo.db`` passed through
-  ``pipeline_normalise_ids`` (a port of the places pipeline's normaliser). Any difference — more, fewer,
+  store: the FIXED extractor's output from ``tm_geo.db`` passed through a port
+  of the places pipeline's toponym processor. Which port is ``--pipeline``:
+  ``legacy`` (default) for a places generation built before the pipeline
+  stopped cutting names (2026-11-29; the generation this was measured
+  against), ``current`` for one built after. Any difference — more, fewer,
   or different — exits 2 having written nothing. Edit the constants only
   after reviewing why the live index differs.
 * **Backup first.** ``--apply`` writes the full ``_source`` (embeddings and
@@ -66,6 +69,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from processing.toponym_forms import (
+    legacy_places_pipeline_ids,
+    places_pipeline_ids,
+)
 from authorities.trismegistos.places import (
     DB_FILE,
     build_place_doc,
@@ -110,13 +117,15 @@ EXPECTED_PLACES: frozenset[str] = frozenset({
     "tm:11433", "tm:11547", "tm:42522", "tm:42654",
     "tm:66146", "tm:66147",
 })
-# NOT in EXPECTED_PLACES, deliberately:
-#   tm:11654 (".[ ]") — its places doc already has NO toponyms: the places
+# NOT in EXPECTED_PLACES, deliberately (as measured on a LEGACY-pipeline
+# places generation; a generation built by the current pipeline keeps raw ids):
+#   tm:11654 (".[ ]") — its places doc already has NO toponyms: the legacy places
 #     pipeline truncated ".[ ]" to "." and dropped it (< 2 chars). Only its
 #     toponyms-index attestations need removing.
 #   tm:9615, tm:9810, tm:58595, tm:58596 — places-index ids such as "...@grc"
-#     are the PIPELINE's truncation of real partial names ("...[ ] κλῆρος"),
-#     not lacunae; the script checks them and leaves them as a re-ingest would.
+#     are the legacy PIPELINE's truncation of real partial names ("...[ ] κλῆρος"),
+#     not lacunae; the script checks them and leaves them as a (legacy-pipeline)
+#     re-ingest would.
 
 # A regexp over name.keyword that over-selects lacuna candidates (every value
 # made only of these characters); ``is_lacuna`` is the actual test.
@@ -212,8 +221,9 @@ def _entry_name(t: dict) -> str:
     """The ORIGINAL name of a places-index toponym entry.
 
     The places index runs the ``extract_namespace`` pipeline, which keeps the
-    source name in ``label`` and TRUNCATES ``toponym_id`` at the first
-    ``(`` / ``[`` / ``{`` / ``,`` / `` - `` / `` / `` past position 0 (and drops
+    source name in ``label``. The LEGACY pipeline (every generation built
+    before 2026-11-29) also TRUNCATED ``toponym_id`` at the first
+    ``(`` / ``[`` / ``{`` / ``,`` / `` - `` / `` / `` past position 0 (and dropped
     ids shorter than 2 chars). So ``toponym_id`` ``...@grc`` may stand for the
     real partial name ``...[..]ωνος`` — decisions must read ``label``.
     """
@@ -221,31 +231,24 @@ def _entry_name(t: dict) -> str:
 
 
 def pipeline_normalise_ids(raw_ids: list[str]) -> list[str]:
-    """Python port of ``schemas/places_pipeline.json``'s toponym normaliser:
-    the ``toponym_id`` list the places index stores for these raw ids."""
-    out, seen = [], set()
-    for tid in raw_ids:
-        at = tid.rfind("@")
-        if at <= 0 or at == len(tid) - 1:
-            continue
-        name, lang = tid[:at], tid[at + 1:]
-        for sep in ("(", "[", "{", ","):
-            i = name.find(sep)
-            if i > 0:
-                name = name[:i]
-        for sep in (" - ", " / "):
-            i = name.find(sep)
-            if i > 0:
-                name = name[:i]
-        name = name.strip()
-        if len(name) < 2:
-            continue
-        name = name[:200].strip()
-        nid = f"{name}@{lang}"
-        if nid not in seen:
-            seen.add(nid)
-            out.append(nid)
-    return out
+    """Python port of the CURRENT ``schemas/places_pipeline.json`` toponym
+    processor: the ``toponym_id`` list the places index stores for these raw
+    ids (the raw ids, minus malformed/oversize entries and exact duplicates).
+    See ``processing.toponym_forms``."""
+    return places_pipeline_ids(raw_ids)
+
+
+def legacy_pipeline_normalise_ids(raw_ids: list[str]) -> list[str]:
+    """Python port of the LEGACY places pipeline (cut at ``(``/``[``/``{``/``,``
+    /`` - ``/`` / ``, drop < 2 chars, de-dupe on the cut id): what every places
+    generation built before 2026-11-29 holds, including the one this script's
+    constants were measured against."""
+    return legacy_places_pipeline_ids(raw_ids)
+
+
+#: ``--pipeline`` choices: which port describes the live places generation.
+PIPELINE_PORTS = {"legacy": legacy_pipeline_normalise_ids,
+                  "current": pipeline_normalise_ids}
 
 
 def plan_places(place_hits: dict[str, dict], topo_plan: dict) -> dict:
@@ -298,14 +301,19 @@ def check_against_expected(topo_plan: dict, places_plan: dict,
                            final_ids: dict[str, list[str]],
                            extractor_ids: dict[str, list[str]],
                            expected_toponyms=EXPECTED_TOPONYMS,
-                           expected_places=EXPECTED_PLACES) -> list[str]:
+                           expected_places=EXPECTED_PLACES,
+                           normalise=legacy_pipeline_normalise_ids) -> list[str]:
     """Every reason to refuse. Empty list = the plan is exactly the reviewed one.
 
     ``final_ids``: every CHECKED place (those the toponym plan attests plus any
     tm place found carrying a lacuna-shaped nested id) → its ids after the
     plan. ``extractor_ids``: the FIXED extractor's raw ids for those places;
     each place must end up exactly where a re-ingest would put it, i.e. equal
-    to ``pipeline_normalise_ids(extractor)``.
+    to ``normalise(extractor)``. ``normalise`` must be the port of the pipeline
+    that BUILT the live places generation (``legacy_pipeline_normalise_ids``
+    for the one the constants were measured on); comparing a legacy-built
+    index against the current port refuses on every cut id (``...@grc`` vs
+    ``...[..]ωνος@grc``), which is the generations differing, not this fix.
     """
     problems: list[str] = []
     got = {tid: (p["action"], p["tm"]) for tid, p in topo_plan.items()}
@@ -326,7 +334,7 @@ def check_against_expected(topo_plan: dict, places_plan: dict,
         if raw is None:
             problems.append(f"place {pid}: not produced by the extractor from tm_geo.db")
             continue
-        want = pipeline_normalise_ids(raw)
+        want = normalise(raw)
         if sorted(ids) != sorted(want):
             problems.append(f"place {pid}: after plan {sorted(ids)} != re-ingest "
                             f"{sorted(want)} (fixed extractor + places pipeline)")
@@ -439,7 +447,7 @@ def read_live(es) -> dict:
 
     # Places: those the toponym plan names, PLUS any tm place whose own nested
     # toponyms look like a lacuna by label (the source name) or by toponym_id
-    # (which the places pipeline truncates) — so a places/toponyms index
+    # (which the legacy places pipeline truncated) — so a places/toponyms index
     # disagreement is checked against the extractor rather than missed.
     pids = {pid for p in topo_plan.values() for pid in p["tm"]}
     nested = _search_all(es, places_index, {"bool": {
@@ -563,6 +571,9 @@ def main(argv=None) -> int:
     ap.add_argument("--apply", action="store_true", help="WRITE the changes (default: dry run)")
     ap.add_argument("--backup-dir", type=Path, help="required with --apply")
     ap.add_argument("--restore", type=Path, help="restore from a backup written by --apply")
+    ap.add_argument("--pipeline", choices=sorted(PIPELINE_PORTS), default="legacy",
+                    help="which places-pipeline port built the LIVE places generation "
+                         "(default legacy: built before 2026-11-29, ids cut at '(' ',' ...)")
     args = ap.parse_args(argv)
 
     es = _es_client(args.es_host)
@@ -576,7 +587,8 @@ def main(argv=None) -> int:
     attested = {pid for p in live["topo_plan"].values() for pid in p["tm"]}
     extractor = extractor_toponym_ids(set(live["final_ids"]) | attested)
     problems = check_against_expected(live["topo_plan"], live["places_plan"],
-                                      live["final_ids"], extractor)
+                                      live["final_ids"], extractor,
+                                      normalise=PIPELINE_PORTS[args.pipeline])
     if problems:
         print("\nREFUSING — the live plan is not the reviewed one:")
         for p in problems:

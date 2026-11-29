@@ -71,6 +71,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from processing.toponym_forms import legacy_cut_name, utf16_len
+
 OUT = Path(__file__).with_name("name_variants.json")
 
 HCS_PDF = "https://historiccountiestrust.co.uk/Historic_Counties_Standard.pdf"
@@ -410,6 +412,14 @@ def build(es_host: str | None, es_password: str | None) -> dict:
 
         for tid in geonames.get(code, {}).get("toponyms", []):
             label, _, lang = tid.rpartition("@")
+            # name_variants.json was built from LEGACY places ids, which the
+            # pipeline had cut at the first "(" / "," / " - " ... and dropped
+            # under 2 chars. The current pipeline stores the raw id; reproduce
+            # the cut here so a rebuild yields the same variants rather than
+            # "Suffolk (county)"-style forms. (No-op on a legacy-built index.)
+            label = legacy_cut_name(label)
+            if utf16_len(label) < 2:
+                continue
             add(label, lang or "und", "geonames")
         wd = wikidata.get(code, {})
         for alias in wd.get("aliases", []):

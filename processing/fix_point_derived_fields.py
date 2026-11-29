@@ -39,9 +39,10 @@ Two phases, run separately so the result can be verified between them::
 
 ``apply`` uses scripted ``_bulk``, never ``_update_by_query``: the places index
 carries the ``extract_namespace`` default_pipeline, which update-by-query
-re-runs, and its toponym processor rewrites ``label`` from the already
-normalised ``toponym_id`` — silently truncating any label with a parenthesis or
-comma. Verified against prod 2026-07-23. Only the missing fields are written; a
+re-runs, and its toponym processor rewrites ``label`` from ``toponym_id`` —
+on any doc written by the legacy (pre-2026-11-29) pipeline that id is already
+CUT, so the label would be silently truncated at a parenthesis or comma.
+Verified against prod 2026-07-23. Only the missing fields are written; a
 field the doc already has is left alone, so the patch is idempotent.
 """
 

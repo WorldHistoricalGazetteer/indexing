@@ -53,6 +53,11 @@ import sys
 import urllib.request
 from pathlib import Path
 
+try:
+    from processing.toponym_forms import legacy_cut_name
+except ImportError:  # run as a script from processing/
+    from toponym_forms import legacy_cut_name
+
 REPO = Path(__file__).resolve().parent.parent
 UKHC_VARIANTS = REPO / "authorities" / "ukhc" / "name_variants.json"
 DEFAULT_OUT = REPO / "gateway" / "data" / "place_qualifiers.json"
@@ -98,6 +103,14 @@ def _country_names(es_host: str, password: str) -> list[str]:
             label = (t.get("toponym_id") or "").rpartition("@")[0]
             if label:
                 names.append(label)
+                # The legacy places pipeline stored the CUT name as the id
+                # ("Iran (Islamic Republic of)" -> "Iran"), and the short form
+                # is the qualifier people actually write. The current pipeline
+                # keeps the raw id, so make the cut here, at read time — on a
+                # legacy-built index this is a no-op duplicate.
+                cut = legacy_cut_name(label)
+                if cut and cut != label:
+                    names.append(cut)
     print(f"  un: {len(hits)} country docs → {len(names)} name forms", file=sys.stderr)
     return names
 

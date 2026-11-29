@@ -27,9 +27,10 @@ Two phases, run separately so the result can be verified between them::
 
 **``apply`` uses scripted ``_bulk`` updates, never ``_update_by_query``.** The
 places index carries the ``extract_namespace`` default_pipeline, and
-``_update_by_query`` re-runs it: its toponym-normalisation processor rewrites
-``label`` from the (already normalised) ``toponym_id``, so any label carrying a
-parenthesis/bracket/comma would be silently truncated. Bulk *update* ops do not
+``_update_by_query`` re-runs it: its toponym processor rewrites ``label`` from
+``toponym_id``, which on docs written by the legacy (pre-2026-11-29) pipeline is
+already CUT, so any label carrying a parenthesis/bracket/comma would be
+silently truncated. Bulk *update* ops do not
 run the pipeline — both behaviours verified against prod on 2026-07-23.
 
 Scanning is resumable (per-slice cursor) and ``apply`` is idempotent, so either

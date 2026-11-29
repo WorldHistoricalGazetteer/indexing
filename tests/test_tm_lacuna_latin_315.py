@@ -214,25 +214,35 @@ def _live_places():
 
 
 def _as_indexed(raw_ids):
-    """What the places pipeline stores: label = source name, id normalised."""
+    """What the LEGACY places pipeline stored (the live generation measured
+    2026-11-29): label = source name, id cut."""
     out = []
     for raw in raw_ids:
-        norm = fix.pipeline_normalise_ids([raw])
+        norm = fix.legacy_pipeline_normalise_ids([raw])
         if norm and norm[0] not in [t["toponym_id"] for t in out]:
             out.append({"toponym_id": norm[0], "label": raw.rsplit("@", 1)[0]})
     return out
 
 
 class PipelineNormalise(unittest.TestCase):
-    """The port must agree with what the live places index holds (2026-11-29)."""
+    """The LEGACY port must agree with what the live places index holds
+    (2026-11-29, built before the pipeline stopped cutting names)."""
 
-    def test_matches_live_examples(self):
-        self.assertEqual(fix.pipeline_normalise_ids(["...[..]ωνος@grc"]), ["...@grc"])
-        self.assertEqual(fix.pipeline_normalise_ids(["..[ ] ἐποίκιον@grc"]), ["..@grc"])
-        self.assertEqual(fix.pipeline_normalise_ids([".[ ]@grc"]), [])     # "." < 2 chars
-        self.assertEqual(fix.pipeline_normalise_ids(["[ ]@grc"]), ["[ ]@grc"])  # '[' at 0 kept
-        self.assertEqual(fix.pipeline_normalise_ids(["Kynoura@und", "Kynoura@und"]),
-                         ["Kynoura@und"])
+    def test_legacy_matches_live_examples(self):
+        f = fix.legacy_pipeline_normalise_ids
+        self.assertEqual(f(["...[..]ωνος@grc"]), ["...@grc"])
+        self.assertEqual(f(["..[ ] ἐποίκιον@grc"]), ["..@grc"])
+        self.assertEqual(f([".[ ]@grc"]), [])     # "." < 2 chars
+        self.assertEqual(f(["[ ]@grc"]), ["[ ]@grc"])  # '[' at 0 kept
+        self.assertEqual(f(["Kynoura@und", "Kynoura@und"]), ["Kynoura@und"])
+
+    def test_current_port_keeps_raw_ids(self):
+        """``pipeline_normalise_ids`` mirrors the CURRENT schemas/places_pipeline.json."""
+        f = fix.pipeline_normalise_ids
+        self.assertEqual(f(["...[..]ωνος@grc"]), ["...[..]ωνος@grc"])
+        self.assertEqual(f([".[ ]@grc"]), [".[ ]@grc"])
+        self.assertEqual(f(["Kynoura@und", "Kynoura@und"]), ["Kynoura@und"])
+        self.assertEqual(f(["Kynoura@", "@grc"]), [])
 
 
 class FixScriptPlan(unittest.TestCase):
@@ -255,6 +265,15 @@ class FixScriptPlan(unittest.TestCase):
     def test_live_state_yields_exactly_the_reviewed_plan(self):
         tp, pp = self._plan()
         self.assertEqual(self._check(tp, pp), [])
+
+    def test_wrong_pipeline_port_refuses(self):
+        """The live (legacy-built) generation checked against the CURRENT port
+        refuses on the cut id of tm:58595 — so ``--pipeline`` is load-bearing."""
+        tp, pp = self._plan()
+        problems = fix.check_against_expected(tp, pp, self.final, self.extractor,
+                                              normalise=fix.pipeline_normalise_ids)
+        self.assertTrue(any("tm:58595" in p for p in problems), problems)
+        self.assertIs(fix.PIPELINE_PORTS["legacy"], fix.legacy_pipeline_normalise_ids)
         self.assertNotIn("tm:11654", pp)            # pipeline already dropped ".[ ]"
         self.assertEqual(self.places["tm:11654"]["_source"]["toponyms"], [])
         self.assertNotIn("tm:58595", pp)            # "...@grc" is a truncated real name

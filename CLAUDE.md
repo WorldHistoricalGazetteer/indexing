@@ -894,7 +894,13 @@ rebuild — e.g. `ukhc` (UK Historic Counties), added 2026-05-27. **Order matter
 
 Notes: the prod `places` index references the `extract_namespace` ingest pipeline
 — recreate it from `schemas/places_pipeline.json` if a snapshot-restore dropped
-it (otherwise writes 400). Secrets (`WHG_API_TOKEN`, `TILESERVER_SSH_KEY`) live in
+it (otherwise writes 400). It keeps nested `toponyms[].toponym_id` **raw**
+(`name@lang` as written; dropped only if malformed, oversize or an exact
+duplicate). Generations built before 2026-11-29 hold CUT ids (`Westerly, RI@en`
+→ `Westerly@en`, single-character names dropped) — see
+`schemas/field-notes.md` and `processing/toponym_forms.py`. Full `index` writes
+and `_update_by_query` run it; partial `_bulk` updates do NOT (an upsert's
+insert branch does — verified on ES 9.1.5). Secrets (`WHG_API_TOKEN`, `TILESERVER_SSH_KEY`) live in
 the gitignored **`.env.local`**, never the tracked `.env`.
 
 ---
