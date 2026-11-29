@@ -33,7 +33,9 @@ Example (ns=ofs, the 2026-06-05 incremental add):
     # 3. on pitt (writes prod)
     python -m phonetics.inference.backfill_embeddings index \
         --es-host http://localhost:9201 \
-        --in /vast/ishi/staged/ofs/backfill/embeddings.jsonl --embedding-version 7
+        --in /vast/ishi/staged/ofs/backfill/embeddings.jsonl --embedding-version <N>
+    #   (<N> is checked against the index's prevailing embedding_version and refused if
+    #    it differs; --embedding-version may be omitted to use the index's own)
 """
 from __future__ import annotations
 
@@ -188,10 +190,16 @@ def cmd_compute(args) -> None:
 # Phase: index  (PITT — writes prod ES)
 # ---------------------------------------------------------------------------
 
+from processing.embedding_version import (  # noqa: E402  torch-free, so it is unit-testable
+    prevailing_embedding_version, resolve_embedding_version)
+
+
 def cmd_index(args) -> None:
     from elasticsearch import helpers as es_helpers
 
     es = _es_client(args.es_host, args.es_password_file)
+    args.embedding_version = resolve_embedding_version(
+        args.embedding_version, es, args.index, getattr(args, "allow_version_change", False))
     now = datetime.now(timezone.utc).isoformat()
 
     def to_action(rec):
@@ -267,8 +275,13 @@ def main() -> None:
     pi.add_argument("--es-password-file", default=DEFAULT_ES_PASSWORD_FILE)
     pi.add_argument("--index", default="toponyms")
     pi.add_argument("--in", dest="inp", required=True)
-    pi.add_argument("--embedding-version", type=int, required=True,
-                    help="MUST match the index's prevailing version (currently 7)")
+    pi.add_argument("--embedding-version", type=int, default=None,
+                    help="Version to stamp. Checked against the index's prevailing "
+                         "embedding_version, read from the index, and refused if it differs "
+                         "(see --allow-version-change). Omit to use the index's own.")
+    pi.add_argument("--allow-version-change", action="store_true",
+                    help="Permit --embedding-version to differ from the index's prevailing "
+                         "version (a deliberate migration to a new generation only)")
     pi.add_argument("--batch-size", type=int, default=2000)
     pi.add_argument("--throttle", type=float, default=0.0, metavar="SECONDS",
                     help="Sleep this long between bulk chunks to pace prod ES "
