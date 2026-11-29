@@ -458,12 +458,16 @@ def build_toponym_text_clause(query: str, mode: str) -> dict:
     plus its variants) can be OR-ed into a single discovery request.
     """
     if mode == "exact":
-        text_query = {"term": {"name.keyword": query}}
+        # Case-insensitive (place#358): ``name.keyword`` has no normalizer, so
+        # 'lidgate' never matched 'Lidgate'. ``name.raw`` is keyword +
+        # lowercase_normalizer, so lowercase the value to match what is indexed.
+        # Whitespace/diacritics are NOT folded (same strictness as before).
+        text_query = {"term": {"name.raw": query.lower()}}
     elif mode == "starts":
         text_query = {
             "bool": {
                 "should": [
-                    {"prefix": {"name.keyword": {"value": query.lower()}}},
+                    {"prefix": {"name.raw": {"value": query.lower()}}},
                     {"match": {"name.prefix": {"query": query}}},
                 ]
             }

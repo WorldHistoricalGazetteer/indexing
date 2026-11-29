@@ -69,6 +69,21 @@ logger = logging.getLogger("gateway.search")
 #: Discovery window for `mode: "wildcard"`: toponym documents fetched (constant-score, then re-scored here).
 WILDCARD_WINDOW = 2000
 
+#: Toponym discovery window for non-phonetic modes when NO spatial scope is given.
+DISCOVERY_WINDOW = 200
+#: ... and when a region / bounds scope IS given (place#357). Scope is applied
+#: only AFTER discovery (Step 2), so a common substring ('Loh') fills a 200-wide
+#: global window with out-of-area names and the in-area ones never reach Step 2.
+#: Widened, not unbounded: well under ES max_result_window (10000).
+SCOPED_DISCOVERY_WINDOW = 5000
+
+
+def discovery_window(wildcard_mode: bool, spatially_scoped: bool) -> int:
+    """Size of the toponym discovery request for the lexical (non-phonetic) modes."""
+    if wildcard_mode:
+        return WILDCARD_WINDOW
+    return SCOPED_DISCOVERY_WINDOW if spatially_scoped else DISCOVERY_WINDOW
+
 router = APIRouter(prefix="/api", tags=["Search"])
 
 # The AAT hierarchy index (alias). Holds one doc per AAT concept with `aat_id`
@@ -564,7 +579,7 @@ async def search(req: SearchRequest):
                                 exclude_prefixes, include_prefixes, match_names)
             else:
                 text_body = build_toponym_query(
-                    req.query, req.mode, size=(WILDCARD_WINDOW if wildcard_mode else 200),
+                    req.query, req.mode, size=discovery_window(wildcard_mode, region is not None or bool(req.bounds)),
                     namespaces=req.namespaces or None
                 )
                 if wildcard_mode:
