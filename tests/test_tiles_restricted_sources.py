@@ -19,10 +19,18 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import mock
 
+from shapely.geometry import Point, mapping, shape
+
 from gateway import geometry as gateway_geometry
 from processing import generate_tiles as gt
 from processing import verify_tileset_channels as gt_verify
-from processing.settings import AUTHORITIES, non_redistributable_namespaces
+from processing.settings import (
+    AUTHORITIES,
+    RESTRICTED_FOOTPRINT_H3_RES,
+    RESTRICTED_FOOTPRINT_H3_RES_MAX,
+    non_redistributable_namespaces,
+    restricted_footprint_resolution,
+)
 from processing.tilegen_bands import Band
 from tests._sandbox import assert_sandboxed
 from tests.test_tile_channels import _FakeReader, _hybrid_docs, _write_docs
@@ -103,6 +111,8 @@ class Streaming(unittest.TestCase):
                 self.assertEqual(types, {"Point"}, ch)
             (extent,) = _lines(stream.paths[gt.CHANNEL_EXTENT])
             self.assertNotIn("place_id", extent["properties"])
+            self.assertEqual(stream.as_ledger()["footprint_h3_res"],
+                             [restricted_footprint_resolution(RESTRICTED)])
             self.assertEqual(stream.as_ledger()["withheld_shapes"], 3)
 
     def test_footprint_switch_drops_the_extent(self):
@@ -140,6 +150,82 @@ class Streaming(unittest.TestCase):
             self.assertTrue(plan[gt.CHANNEL_LABELS]["required"])
 
 
+def _gj_polygon(*rings) -> dict:
+    return {"type": "Polygon", "coordinates": [list(map(list, r)) for r in rings]}
+
+
+def _ring(x0, y0, x1, y1) -> list:
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
+
+
+def _polys(geom) -> list:
+    return list(getattr(geom, "geoms", [geom]))
+
+
+class CoarseFootprint(unittest.TestCase):
+    def _cover(self, geometries, res=RESTRICTED_FOOTPRINT_H3_RES):
+        cells: set = set()
+        for g in geometries:
+            self.assertTrue(gt._accumulate_coarse_cover(g, res, cells))
+        feature = gt._coverage_feature([], RESTRICTED, cells)
+        return shape(feature["geometry"]), cells
+
+    def test_resolution_comes_from_settings_and_is_capped(self):
+        rows = [{"namespace": "a"}, {"namespace": "b", "footprint_h3_res": 2},
+                {"namespace": "c", "footprint_h3_res": 9}]
+        self.assertEqual(restricted_footprint_resolution("a", rows),
+                         RESTRICTED_FOOTPRINT_H3_RES)
+        self.assertEqual(restricted_footprint_resolution("b", rows), 2)
+        self.assertEqual(restricted_footprint_resolution("c", rows),
+                         RESTRICTED_FOOTPRINT_H3_RES_MAX)
+
+    def test_parcels_with_gaps_leave_no_ring_or_slivers(self):
+        # A grid of 0.1 degree parcels separated by gaps, with one parcel missing.
+        parcels = [_gj_polygon(_ring(-3 + i * 0.11, 51 + j * 0.11,
+                                     -2.9 + i * 0.11, 51.1 + j * 0.11))
+                   for i in range(20) for j in range(20) if (i, j) != (10, 10)]
+        geom, _ = self._cover(parcels)
+        self.assertEqual(sum(len(p.interiors) for p in _polys(geom)), 0)
+        self.assertLess(sum(len(p.exterior.coords) for p in _polys(geom)), 60)
+
+    def test_a_hole_in_a_large_shape_is_filled(self):
+        ring_shaped = _gj_polygon(_ring(0, 40, 8, 48), _ring(2, 42, 6, 46)[::-1])
+        geom, _ = self._cover([ring_shaped])
+        self.assertEqual(sum(len(p.interiors) for p in _polys(geom)), 0)
+        self.assertTrue(geom.contains(Point(4, 44)))
+
+    def test_the_edge_covers_but_does_not_follow_the_source(self):
+        source = shape(_gj_polygon(_ring(-3.0, 51.0, -1.0, 53.0)))
+        geom, _ = self._cover([mapping(source)])
+        self.assertTrue(geom.buffer(1e-6).contains(source))
+        # Under 10% of the source's outline lies within 0.02 degrees of the cover's.
+        near = source.boundary.intersection(geom.boundary.buffer(0.02))
+        self.assertLess(near.length / source.boundary.length, 0.1)
+
+    def test_a_tiny_shape_becomes_a_whole_cell(self):
+        geom, cells = self._cover([_gj_polygon(_ring(10, 50, 10.001, 50.001))])
+        self.assertGreaterEqual(len(cells), 1)
+        self.assertGreater(geom.area, 0.2)
+
+    def test_antimeridian_cells_stay_in_range_and_do_not_wrap_the_world(self):
+        geom, _ = self._cover([_gj_polygon(_ring(179.5, 51, 180, 52)),
+                               _gj_polygon(_ring(-180, 51, -179.5, 52))])
+        minx, _, maxx, _ = geom.bounds
+        self.assertGreaterEqual(minx, -180.001)
+        self.assertLessEqual(maxx, 180.001)
+        self.assertTrue(all(p.bounds[2] - p.bounds[0] < 10 for p in _polys(geom)))
+
+    def test_open_polygons_keep_their_detail_beside_the_cover(self):
+        sink: list = []
+        detailed = _gj_polygon(_ring(40, 10, 40.5, 10.5))
+        gt._accumulate_coverage(detailed, sink)
+        cells: set = set()
+        gt._accumulate_coarse_cover(_gj_polygon(_ring(0, 40, 1, 41)), 3, cells)
+        geom = shape(gt._coverage_feature(sink, OPEN, cells)["geometry"])
+        self.assertTrue(any(p.equals_exact(shape(detailed), 1e-6)
+                            or p.equals(shape(detailed)) for p in _polys(geom)))
+
+
 def _mbtiles(path: Path, z: int, features: list[dict]) -> Path:
     blob = mapbox_vector_tile.encode([{"name": path.stem, "features": features}])
     con = sqlite3.connect(path)
@@ -156,6 +242,8 @@ def _feature(wkt: str, **props) -> dict:
 
 
 _POLY = "POLYGON ((1 1, 100 1, 100 100, 1 100, 1 1))"
+_HOLED = ("POLYGON ((1 1, 1000 1, 1000 1000, 1 1000, 1 1), "
+          "(100 100, 100 200, 200 200, 200 100, 100 100))")
 
 
 @unittest.skipUnless(_HAVE_MVT, "needs mapbox_vector_tile")
@@ -186,6 +274,10 @@ class BuiltFileCheck(unittest.TestCase):
         self.assertTrue(self._check(gt._COVERAGE_MAXZOOM + 1, cov))
         with mock.patch.object(gt, "RESTRICTED_EXTENT_FOOTPRINT", False):
             self.assertTrue(self._check(3, cov))
+
+    def test_a_detailed_footprint_with_rings_is_refused(self):
+        out = self._check(5, [_feature(_HOLED, coverage=1, namespace=RESTRICTED)])
+        self.assertTrue(out and "interior ring" in out[0], out)
 
     def test_open_bucket_is_not_decoded(self):
         self.assertEqual(self._check(9, [_feature(_POLY, namespace=OPEN)], OPEN), [])

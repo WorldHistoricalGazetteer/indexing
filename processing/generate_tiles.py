@@ -74,6 +74,7 @@ from processing.settings import (
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
     STAGED_RUNS_DIR,
     non_redistributable_namespaces,
+    restricted_footprint_resolution,
 )
 
 
@@ -191,9 +192,12 @@ CHANNELS: tuple[str, ...] = (CHANNEL_POINTS, CHANNEL_SHAPES, CHANNEL_EXTENT,
 # checked again on the built file before any push
 # (``restricted_outline_violations``).
 #
-# The one outline-derived thing still emitted is the dissolved z0-7 extent
-# footprint (``coverage: 1``, no place_id, no names). Whether the licences
-# permit it is an open licensing question; set this False to drop it.
+# The one outline-derived thing still emitted is the z0-7 extent footprint
+# (``coverage: 1``, no place_id, no names). A restricted shape never enters the
+# ordinary dissolve (which leaves slivers along shared borders and traces the
+# outer edge): it only marks the whole H3 cells it touches, at
+# ``restricted_footprint_resolution``, and those are drawn with no interior
+# rings. Set this False to give restricted sources no footprint at all.
 RESTRICTED_EXTENT_FOOTPRINT = True
 
 # Opt-in tippecanoe ``--drop-rate`` for the clustered points channel (e.g.
@@ -1691,6 +1695,17 @@ _POLYGON_TYPES = frozenset(("Polygon", "MultiPolygon"))
 _LINE_TYPES = frozenset(("LineString", "MultiLineString"))
 
 
+def _restricted_source(doc: dict[str, Any], namespace: str) -> str | None:
+    """The non-redistributable namespace whose terms cover this record's shape."""
+    restricted = non_redistributable_namespaces()
+    if namespace in restricted:
+        return namespace
+    geoms = doc.get("geometries") or []
+    first = geoms[0] if geoms else None
+    lender = first.get("source") if isinstance(first, dict) else None
+    return lender if lender in restricted else None
+
+
 def _outline_restricted(doc: dict[str, Any], namespace: str) -> bool:
     """True when this record's polygon/line may not be put in a tileset.
 
@@ -1698,15 +1713,92 @@ def _outline_restricted(doc: dict[str, Any], namespace: str) -> bool:
     it carries was lent by one that is (``geometries[0].source``: alcedo from
     hgis, a contributed record's adopted location).
     """
-    restricted = non_redistributable_namespaces()
-    if namespace in restricted:
-        return True
-    geoms = doc.get("geometries") or []
-    first = geoms[0] if geoms else None
-    return isinstance(first, dict) and first.get("source") in restricted
+    return _restricted_source(doc, namespace) is not None
+
+
+def _accumulate_coarse_cover(geom_json, resolution: int, cells: set) -> bool:
+    """Add to ``cells`` every H3 cell at ``resolution`` that a shape touches.
+
+    This is all a restricted shape contributes to the footprint. Returns False
+    if it could not be covered; there is deliberately no fallback to its own
+    outline.
+    """
+    try:
+        import h3
+        from shapely.geometry import box, mapping, shape
+        from shapely.validation import make_valid
+        g = shape(geom_json)
+        if not g.is_valid:
+            g = make_valid(g)
+        parts = [p for part in _polygonal_parts(g)
+                 for p in getattr(part, "geoms", [part])]
+        parts += [p for line in _linear_parts(g)
+                  for p in _polygonal_parts(line.buffer(_LINE_BUFFER_DEG))]
+        found: set = set()
+        for part in parts:
+            # h3 reads an edge spanning more than 180 degrees as crossing the
+            # antimeridian, so a very wide part is covered in two halves.
+            minx, _, maxx, _ = part.bounds
+            pieces = ([part] if maxx - minx < 180 else
+                      [q for half in (box(-180, -90, 0, 90), box(0, -90, 180, 90))
+                       for q in _polygonal_parts(part.intersection(half))])
+            for piece in pieces:
+                for q in getattr(piece, "geoms", [piece]):
+                    hit = h3.h3shape_to_cells_experimental(
+                        h3.geo_to_h3shape(mapping(q)), resolution, contain="overlap")
+                    if not hit:
+                        pt = q.representative_point()
+                        hit = [h3.latlng_to_cell(pt.y, pt.x, resolution)]
+                    found.update(hit)
+        cells.update(found)
+        return bool(found)
+    except Exception:
+        return False
+
+
+def _cell_polygons(cell: str):
+    """An H3 cell as shapely polygon(s) inside -180..180 / -90..90."""
+    import h3
+    from shapely.affinity import translate
+    from shapely.geometry import Polygon, box
+
+    ring = [(lng, lat) for lat, lng in h3.cell_to_boundary(cell)]
+    res = h3.get_resolution(cell)
+    for pole in (90.0, -90.0):
+        if cell == h3.latlng_to_cell(pole, 0.0, res):
+            edge = (min if pole > 0 else max)(y for _, y in ring)
+            yield box(-180.0, min(edge, pole), 180.0, max(edge, pole))
+            return
+    xs = [x for x, _ in ring]
+    if max(xs) - min(xs) <= 180:
+        yield Polygon(ring)
+        return
+    shifted = Polygon([(x + 360 if x < 0 else x, y) for x, y in ring])
+    yield shifted.intersection(box(-180, -90, 180, 90))
+    yield translate(shifted.intersection(box(180, -90, 540, 90)), xoff=-360)
+
+
+def _coarse_cover_geometry(cells: set):
+    """The cells dissolved into one geometry with NO interior rings."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+
+    # The epsilon buffer welds the shared cell edges.
+    merged = unary_union([p.buffer(1e-7, join_style=2)
+                          for c in sorted(cells) for p in _cell_polygons(c)
+                          if not p.is_empty])
+    return unary_union([Polygon(p.exterior)
+                        for p in getattr(merged, "geoms", [merged])])
 
 
 _OUTLINE_TYPES = _POLYGON_TYPES | _LINE_TYPES
+
+
+def _interior_ring_count(geometry: dict) -> int:
+    """Interior rings in a decoded Polygon / MultiPolygon."""
+    coords = geometry.get("coordinates") or []
+    polys = coords if geometry.get("type") == "MultiPolygon" else [coords]
+    return sum(max(len(p) - 1, 0) for p in polys)
 
 
 def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
@@ -1716,14 +1808,18 @@ def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
     EVERY tile is read, and anything that cannot be checked is a violation.
     The only polygon permitted is the extent footprint (``coverage: 1`` with no
     ``place_id``, at z <= ``_COVERAGE_MAXZOOM``) while
-    ``RESTRICTED_EXTENT_FOOTPRINT`` is on. Stops at the first offending tile.
+    ``RESTRICTED_EXTENT_FOOTPRINT`` is on, and where every contributor is
+    restricted it may have no interior ring (a detailed dissolve, as built
+    before the coarse cover, has thousands). Stops at the first offending tile.
 
     A restricted geometry LENT to another namespace (``geometries[0].source``)
     leaves no mark in a tile, so it is enforced only when the tile is built.
     """
     restricted = non_redistributable_namespaces()
-    if not restricted.intersection(_bucket_contributors(bucket)):
+    contributors = _bucket_contributors(bucket)
+    if not restricted.intersection(contributors):
         return []
+    wholly = restricted.issuperset(contributors)
     try:
         import gzip
         import mapbox_vector_tile
@@ -1735,7 +1831,7 @@ def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
             for z, x, y, blob in rows:
                 if blob[:2] == b"\x1f\x8b":
                     blob = gzip.decompress(blob)
-                bad = 0
+                bad = holes = 0
                 for layer in mapbox_vector_tile.decode(blob).values():
                     for f in layer.get("features") or []:
                         if (f.get("geometry") or {}).get("type") not in _OUTLINE_TYPES:
@@ -1745,9 +1841,14 @@ def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
                         if (RESTRICTED_EXTENT_FOOTPRINT and props.get("coverage") == 1
                                 and "place_id" not in props
                                 and z <= _COVERAGE_MAXZOOM):
+                            if wholly:
+                                holes += _interior_ring_count(f["geometry"])
                             continue
                         if bucket in restricted or ns is None or ns in restricted:
                             bad += 1
+                if holes:
+                    return [f"coverage footprint has {holes} interior ring(s), so it is "
+                            f"not the coarse cover: tile z{z} column {x} tms-row {y}"]
                 if bad:
                     return [f"{bad} polygon/line feature(s) from a non-redistributable "
                             f"source in tile z{z} column {x} tms-row {y}"]
@@ -2069,25 +2170,35 @@ def _label_point_feature(feature: dict) -> dict[str, Any] | None:
     }
 
 
-def _coverage_feature(poly_geoms: list, namespace: str) -> dict[str, Any] | None:
+def _coverage_feature(poly_geoms: list, namespace: str,
+                      coarse_cells: set | None = None) -> dict[str, Any] | None:
     """Build the single dissolved COVERAGE FOOTPRINT feature (place#140).
 
     ``unary_union`` of every polygon in the bucket → simplify → one feature
     tagged ``coverage: 1`` (no ``place_id`` — it is synthetic and must never be
     clickable) and capped at ``_COVERAGE_MAXZOOM``. Returns ``None`` when the
     bucket has no polygons or the union is empty.
+
+    ``coarse_cells`` is the H3 cover standing in for restricted shapes, which
+    are never in ``poly_geoms``. It is added after the ordinary simplify and
+    hole filter, which apply only to the unrestricted polygons.
     """
-    if not poly_geoms:
+    if not poly_geoms and not coarse_cells:
         return None
     try:
         from shapely.ops import unary_union
-        merged = unary_union(poly_geoms)
-        if merged.is_empty:
+        merged = None
+        if poly_geoms:
+            merged = unary_union(poly_geoms)
+            if not merged.is_empty:
+                merged = merged.simplify(_COVERAGE_SIMPLIFY_DEG, preserve_topology=True)
+            if not merged.is_empty:
+                merged = _drop_small_holes(merged)
+        if coarse_cells:
+            cover = _coarse_cover_geometry(coarse_cells)
+            merged = cover if merged is None else unary_union([merged, cover])
+        if merged is None or merged.is_empty:
             return None
-        merged = merged.simplify(_COVERAGE_SIMPLIFY_DEG, preserve_topology=True)
-        if merged.is_empty:
-            return None
-        merged = _drop_small_holes(merged)
         return {
             "type": "Feature",
             "properties": {
@@ -2180,7 +2291,8 @@ class BucketStream:
       redistributed (they still yield a label anchor and feed the extent).
     """
 
-    __slots__ = ("paths", "counts", "written", "labels", "extent", "withheld")
+    __slots__ = ("paths", "counts", "written", "labels", "extent", "withheld",
+                 "footprint_h3_res")
 
     def __init__(self) -> None:
         self.paths: dict[str, Path] = {}
@@ -2188,6 +2300,8 @@ class BucketStream:
         self.written: dict[str, int] = {}
         self.labels: int = 0
         self.extent: bool = False
+        # Resolutions of the coarse cover(s) in the extent, finest last.
+        self.footprint_h3_res: list[int] = []
         self.withheld: int = 0
 
     @property
@@ -2200,6 +2314,7 @@ class BucketStream:
             "written": dict(self.written),
             "label_anchors": self.labels,
             "extent": self.extent,
+            "footprint_h3_res": self.footprint_h3_res,
             "withheld_shapes": self.withheld,
             "channels_streamed": sorted(self.paths),
         }
@@ -2244,6 +2359,8 @@ def _stream_bucket(
         p.write_bytes(b"")
     written: dict[str, int] = defaultdict(int)
     extent_geoms: list = []
+    coarse: dict[int, set] = defaultdict(set)   # {h3 res: cells}, restricted shapes
+    uncovered = 0
 
     handles = {
         CHANNEL_POINTS: open(paths[CHANNEL_POINTS], "ab"),
@@ -2278,14 +2395,20 @@ def _stream_bucket(
                     # Per-feature dissolve: adjacent fragments of one place
                     # render without internal borders (plan §3, use case 1).
                     feature["geometry"] = geom = _dissolve_parts(geom)
-                withheld = channel == CHANNEL_SHAPES and _outline_restricted(doc, ns)
+                source = (_restricted_source(doc, ns)
+                          if channel == CHANNEL_SHAPES else None)
+                withheld = source is not None
                 if withheld:
                     stream.withheld += 1
                 else:
                     stream.counts[kind] += 1
                 if channel == CHANNEL_SHAPES:
-                    if emit_extent and (RESTRICTED_EXTENT_FOOTPRINT or not withheld):
+                    if emit_extent and not withheld:
                         _accumulate_coverage(geom, extent_geoms)
+                    elif emit_extent and RESTRICTED_EXTENT_FOOTPRINT:
+                        res = restricted_footprint_resolution(source)
+                        if not _accumulate_coarse_cover(geom, res, coarse[res]):
+                            uncovered += 1
                     if labels_fh is not None:
                         lf = _label_point_feature(feature)
                         if lf is not None:
@@ -2304,12 +2427,17 @@ def _stream_bucket(
         if labels_fh is not None:
             labels_fh.close()
 
-    if emit_extent and extent_geoms:
+    cells: set = set().union(*coarse.values()) if coarse else set()
+    if uncovered:
+        print(f"  ⚠ {bucket}: {uncovered:,} restricted shapes could not be covered "
+              f"and are missing from the footprint")
+    if emit_extent and (extent_geoms or cells):
         ns0 = contributors[0]
-        cov_feature = _coverage_feature(extent_geoms, ns0)
+        cov_feature = _coverage_feature(extent_geoms, ns0, cells)
         if cov_feature is not None:
             paths[CHANNEL_EXTENT].write_bytes(orjson.dumps(cov_feature) + b"\n")
             stream.extent = True
+            stream.footprint_h3_res = sorted(r for r, c in coarse.items() if c)
 
     stream.written = dict(written)
     for ch, p in paths.items():
@@ -2851,8 +2979,10 @@ def generate_tiles_from_staged(
                 if stream.extent:
                     print(f"  + dissolved extent footprint (place#140/#166) "
                           f"from {c['polygon']:,} polygons and {c['line']:,} lines"
-                          + (f" and {stream.withheld:,} withheld shapes"
-                             if stream.withheld and RESTRICTED_EXTENT_FOOTPRINT else ""))
+                          + (f" and a coarse H3 cover (res "
+                             f"{', '.join(map(str, stream.footprint_h3_res))}) of "
+                             f"{stream.withheld:,} withheld shapes"
+                             if stream.footprint_h3_res else ""))
     finally:
         try:
             reader.close()

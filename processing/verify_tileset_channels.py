@@ -231,6 +231,10 @@ def verify(mbtiles: Path, ledger: dict[str, Any], *,
         else:
             failures.append(f"{bucket}: declared a region source but streamed no polygons or lines")
 
+    if n_withheld and not n_shape and has_extent and not ledger.get("footprint_h3_res"):
+        failures.append(f"{bucket}: every shape was withheld but the extent is not recorded "
+                        f"as a coarse H3 cover")
+
     failures.extend(f"{bucket}: {m}" for m in restricted_outline_violations(mbtiles, bucket))
 
     con = sqlite3.connect(f"file:{mbtiles}?mode=ro", uri=True, timeout=30)

@@ -1376,6 +1376,24 @@ AUTHORITIES = [
 ]
 
 
+# A restricted source still gets a "where is the data" footprint, but only as a
+# cover of whole H3 cells with every interior ring removed: resolution 3 cells
+# average about 60 km a side, so neither internal boundaries nor the source's
+# outer edge can be read from it. An authority may set ``footprint_h3_res`` to
+# change its own; nothing finer than the maximum is honoured.
+RESTRICTED_FOOTPRINT_H3_RES = 3
+RESTRICTED_FOOTPRINT_H3_RES_MAX = 4
+
+
+def restricted_footprint_resolution(namespace: str, authorities=None) -> int:
+    """H3 resolution of the footprint cover for a non-redistributable source."""
+    res = RESTRICTED_FOOTPRINT_H3_RES
+    for a in (AUTHORITIES if authorities is None else authorities):
+        if a.get('namespace') == namespace and a.get('footprint_h3_res') is not None:
+            res = int(a['footprint_h3_res'])
+    return max(0, min(res, RESTRICTED_FOOTPRINT_H3_RES_MAX))
+
+
 def non_redistributable_namespaces(authorities=None) -> frozenset:
     """Namespaces whose authority says ``redistributable: False``.
 
