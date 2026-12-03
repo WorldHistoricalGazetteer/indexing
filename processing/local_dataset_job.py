@@ -139,7 +139,7 @@ _TILE_TOOLS = ("tippecanoe", "tile-join")
 _LATER_STAGES = ("embeddings", "tiles", "registry")
 #: Discovery-record keys copied onto the per-dataset sidecar so
 #: ``index_namespace`` consults the real ``is_indexable`` on them.
-_SELECTION_KEYS = ("lifecycle_state", "public", "authority", "ds_status")
+_SELECTION_KEYS = ("lifecycle_state", "public", "core", "ds_status")
 
 
 class JobFailed(Exception):

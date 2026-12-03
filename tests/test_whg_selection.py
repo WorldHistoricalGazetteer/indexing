@@ -5,7 +5,7 @@ per-dataset staging layout (place#341).
 Contract confirmed by whg3, 30 Oct 2026: enum ``uploaded, validating,
 validation_failed, draft, submitted, in_review, changes_requested, declined,
 accepted, published, withdrawn``; NULL / absent = legacy, no backfill;
-``draft`` is a real state; a published dataset is NOT ``authority=True``.
+``draft`` is a real state; ``authority`` selects nothing.
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ from processing.whg_selection import is_indexable, partition, summarise
 
 def _ds(**kw):
     """A discovery-endpoint record with the legacy fields defaulted to the
-    shape of a live public accessioning dataset; override what the case needs."""
-    base = {"id": 1, "title": "t", "authority": True, "public": True,
+    shape of a live public contributed dataset; override what the case needs."""
+    base = {"id": 1, "title": "t", "authority": False, "core": False, "public": True,
             "ds_status": "accessioning"}
     base.update(kw)
     return base
@@ -111,13 +111,15 @@ class TestIsIndexable(unittest.TestCase):
         self.assertEqual(sel.reason_bucket(reason), sel.REASON_LEGACY_NOT_INDEXABLE)
         self.assertIn("public", reason)
 
-    def test_legacy_non_authority_not_selected(self):
-        self.assertFalse(is_indexable(_ds(authority=False))[0])
-
-    def test_legacy_other_ds_status_not_selected(self):
-        for st in ("reconciling", "wd-complete", "uploaded", "seed", None):
+    def test_legacy_needs_neither_authority_nor_a_status(self):
+        for st in ("reconciling", "wd-complete", "uploaded", "accessioning", None):
             with self.subTest(ds_status=st):
-                self.assertFalse(is_indexable(_ds(ds_status=st))[0])
+                self.assertTrue(is_indexable(_ds(ds_status=st, authority=False))[0])
+
+    def test_legacy_core_not_selected_whatever_authority_says(self):
+        ok, reason = is_indexable(_ds(core=True, authority=True, ds_status="indexed"))
+        self.assertFalse(ok)
+        self.assertIn("core", reason)
 
     # -- the check that can fail ---------------------------------------------
 
@@ -185,20 +187,17 @@ class TestRetentionSweepRowMapping(unittest.TestCase):
         from processing.retention_sweep import _map_dataset_status_row
         cls.map_row = staticmethod(_map_dataset_status_row)
 
-    def test_legacy_query_shape_keeps_old_behaviour(self):
-        # The legacy query selects id, ds_status, public only.
-        self.assertEqual(self.map_row({"id": 1, "ds_status": "accessioning",
-                                       "public": True}), "published")
-        self.assertEqual(self.map_row({"id": 1, "ds_status": "indexed",
-                                       "public": True}), "published")
+    def test_legacy_query_shape_exempts_public_non_core(self):
+        # The pre-migration query selects id, ds_status, public, core.
+        for st in ("accessioning", "indexed", "uploaded", "reconciling"):
+            self.assertEqual(self.map_row({"id": 1, "ds_status": st, "public": True,
+                                           "core": False}), "published", st)
         self.assertEqual(self.map_row({"id": 1, "ds_status": "accessioning",
                                        "public": False}), "pending")
         self.assertEqual(self.map_row({"id": 1, "ds_status": "reconciling",
-                                       "public": True}), "submitted")
+                                       "public": False}), "submitted")
         self.assertEqual(self.map_row({"id": 1, "ds_status": "wd-complete",
                                        "public": False}), "submitted")
-        self.assertEqual(self.map_row({"id": 1, "ds_status": "uploaded",
-                                       "public": True}), "pending")
 
     def test_v4_published_is_exempt_without_authority(self):
         self.assertEqual(self.map_row({
@@ -212,11 +211,12 @@ class TestRetentionSweepRowMapping(unittest.TestCase):
         row["lifecycle_state"] = "withdrawn"
         self.assertEqual(self.map_row(row), "pending")     # same row, v4 state set
 
-    def test_v4_null_lifecycle_uses_legacy_rule_with_real_authority(self):
-        # With the column present, authority is a real value, not assumed.
-        self.assertEqual(self.map_row({
-            "id": 1, "ds_status": "accessioning", "public": True,
-            "authority": False, "lifecycle_state": None}), "pending")
+    def test_v4_null_lifecycle_ignores_authority_and_excludes_core(self):
+        row = {"id": 1, "ds_status": "uploaded", "public": True, "core": False,
+               "authority": False, "lifecycle_state": None}
+        self.assertEqual(self.map_row(row), "published")
+        row.update(core=True, authority=True)
+        self.assertEqual(self.map_row(row), "pending")
 
 
 # ---------------------------------------------------------------------------

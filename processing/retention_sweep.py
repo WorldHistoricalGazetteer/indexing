@@ -201,16 +201,14 @@ def _fetch_dataset_status(dataset_ids: list[str]) -> dict[str, str]:
     vocabulary (see :func:`_map_dataset_status_row`):
 
     * ``whg_selection.is_indexable`` says yes — v4 ``lifecycle_state=
-      'published'`` AND ``public``, or with no ``lifecycle_state`` column the
-      legacy ``ds_status in {accessioning, indexed} AND public``
+      'published'`` AND ``public``, or with no v4 state ``public AND not core``
       → ``"published"`` (exempt).
     * ``ds_status='reconciling'``  → ``"submitted"``  (timer paused).
     * ``ds_status='wd-complete'``  → ``"submitted"``  (timer paused).
     * Otherwise                    → ``"pending"``    (timer runs).
 
     ``lifecycle_state`` is selected only when ``information_schema`` says the
-    column exists (place#341); otherwise the pre-migration query runs and the
-    behaviour is exactly as before.
+    column exists (place#341); otherwise the query without it runs.
 
     The ``private_permanent`` flag isn't in the current Django schema —
     once added, this query will surface it. Best-effort over PG; returns
@@ -260,18 +258,16 @@ def _fetch_dataset_status(dataset_ids: list[str]) -> dict[str, str]:
         return {}
 
 
-# The pre-place#341 query: no ``lifecycle_state``, no ``authority``. Kept
-# byte-for-byte so a whg3 that has not migrated yet gets exactly the old
-# behaviour.
+# For a whg3 without the place#341 ``lifecycle_state`` column.
 _DATASET_STATUS_QUERY_LEGACY = f"""
-    SELECT id, ds_status, public
+    SELECT id, ds_status, public, core
     FROM {_TABLE_DATASET}
     WHERE id = ANY($1::int[])
 """
 
 # Once the column exists, select everything ``is_indexable`` keys off.
 _DATASET_STATUS_QUERY_V4 = f"""
-    SELECT id, ds_status, public, authority, lifecycle_state
+    SELECT id, ds_status, public, core, lifecycle_state
     FROM {_TABLE_DATASET}
     WHERE id = ANY($1::int[])
 """
@@ -298,16 +294,11 @@ def _map_dataset_status_row(row: dict[str, Any]) -> str:
 
     ``published`` is decided by ``processing.whg_selection.is_indexable`` —
     the one rule shared with the extract — so a dataset the sweep exempts is
-    exactly a dataset the extract would index. Without a ``lifecycle_state``
-    key the function reduces to the legacy rule, which is what the legacy
-    query feeds it; ``authority`` is assumed true there because the legacy
-    query never selected it and the old mapping never tested it.
+    exactly a dataset the extract would index.
 
     The ``submitted`` (timer paused) / ``pending`` split below is unchanged.
     """
     ds = dict(row)
-    if "lifecycle_state" not in ds:
-        ds.setdefault("authority", True)
     ok, _reason = is_indexable(ds)
     if ok:
         return "published"

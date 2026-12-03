@@ -9,7 +9,7 @@ The difference is the route:
 
 | | `authorities/` | `contributions/` |
 |---|---|---|
-| Enters WHG | an `authorities/*-places.py` script stages it into its own namespace | the contributor (or we, on their behalf) submits a file through whg3; `authorities/whg-places.py` then stages every `authority=True` dataset into `whg` |
+| Enters WHG | an `authorities/*-places.py` script stages it into its own namespace | the contributor (or we, on their behalf) submits a file through whg3; `authorities/whg-places.py` then stages every public, non-`core` dataset into `whg` |
 | Output of the code here | staged place docs | a **submission file**: PLATO JSON, and LPF for as long as whg3 accepts only LPF |
 | Who owns the data | the upstream authority | the contributor, who sees and approves what we send |
 

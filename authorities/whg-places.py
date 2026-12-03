@@ -23,8 +23,8 @@ Per Master Plan + plan §"Batch 4c Phase 4":
   so per-dataset re-staging and dataset_status filters are tractable.
 * ``dataset_status = 'published'`` only for datasets that are indexable by
   ``processing.whg_selection.is_indexable`` (v4 ``lifecycle_state ==
-  'published'`` AND ``public``, or the legacy ``authority AND public AND
-  ds_status in {accessioning, indexed}`` when ``lifecycle_state`` is absent)
+  'published'`` AND ``public``, or ``public AND not core`` when
+  ``lifecycle_state`` is absent; ``authority`` plays no part)
   **and** that Django's ``authority-datasets`` endpoint itself reports as
   ``published``. The client check only ever restricts what Django listed. A
   dataset that fails it is skipped and reported with its reason, or staged as
@@ -195,13 +195,13 @@ def discover_authority_datasets(
     repo's Django side), each entry now carries::
 
         {"id": int, "title": str, "label": str|None, "description": str|None,
-         "ds_status": str|None, "public": bool|None, "authority": bool|None,
+         "ds_status": str|None, "public": bool|None, "core": bool|None,
          "owner_id": int|None, "place_count": int,
          "dataset_status": "published"|"pending"}
 
     ``dataset_status`` is the field this script consumes downstream — Django
-    derives it from ``(authority and public and ds_status in {accessioning,
-    indexed})`` so the rebuild doesn't have to re-implement the rule.
+    derives it (public and not core, or v4 published; never when embargoed) so
+    the rebuild doesn't have to re-implement the rule.
 
     Pass ``include_pending=True`` to add ``?include_pending=true`` to the
     URL — Django then includes datasets whose ``ds_status`` is anything
@@ -593,12 +593,10 @@ def select_datasets(
     ``{"id", "title", "reason", "django_dataset_status"}``.
 
     The decision is ``processing.whg_selection.is_indexable`` on the record's
-    own ``lifecycle_state`` / ``public`` / ``authority`` / ``ds_status``,
+    own ``lifecycle_state`` / ``public`` / ``core``,
     **intersected** with Django's ``dataset_status``. The client check can only
     further restrict what Django listed, never admit a dataset Django called
-    pending — and, equally, it must not reject a ``published`` non-authority
-    dataset Django lists, which is why :func:`is_indexable`'s published branch
-    does not require ``authority``.
+    pending.
 
     * indexable here **and** ``published`` by Django → staged as ``published``;
     * anything else → skipped with a reason, or, under ``include_pending``,
@@ -992,7 +990,7 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true",
                         help="Discover only; do not fetch LPF or stage docs")
     parser.add_argument("--include-pending", action="store_true",
-                        help="Also stage datasets that aren't authority=True yet "
+                        help="Also stage datasets that aren't eligible yet "
                              "(any ds_status except seed/format_error). Their "
                              "staged docs carry dataset_status='pending'.")
     args = parser.parse_args()

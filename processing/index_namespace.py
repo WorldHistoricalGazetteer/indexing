@@ -248,7 +248,7 @@ def _import_is_indexable():
     return is_indexable
 
 
-_SELECTION_FIELDS = ("authority", "public", "ds_status")
+_SELECTION_FIELDS = ("public", "core")
 
 
 def _carries_selection_fields(meta: dict) -> bool:
@@ -257,7 +257,7 @@ def _carries_selection_fields(meta: dict) -> bool:
     The sidecar ``whg-places.py`` writes today carries ``dataset_status`` —
     the RESULT of that selection, made at staging time over the discovery
     record — and none of the inputs (``lifecycle_state``, ``public``,
-    ``authority``, ``ds_status``). Running the predicate over that shape is a
+    ``core``). Running the predicate over that shape is a
     second derivation of a stored field, and it answers "no" for every
     dataset because the inputs are absent, not because the dataset is
     ineligible. So the predicate is consulted only when the inputs are there.

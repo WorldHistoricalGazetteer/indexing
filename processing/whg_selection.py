@@ -1,7 +1,6 @@
 """The one rule for "is this contributed WHG dataset indexable?" (place#341).
 
-Until October 2026 the rule ``authority AND public AND ds_status in
-{accessioning, indexed}`` lived in three places that each had to agree:
+Until October 2026 the legacy rule lived in three places that each had to agree:
 Django's ``AuthorityDatasetsView`` (which the extract trusts through
 ``dataset_status``), ``processing.retention_sweep._fetch_dataset_status``
 (re-implemented in SQL), and a *different* rule in
@@ -16,8 +15,9 @@ Contract confirmed by whg3 (30 Oct 2026):
   in_review, changes_requested, declined, accepted, published, withdrawn``;
 * ``NULL`` / key absent = **legacy** — no backfill, no default. ``draft`` is a
   real v4 state and never a legacy marker, so :data:`LEGACY_MARKERS` is empty;
-* a published v4 dataset is **not** ``authority=True`` — ``authority`` is the
-  legacy eligibility flag and must not be required of the ``published`` branch.
+* Django's ``Dataset.authority`` selects **nothing** (corrected December 2026):
+  "authority" means the large reference sources WHG selects, never contributed
+  data. A contributed dataset needs no flag set by hand.
 
 Rules, in order:
 
@@ -25,10 +25,9 @@ Rules, in order:
    a published-but-not-public row is rejected with reason
    ``published_not_public``.
 2. ``lifecycle_state`` absent / ``None`` / one of :data:`LEGACY_MARKERS` →
-   the legacy rule: ``authority AND public AND ds_status in``
-   :data:`LEGACY_INDEXABLE_DS_STATUSES`.
+   the legacy rule: ``public`` and not ``core``, whatever ``ds_status`` says.
 3. ``lifecycle_state`` in :data:`NON_PUBLISHED_LIFECYCLE_STATES` → never
-   selected, **whatever** ``ds_status`` / ``public`` / ``authority`` say.
+   selected, **whatever** ``ds_status`` / ``public`` / ``core`` say.
 4. Any other string → not selected, reason ``unknown_lifecycle_state``. Fail
    closed; the caller counts these, because an unknown state is most likely
    an enum value this file has not been told about yet.
@@ -47,7 +46,6 @@ __all__ = [
     "NON_PUBLISHED_LIFECYCLE_STATES",
     "KNOWN_LIFECYCLE_STATES",
     "LEGACY_MARKERS",
-    "LEGACY_INDEXABLE_DS_STATUSES",
     "REASON_PUBLISHED",
     "REASON_PUBLISHED_NOT_PUBLIC",
     "REASON_LEGACY_INDEXABLE",
@@ -94,10 +92,6 @@ LEGACY_MARKERS: frozenset[str] = frozenset()
 
 # -- the legacy (v3) rule -----------------------------------------------------
 
-#: ``ds_status`` values that the legacy rule accepts (with ``authority`` and
-#: ``public`` both true).
-LEGACY_INDEXABLE_DS_STATUSES: frozenset[str] = frozenset({"accessioning", "indexed"})
-
 # -- reasons ------------------------------------------------------------------
 
 REASON_PUBLISHED = "published"
@@ -120,18 +114,12 @@ def _lifecycle_state(ds: dict[str, Any]) -> str | None:
 
 
 def _legacy_indexable(ds: dict[str, Any]) -> tuple[bool, str]:
-    authority = bool(ds.get("authority"))
     public = bool(ds.get("public"))
-    ds_status = ds.get("ds_status")
-    status_ok = ds_status in LEGACY_INDEXABLE_DS_STATUSES
-    if authority and public and status_ok:
+    core = bool(ds.get("core"))
+    if public and not core:
         return True, REASON_LEGACY_INDEXABLE
     missing = [
-        name for name, held in (
-            ("authority", authority),
-            ("public", public),
-            (f"ds_status in {sorted(LEGACY_INDEXABLE_DS_STATUSES)}", status_ok),
-        ) if not held
+        name for name, held in (("public", public), ("not core", not core)) if not held
     ]
     return False, f"{REASON_LEGACY_NOT_INDEXABLE}: {'; '.join(missing)}"
 
@@ -139,8 +127,8 @@ def _legacy_indexable(ds: dict[str, Any]) -> tuple[bool, str]:
 def is_indexable(ds: dict[str, Any]) -> tuple[bool, str]:
     """``(selected, reason)`` for one dataset record.
 
-    ``ds`` is the discovery-endpoint shape (``lifecycle_state``, ``ds_status``,
-    ``public``, ``authority``; other keys ignored) or an equivalent row from
+    ``ds`` is the discovery-endpoint shape (``lifecycle_state``, ``public``,
+    ``core``; other keys ignored) or an equivalent row from
     Postgres. Reasons are stable strings; the token before any ``:`` is one of
     the ``REASON_*`` constants, so a caller can bucket on it with
     :func:`reason_bucket`.

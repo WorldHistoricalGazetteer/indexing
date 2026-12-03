@@ -16,7 +16,8 @@ to stop. See ``developer/plan-completion-2026-08-31.md`` §2.3.
 
 The join has a second, larger effect. ``contributor_replay`` harvests hard links
 for every dataset whose ``ds_status`` is late-curation, while ingestion accepts
-only ``authority=True AND public`` datasets — 89 datasets referenced against 48
+only the datasets ``processing.whg_selection`` selects (then ``authority=True AND
+public``) — 89 datasets referenced against 48
 indexed. Minting ids in SQL therefore emitted edges for places that were never
 indexed: measured 31 August 2026, **10,732 of 13,466 distinct ``whg:`` endpoints
 in the published overlay (79.7%) dangle**. Joining through the map makes an edge

@@ -97,8 +97,8 @@ module joins through the map the whg extract emitted
 counted per dataset**, never guessed.
 
 That join also fixes a defect that predates the id change. The harvest gates on
-``ds_status`` alone, while ingestion additionally requires ``authority=True AND
-public`` — 89 datasets referenced here against 48 in the index. Measured 31
+``ds_status`` alone, while ingestion then required ``authority=True AND
+public`` (today: ``public`` and not ``core``) — 89 datasets referenced here against 48 in the index. Measured 31
 August 2026 against the published overlay, **10,732 of 13,466 distinct ``whg:``
 endpoints (79.7%) already dangled**. Expect a drop of roughly that magnitude: a
 run that drops far *fewer* is the suspicious one, because it would mean the join
@@ -353,7 +353,7 @@ def _place_link_to_hard_link(
     place_a = id_map.resolve(dataset_key, record.get("place_key"))
     if place_a is None:
         # The place was never indexed — almost always a dataset that is
-        # late-curation but not authority=True AND public (plan §4.8).
+        # late-curation but not public (plan §4.8).
         ledger.unresolved(dataset_key)
         ledger.drop_row()
         return None
