@@ -1374,3 +1374,15 @@ AUTHORITIES = [
         ],
     },
 ]
+
+
+def non_redistributable_namespaces(authorities=None) -> frozenset:
+    """Namespaces whose authority says ``redistributable: False``.
+
+    An unset flag means True (the gating rule stated above and applied by the
+    inventory push), so only an explicit False restricts.
+    """
+    return frozenset(
+        a['namespace'] for a in (AUTHORITIES if authorities is None else authorities)
+        if a.get('namespace') and a.get('redistributable', True) is False
+    )

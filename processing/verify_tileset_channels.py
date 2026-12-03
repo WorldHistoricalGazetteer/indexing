@@ -57,6 +57,7 @@ from processing.generate_tiles import (
     CHANNEL_LEDGER_SUFFIX,
     CHANNEL_POINTS,
     CHANNEL_SHAPES,
+    restricted_outline_violations,
 )
 
 # Tiles decoded per zoom level. Every tile at z0-z2 (<= 21) plus a seeded
@@ -211,14 +212,26 @@ def verify(mbtiles: Path, ledger: dict[str, Any], *,
     channels = ledger.get("channels") or {}
     has_extent = bool(ledger.get("extent")) and CHANNEL_EXTENT in channels
     n_labels = int(ledger.get("label_anchors", 0))
-    shapes_min = int(channels.get(CHANNEL_SHAPES, {}).get("minzoom", 0))
+    # Shapes a non-redistributable source may not publish: anchors and extent
+    # are still expected for them, polygon/line features are not.
+    n_withheld = int(ledger.get("withheld_shapes", 0))
+    n_outlined = n_shape + n_withheld
+    zoom_channel = CHANNEL_SHAPES if n_shape or not n_withheld else CHANNEL_LABELS
+    shapes_min = int(channels.get(zoom_channel, {}).get("minzoom", 0))
 
     report.append(f"{bucket}: ledger points={n_point:,} polygons={counts.get('polygon', 0):,} "
-                  f"lines={counts.get('line', 0):,} anchors={n_labels:,} "
+                  f"lines={counts.get('line', 0):,} withheld={n_withheld:,} "
+                  f"anchors={n_labels:,} "
                   f"extent={'yes' if has_extent else 'no'} channels={sorted(channels)}")
 
     if require_shapes and n_shape == 0:
-        failures.append(f"{bucket}: declared a region source but streamed no polygons or lines")
+        if n_withheld:
+            report.append(f"  ⚠ {bucket} is flagged as a region source, but its shapes are "
+                          f"withheld by licence — it cannot be selected from these tiles")
+        else:
+            failures.append(f"{bucket}: declared a region source but streamed no polygons or lines")
+
+    failures.extend(f"{bucket}: {m}" for m in restricted_outline_violations(mbtiles, bucket))
 
     con = sqlite3.connect(f"file:{mbtiles}?mode=ro", uri=True, timeout=30)
     try:
@@ -231,14 +244,14 @@ def verify(mbtiles: Path, ledger: dict[str, Any], *,
         maxzoom = int(md.get("maxzoom") or 10)
 
         # Metadata-level expectations.
-        if n_shape and CHANNEL_LABELS in channels and "label" not in fields:
+        if n_outlined and CHANNEL_LABELS in channels and "label" not in fields:
             failures.append(f"{bucket}: ledger has {n_labels:,} label anchors but no 'label' field "
                             f"in vector_layers — the label channel did not reach the tileset")
         if has_extent and "coverage" not in fields:
             failures.append(f"{bucket}: ledger says an extent was tiled but 'coverage' is not a field")
-        if not n_shape and "label" in fields:
+        if not n_outlined and "label" in fields:
             failures.append(f"{bucket}: 'label' field present on a bucket that streamed no shapes")
-        if not n_shape and "coverage" in fields:
+        if not n_outlined and "coverage" in fields:
             failures.append(f"{bucket}: 'coverage' field present on a bucket that streamed no shapes")
         # NB no assertion on a ``point_count`` field: tippecanoe only writes
         # it when two points actually fell within the cluster radius, so a
@@ -270,8 +283,10 @@ def verify(mbtiles: Path, ledger: dict[str, Any], *,
     if undecodable:
         failures.append(f"{bucket}: {undecodable} sampled tile(s) could not be decoded")
 
-    if n_shape:
-        if high["polygon"] + high["line"] == 0:
+    if n_outlined:
+        if n_shape == 0 and low["polygon"] + low["line"] + high["polygon"] + high["line"]:
+            failures.append(f"{bucket}: polygon/line features although every shape was withheld")
+        if n_shape and high["polygon"] + high["line"] == 0:
             failures.append(f"{bucket}: ledger has {n_shape:,} shapes but no polygon/line feature "
                             f"in {sum(c['tiles'] for z, c in per_zoom.items() if z >= shapes_min)} "
                             f"sampled tiles at z>={shapes_min}")

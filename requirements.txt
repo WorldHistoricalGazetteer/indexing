@@ -12,6 +12,8 @@ elasticsearch
 python-dotenv
 ijson
 orjson
+# decodes built tiles: the restricted-outline publish gate fails closed without it
+mapbox-vector-tile
 numpy
 pyarrow
 duckdb

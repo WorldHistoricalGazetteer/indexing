@@ -226,25 +226,25 @@ class TestCoverageFootprint(unittest.TestCase):
             CHANNEL_EXTENT, CHANNEL_LABELS, CHANNEL_POINTS, CHANNEL_SHAPES)
         with TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            src = tmp / "kain_par" / "final"
+            src = tmp / "vob_rd" / "final"
             src.mkdir(parents=True)
             docs = [
-                {"place_id": "kain_par:1", "title": "Parish A",
-                 "geometries": [{"geom_ref": "kain_par:1_0"}]},
-                {"place_id": "kain_par:2", "title": "Parish B",
-                 "geometries": [{"geom_ref": "kain_par:2_0"}]},
-                {"place_id": "kain_par:3", "title": "Point C",
+                {"place_id": "vob_rd:1", "title": "Parish A",
+                 "geometries": [{"geom_ref": "vob_rd:1_0"}]},
+                {"place_id": "vob_rd:2", "title": "Parish B",
+                 "geometries": [{"geom_ref": "vob_rd:2_0"}]},
+                {"place_id": "vob_rd:3", "title": "Point C",
                  "geometries": [{"repr_point": {"lon": 5.0, "lat": 5.0}}]},
             ]
             with (src / "places.jsonl").open("w") as fh:
                 for d in docs:
                     fh.write(json.dumps(d) + "\n")
-            reader = _FakeReader({"kain_par:1_0": self._POLY_A, "kain_par:2_0": self._POLY_B})
+            reader = _FakeReader({"vob_rd:1_0": self._POLY_A, "vob_rd:2_0": self._POLY_B})
             out = tmp / "tiles"
             out.mkdir()
             with mock.patch.object(generate_tiles, "STAGED_BASE_DIR", str(tmp)):
-                stream = generate_tiles._stream_bucket("kain_par", reader, out_dir=out)
-            self.assertEqual(stream.written, {"kain_par": 3})
+                stream = generate_tiles._stream_bucket("vob_rd", reader, out_dir=out)
+            self.assertEqual(stream.written, {"vob_rd": 3})
             self.assertEqual(stream.counts, {"polygon": 2, "line": 0, "point": 1})
             self.assertEqual(set(stream.paths),
                              {CHANNEL_SHAPES, CHANNEL_POINTS, CHANNEL_EXTENT, CHANNEL_LABELS})
@@ -264,19 +264,19 @@ class TestCoverageFootprint(unittest.TestCase):
         from processing.generate_tiles import CHANNEL_SHAPES
         with TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            src = tmp / "kain_par" / "final"
+            src = tmp / "vob_rd" / "final"
             src.mkdir(parents=True)
             with (src / "places.jsonl").open("w") as fh:
                 fh.write(json.dumps({
-                    "place_id": "kain_par:1", "title": "Parish A",
-                    "geometries": [{"geom_ref": "kain_par:1_0"}],
+                    "place_id": "vob_rd:1", "title": "Parish A",
+                    "geometries": [{"geom_ref": "vob_rd:1_0"}],
                 }) + "\n")
-            reader = _FakeReader({"kain_par:1_0": self._POLY_A})
+            reader = _FakeReader({"vob_rd:1_0": self._POLY_A})
             out = tmp / "tiles"
             out.mkdir()
             with mock.patch.object(generate_tiles, "STAGED_BASE_DIR", str(tmp)):
                 stream = generate_tiles._stream_bucket(
-                    "kain_par", reader, out_dir=out,
+                    "vob_rd", reader, out_dir=out,
                     emit_labels=False, emit_extent=False)
             self.assertEqual(stream.counts, {"polygon": 1, "line": 0, "point": 0})
             self.assertEqual(set(stream.paths), {CHANNEL_SHAPES})

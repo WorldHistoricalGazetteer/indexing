@@ -73,6 +73,7 @@ from processing.settings import (
     STAGED_BASE_DIR,
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
     STAGED_RUNS_DIR,
+    non_redistributable_namespaces,
 )
 
 
@@ -180,6 +181,20 @@ CHANNEL_EXTENT = "extent"
 CHANNEL_LABELS = "labels"
 CHANNELS: tuple[str, ...] = (CHANNEL_POINTS, CHANNEL_SHAPES, CHANNEL_EXTENT,
                              CHANNEL_LABELS)
+
+# Outline licence rule. Tiles are a public download of whatever is in them, so
+# a source whose authority says ``redistributable: False``
+# (``processing.settings.AUTHORITIES``) gets NO polygon or line feature in any
+# tileset: its places appear as their own points (point records) and as label
+# anchors (one point per withheld shape). Applied per feature, by the place's
+# namespace and by the geometry's lending ``source``, in both streaming paths;
+# checked again on the built file before any push
+# (``restricted_outline_violations``).
+#
+# The one outline-derived thing still emitted is the dissolved z0-7 extent
+# footprint (``coverage: 1``, no place_id, no names). Whether the licences
+# permit it is an open licensing question; set this False to drop it.
+RESTRICTED_EXTENT_FOOTPRINT = True
 
 # Opt-in tippecanoe ``--drop-rate`` for the clustered points channel (e.g.
 # "1" = never rate-drop, cluster instead). Empty = tippecanoe's default 2.5.
@@ -655,6 +670,10 @@ def publish_gate(
     because each of them — job exit status, feature counts, a non-empty
     tileset — is satisfied just as well by the broken world as the working one.
 
+    A fourth refusal is licensing rather than build health: a
+    non-redistributable source's tileset carrying outlines
+    (``restricted_outline_violations``).
+
     The three refusals below are chosen so that each has a **known-correct
     answer** and can therefore actually fail:
 
@@ -702,6 +721,8 @@ def publish_gate(
             reasons.append("built tileset contains 0 tiles")
     except Exception as exc:                                   # noqa: BLE001
         reasons.append(f"built tileset unreadable ({exc})")
+    else:
+        reasons.extend(restricted_outline_violations(mbtiles, bucket))
 
     return (not reasons), reasons
 
@@ -796,6 +817,14 @@ def push_mbtiles_to_tileserver(
 
     if not mbtiles_path.exists():
         print(f"  ✗ source missing: {mbtiles_path}")
+        return False
+
+    # Here as well as in the publish gate: --redeploy-only pushes files built
+    # earlier, possibly before the outline rule existed.
+    violations = restricted_outline_violations(mbtiles_path, mbtiles_path.stem)
+    if violations:
+        for v in violations:
+            print(f"  ✗ {mbtiles_path.name}: push REFUSED — {v}", flush=True)
         return False
 
     target = f"{remote_user}@{remote_host}:{remote_dir}/{dest_name or ''}"
@@ -1662,6 +1691,73 @@ _POLYGON_TYPES = frozenset(("Polygon", "MultiPolygon"))
 _LINE_TYPES = frozenset(("LineString", "MultiLineString"))
 
 
+def _outline_restricted(doc: dict[str, Any], namespace: str) -> bool:
+    """True when this record's polygon/line may not be put in a tileset.
+
+    Either the record's own authority is non-redistributable, or the geometry
+    it carries was lent by one that is (``geometries[0].source``: alcedo from
+    hgis, a contributed record's adopted location).
+    """
+    restricted = non_redistributable_namespaces()
+    if namespace in restricted:
+        return True
+    geoms = doc.get("geometries") or []
+    first = geoms[0] if geoms else None
+    return isinstance(first, dict) and first.get("source") in restricted
+
+
+_OUTLINE_TYPES = _POLYGON_TYPES | _LINE_TYPES
+
+
+def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
+    """Decode a built tileset and report outlines it must not contain.
+
+    Only buckets fed by a non-redistributable namespace are decoded; for them
+    EVERY tile is read, and anything that cannot be checked is a violation.
+    The only polygon permitted is the extent footprint (``coverage: 1`` with no
+    ``place_id``, at z <= ``_COVERAGE_MAXZOOM``) while
+    ``RESTRICTED_EXTENT_FOOTPRINT`` is on. Stops at the first offending tile.
+
+    A restricted geometry LENT to another namespace (``geometries[0].source``)
+    leaves no mark in a tile, so it is enforced only when the tile is built.
+    """
+    restricted = non_redistributable_namespaces()
+    if not restricted.intersection(_bucket_contributors(bucket)):
+        return []
+    try:
+        import gzip
+        import mapbox_vector_tile
+
+        con = sqlite3.connect(f"file:{mbtiles}?mode=ro", uri=True)
+        try:
+            rows = con.execute(
+                "SELECT zoom_level, tile_column, tile_row, tile_data FROM tiles")
+            for z, x, y, blob in rows:
+                if blob[:2] == b"\x1f\x8b":
+                    blob = gzip.decompress(blob)
+                bad = 0
+                for layer in mapbox_vector_tile.decode(blob).values():
+                    for f in layer.get("features") or []:
+                        if (f.get("geometry") or {}).get("type") not in _OUTLINE_TYPES:
+                            continue
+                        props = f.get("properties") or {}
+                        ns = props.get("namespace")
+                        if (RESTRICTED_EXTENT_FOOTPRINT and props.get("coverage") == 1
+                                and "place_id" not in props
+                                and z <= _COVERAGE_MAXZOOM):
+                            continue
+                        if bucket in restricted or ns is None or ns in restricted:
+                            bad += 1
+                if bad:
+                    return [f"{bad} polygon/line feature(s) from a non-redistributable "
+                            f"source in tile z{z} column {x} tms-row {y}"]
+        finally:
+            con.close()
+    except Exception as exc:                                   # noqa: BLE001
+        return [f"could not verify that '{bucket}' carries no restricted outlines ({exc})"]
+    return []
+
+
 def _geometry_kind(geom_json) -> str | None:
     """Classify a GeoJSON geometry as ``"point"``, ``"polygon"`` or ``"line"``.
 
@@ -2080,9 +2176,11 @@ class BucketStream:
     * ``written`` — ``{namespace: real-feature count}`` for metrics.
     * ``labels`` — label anchors written.
     * ``extent`` — True when a dissolved footprint was written.
+    * ``withheld`` — shapes NOT written because their source may not be
+      redistributed (they still yield a label anchor and feed the extent).
     """
 
-    __slots__ = ("paths", "counts", "written", "labels", "extent")
+    __slots__ = ("paths", "counts", "written", "labels", "extent", "withheld")
 
     def __init__(self) -> None:
         self.paths: dict[str, Path] = {}
@@ -2090,6 +2188,7 @@ class BucketStream:
         self.written: dict[str, int] = {}
         self.labels: int = 0
         self.extent: bool = False
+        self.withheld: int = 0
 
     @property
     def shapes(self) -> int:
@@ -2101,6 +2200,7 @@ class BucketStream:
             "written": dict(self.written),
             "label_anchors": self.labels,
             "extent": self.extent,
+            "withheld_shapes": self.withheld,
             "channels_streamed": sorted(self.paths),
         }
 
@@ -2178,9 +2278,13 @@ def _stream_bucket(
                     # Per-feature dissolve: adjacent fragments of one place
                     # render without internal borders (plan §3, use case 1).
                     feature["geometry"] = geom = _dissolve_parts(geom)
-                stream.counts[kind] += 1
+                withheld = channel == CHANNEL_SHAPES and _outline_restricted(doc, ns)
+                if withheld:
+                    stream.withheld += 1
+                else:
+                    stream.counts[kind] += 1
                 if channel == CHANNEL_SHAPES:
-                    if emit_extent:
+                    if emit_extent and (RESTRICTED_EXTENT_FOOTPRINT or not withheld):
                         _accumulate_coverage(geom, extent_geoms)
                     if labels_fh is not None:
                         lf = _label_point_feature(feature)
@@ -2188,6 +2292,8 @@ def _stream_bucket(
                             labels_fh.write(orjson.dumps(lf))
                             labels_fh.write(b"\n")
                             stream.labels += 1
+                if withheld:
+                    continue
                 fh = handles[channel]
                 fh.write(orjson.dumps(feature))
                 fh.write(b"\n")
@@ -2256,6 +2362,7 @@ def _stream_bucket_banded(
         p.write_bytes(b"")  # truncate
     band_counts: dict[str, dict[str, int]] = {b.name: defaultdict(int) for b in bands}
     unmatched = 0
+    withheld = 0
 
     # place#159: one label anchor per polygon, per band — label zoom windows
     # differ from the polygon bands (continental polygons stop at z4 but its
@@ -2286,9 +2393,13 @@ def _stream_bucket_banded(
                 if band is None:
                     unmatched += 1
                     continue
-                handles[band.name].write(orjson.dumps(feature))
-                handles[band.name].write(b"\n")
-                band_counts[band.name][ns] += 1
+                if (_channel_for(_geometry_kind(feature.get("geometry"))) == CHANNEL_SHAPES
+                        and _outline_restricted(doc, ns)):
+                    withheld += 1   # label anchor only, see RESTRICTED_EXTENT_FOOTPRINT
+                else:
+                    handles[band.name].write(orjson.dumps(feature))
+                    handles[band.name].write(b"\n")
+                    band_counts[band.name][ns] += 1
                 lh = label_handles.get(band.name)
                 if lh is not None:
                     lf = _label_point_feature(feature)
@@ -2303,6 +2414,10 @@ def _stream_bucket_banded(
 
     if unmatched:
         print(f"  ⚠ {unmatched:,} features matched no band (dropped)")
+
+    if withheld:
+        print(f"  {bucket}: {withheld:,} shapes WITHHELD (non-redistributable "
+              f"source) — label anchors only")
 
     # Drop empty bands from band_paths so callers don't waste tippecanoe
     # invocations on them.
@@ -2479,7 +2594,8 @@ def _channel_plan(
                      "minzoom": _BOUNDARY_MINZOOM if CHANNEL_EXTENT in stream.paths else 0,
                      "maxzoom": maxzoom,
                      "cluster_points": False, "preserve_all": True,
-                     "required": False})
+                     # anchors are the only per-place content of a withheld shape
+                     "required": bool(stream.withheld)})
     return plan
 
 
@@ -2727,11 +2843,16 @@ def generate_tiles_from_staged(
                     per_namespace_totals[ns] += n
                     print(f"  {ns} → {bucket}: {n:,} features "
                           f"(poly={c['polygon']:,} line={c['line']:,} point={c['point']:,})")
+                if stream.withheld:
+                    print(f"  {bucket}: {stream.withheld:,} shapes WITHHELD "
+                          f"(non-redistributable source) — no outlines emitted")
                 if stream.labels:
                     print(f"  + {stream.labels:,} label anchors (place#159)")
                 if stream.extent:
                     print(f"  + dissolved extent footprint (place#140/#166) "
-                          f"from {c['polygon']:,} polygons and {c['line']:,} lines")
+                          f"from {c['polygon']:,} polygons and {c['line']:,} lines"
+                          + (f" and {stream.withheld:,} withheld shapes"
+                             if stream.withheld and RESTRICTED_EXTENT_FOOTPRINT else ""))
     finally:
         try:
             reader.close()
