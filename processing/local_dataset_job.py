@@ -77,6 +77,21 @@ after that ES delete succeeds is the dataset's overlay removed
 (``remove_overlay`` + ``prune_overlay_generations``); a failed delete leaves
 the overlay serving.
 
+**Later steps** (all OFF unless switched on in the environment; each records
+itself in the state file's ``stages`` and none of them fails the job, because
+the search documents are already in or out):
+
+* ``REINGEST_JOB_EMBED=1`` — Symphonym vectors, on CPU, for the dataset's
+  toponyms that have none (``backfill_embeddings`` export → compute → index),
+  confirmed by a second export finding nothing.
+* ``REINGEST_JOB_TILES=build|publish`` — ``generate_tiles --bucket whg-<id>``
+  into ``REINGEST_JOB_TILES_DIR``; ``publish`` also pushes it and registers it
+  (restarts the tileserver). Needs ``tippecanoe``/``tile-join`` on PATH and
+  ``TILESERVER_SSH_KEY``. A retract takes it out of service again.
+* ``REINGEST_JOB_REGISTRY=1`` — ``push_gazetteer_inventory --namespace whg
+  --dataset <id>`` (production only; refused unless the tileset serves, when
+  there is geometry to serve).
+
 ``--kill <job_id>``: read the state, ``kill -- -<pgid>``, mark ``failed`` /
 ``killed``.
 
@@ -116,6 +131,12 @@ WHG_NAMESPACE = "whg"
 #: The sidecar ``dataset_status`` a retraction records. Anything but
 #: ``published`` satisfies ``index_namespace.dataset_indexable``'s refusal.
 RETRACTED_STATUS = "retracted"
+EMBED_ENV = "REINGEST_JOB_EMBED"
+TILES_ENV = "REINGEST_JOB_TILES"          # off (default) | build | publish
+TILES_DIR_ENV = "REINGEST_JOB_TILES_DIR"
+REGISTRY_ENV = "REINGEST_JOB_REGISTRY"
+_TILE_TOOLS = ("tippecanoe", "tile-join")
+_LATER_STAGES = ("embeddings", "tiles", "registry")
 #: Discovery-record keys copied onto the per-dataset sidecar so
 #: ``index_namespace`` consults the real ``is_indexable`` on them.
 _SELECTION_KEYS = ("lifecycle_state", "public", "authority", "ds_status")
@@ -242,6 +263,40 @@ def _run_index_subprocess(index_argv: list[str]) -> tuple[int, str]:
     return int(proc.returncode), proc.stdout or ""
 
 
+def _run_module_default(module: str, argv: list[str]) -> tuple[int, str]:
+    """``python -m <module> <argv>``, inheriting the job's limits and group."""
+    proc = subprocess.run(
+        [sys.executable, "-m", module, *argv],
+        cwd=str(REPO_ROOT), env=dj.job_env(), stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, encoding="utf-8", errors="replace", check=False,
+    )
+    return int(proc.returncode), proc.stdout or ""
+
+
+def _switched_on(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes")
+
+
+def tiles_mode() -> str:
+    mode = os.environ.get(TILES_ENV, "").strip().lower()
+    return mode if mode in ("build", "publish") else "off"
+
+
+def tiles_dir() -> Path:
+    if os.environ.get(TILES_DIR_ENV):
+        return Path(os.environ[TILES_DIR_ENV])
+    from processing.settings import DATA_DIR
+    return Path(DATA_DIR) / "tiles"
+
+
+def has_renderable_geometry(dataset_id: str) -> bool:
+    path = dataset_dir(dataset_id) / "final" / "places.jsonl"
+    return any(g.get("has_geom") or g.get("repr_point")
+               for doc in _iter_jsonl(path)
+               for g in doc.get("geometries") or [] if isinstance(g, dict))
+
+
 def apply_rlimit(limit_bytes: int) -> None:
     """``RLIMIT_AS`` soft+hard, never above the current hard limit."""
     import resource
@@ -260,6 +315,8 @@ class Steps:
     setrlimit: Callable[[int], None] = apply_rlimit
     alarm: Callable[[int], int] = signal.alarm
     exit: Callable[[int], Any] = os._exit
+    run_module: Callable[[str, list[str]], tuple[int, str]] = _run_module_default
+    which: Callable[[str], Optional[str]] = shutil.which
 
 
 # ---------------------------------------------------------------------------
@@ -484,6 +541,109 @@ class Runner:
         self.phase = "start"
         self._terminating = False
         self._started = time.time()
+        self.stages: dict[str, str] = {}
+
+    # -- later steps -----------------------------------------------------------
+    def _record(self, name: str, result: str) -> None:
+        self.stages[name] = result[:300]
+        dj.update_state(self.job_id, stages=dict(self.stages))
+        level = logging.INFO if result.startswith(("ok", "none")) else logging.WARNING
+        self.log.log(level, "stage %s: %s", name, result)
+
+    def _module(self, module: str, argv: list[str]) -> str:
+        """Run one pipeline module; its output, or RuntimeError with its tail."""
+        rc, out = self.steps.run_module(module, argv)
+        self.log.info("%s %s rc=%d\n%s", module, " ".join(argv), rc, out.rstrip())
+        if rc != 0:
+            lines = [ln.strip() for ln in out.splitlines() if ln.strip()]
+            raise RuntimeError(f"{module.rsplit('.', 1)[-1]} exited {rc}: "
+                               f"{lines[-1] if lines else 'no output'}")
+        return out
+
+    def _later(self, name: str, fn: Callable[[], str]) -> None:
+        with self.step(name):
+            try:
+                result = fn()
+            except Exception as exc:  # noqa: BLE001 — recorded, never fails the job
+                self.log.exception("stage %s failed", name)
+                result = f"failed: {exc}"
+            self._record(name, result)
+
+    def _embed(self) -> str:
+        if not _switched_on(EMBED_ENV):
+            return f"disabled: {EMBED_ENV} is not set"
+        work = dataset_dir(self.dataset_id) / "embeddings"
+        work.mkdir(parents=True, exist_ok=True)
+        todo, vectors, left = work / "input.jsonl", work / "embeddings.jsonl", work / "left.jsonl"
+        module = "phonetics.inference.backfill_embeddings"
+        es = ["--es-host", self.es_host]
+        if os.environ.get("ELASTIC_PASS_FILE"):
+            es += ["--es-password-file", os.environ["ELASTIC_PASS_FILE"]]
+        scope = ["--attestation-prefix", f"{WHG_NAMESPACE}:{self.dataset_id}:"]
+        self._module(module, ["export", *es, *scope, "--out", str(todo)])
+        wanted = sum(1 for _ in _iter_jsonl(todo))
+        if not wanted:
+            return "ok: no toponym lacked a vector"
+        self._module(module, ["compute", "--in", str(todo), "--out", str(vectors),
+                              "--device", "cpu"])
+        self._module(module, ["index", *es, "--in", str(vectors)])
+        # `index` exits 0 whatever its bulk reported, so count what is still bare.
+        self._module(module, ["export", *es, *scope, "--out", str(left)])
+        remaining = sum(1 for _ in _iter_jsonl(left))
+        if remaining:
+            return f"failed: {remaining} of {wanted} toponyms still have no vector"
+        return f"ok: {wanted} toponyms embedded"
+
+    def _tiles(self) -> str:
+        if not has_renderable_geometry(self.dataset_id):
+            return "none: no renderable geometry"
+        mode = tiles_mode()
+        if mode == "off":
+            return f"disabled: {TILES_ENV} is not set"
+        missing = [t for t in _TILE_TOOLS if not self.steps.which(t)]
+        if missing:
+            return f"blocked: {', '.join(missing)} not found on this host"
+        bucket = f"{WHG_NAMESPACE}-{self.dataset_id}"
+        out_dir = tiles_dir()
+        built = out_dir / f"{bucket}.mbtiles"
+        built.unlink(missing_ok=True)  # never publish an earlier build as this one
+        argv = ["--bucket", bucket, "--output-dir", str(out_dir)]
+        self._module("processing.generate_tiles", [*argv, "--no-deploy"])
+        if not built.is_file():
+            return "failed: generate_tiles exited 0 but wrote no tileset"
+        if mode == "build":
+            return f"built, not published ({TILES_ENV}=build): {built}"
+        self._module("processing.generate_tiles",
+                     [*argv, "--redeploy-only", "--push-mode", "inplace"])
+        self._module("processing.update_tileserver_config", ["--bucket", bucket, "--execute"])
+        return f"ok: {bucket} published"
+
+    def _registry(self) -> str:
+        if not _switched_on(REGISTRY_ENV):
+            return f"disabled: {REGISTRY_ENV} is not set"
+        ok, why = indexable_decision(self.steps.discover(self.dataset_id))
+        if not ok:
+            return f"skipped: the dataset stopped qualifying while this job ran ({why})"
+        argv = ["--namespace", WHG_NAMESPACE, "--dataset", self.dataset_id, "--no-dev-push"]
+        if self.stages.get("tiles", "").startswith("none"):
+            argv.append("--skip-tileserver-check")  # nothing to serve
+        out = self._module("processing.push_gazetteer_inventory", argv)
+        # HTTP 200 is not enough: the endpoint reports refused rows in the body.
+        if not (re.search(r'"upserted":\s*1\b', out) and re.search(r'"errors":\s*\[\]', out)):
+            return "failed: the registry did not confirm one upserted row"
+        return "ok"
+
+    def _retract_tiles(self) -> str:
+        bucket = f"{WHG_NAMESPACE}-{self.dataset_id}"
+        local = tiles_dir() / f"{bucket}.mbtiles"
+        # Delete the local build first: --redeploy-only would push it back.
+        local.unlink(missing_ok=True)
+        if tiles_mode() != "publish":
+            return (f"disabled: {TILES_ENV} is not 'publish', so any served {bucket} "
+                    f"tileset was left in service")
+        self._module("processing.update_tileserver_config",
+                     ["--bucket", bucket, "--remove", "--execute"])
+        return f"ok: {bucket} out of service"
 
     # -- state ---------------------------------------------------------------
     def _fail(self, reason: str, message: str) -> None:
@@ -618,7 +778,13 @@ class Runner:
         if self._terminating:
             return
         self._terminating = True
-        self._fail(dj.REASON_TIMEOUT, f"timeout after {self.timeout_s}s in phase {self.phase}")
+        if self.phase in _LATER_STAGES:
+            # The search documents are already in (or out): the job succeeded,
+            # the step it was in did not. Failing it would only make Django repeat it.
+            self._record(self.phase, f"failed: timeout after {self.timeout_s}s")
+            self._complete(f"timed out in the later step {self.phase}")
+        else:
+            self._fail(dj.REASON_TIMEOUT, f"timeout after {self.timeout_s}s in phase {self.phase}")
         dj.release_lock(self.job_id)
         self._kill_group()
         self.steps.exit(124)
@@ -673,6 +839,9 @@ class Runner:
             meta.setdefault("description", record.get("description"))
             meta.setdefault("owner_user_id", record.get("owner_id"))
             meta.setdefault("web_item", record.get("web_item"))
+            for k in ("license_spdx", "redistributable"):
+                if k in record:
+                    meta[k] = record[k]
         meta["dataset_status"] = dataset_status
         entry = wp._sidecar_entry(self.dataset_id, meta)
         if record:
@@ -783,6 +952,9 @@ class Runner:
             with self.step("overlay-remove"):
                 self._drop_overlay(keep=0, why="re-indexed without geometry")
             overlay_note = "stale overlay removed"
+        self._later("embeddings", self._embed)
+        self._later("tiles", self._tiles)
+        self._later("registry", self._registry)
         self._complete(f"indexed {marker.get('indexed_count')} docs of whg:{self.dataset_id} "
                        f"(dry run: {n_docs} docs; {overlay_note})")
 
@@ -808,6 +980,7 @@ class Runner:
                 raise JobFailed(dj.REASON_INDEX_ERROR, f"index_namespace --retract exited {rc}")
         with self.step("overlay-remove"):
             self._drop_overlay(keep=0, why="retracted")
+        self._later("tiles", self._retract_tiles)
         self._complete(f"retracted whg:{self.dataset_id} ({why}); overlay removed")
 
     def run(self) -> int:

@@ -449,6 +449,37 @@ def _whg_per_dataset_h3() -> dict[str, list[str]]:
     return {ds: sorted(cells) for ds, cells in by_ds.items()}
 
 
+def _measure_dataset(path: Path, prefix: str) -> tuple[int, list[str], list[int | None]]:
+    """``(record_count, res-3 coverage, [start, end])`` of one dataset's staged
+    documents."""
+    import h3 as _h3
+    from processing.gazetteer_temporal_extent import _collect_extent_for_doc, clamp_range_for
+
+    clamp_min, clamp_max = clamp_range_for(_WHG_NAMESPACE)
+    count, cells, starts, ends = 0, set(), [], []
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            doc = json.loads(line)
+            if not (doc.get("place_id") or "").startswith(prefix):
+                continue
+            count += 1
+            for g in doc.get("geometries") or []:
+                for c in list(g.get("h3_cover") or []) + [g.get("h3_centroid")]:
+                    if c:
+                        _add_coarse(c, cells, 3, _h3)
+            start, end, _ = _collect_extent_for_doc(doc, clamp_min=clamp_min, clamp_max=clamp_max)
+            if start is not None:
+                starts.append(start)
+            if end is not None:
+                ends.append(end)
+    if not count:
+        raise RuntimeError(f"{path} holds no document under {prefix!r}")
+    extent = [min(starts) if starts else None, max(ends) if ends else None]
+    return count, sorted(cells), extent
+
+
 def _add_coarse(cell: str, out: set[str], res: int, _h3) -> None:
     """Add ``cell`` (or its res-``res`` parent if finer) to ``out``."""
     try:
@@ -553,6 +584,7 @@ def _expand_whg_dataset_entries(
             "temporal_extent": temporal_extent,
             # Per-place source-link template supplied by the dataset owner (place#121).
             **({"web_item": ds["web_item"]} if ds.get("web_item") else {}),
+            **({"license_spdx": ds["license_spdx"]} if ds.get("license_spdx") else {}),
         })
     return out
 
@@ -676,7 +708,8 @@ def build_single_dataset_entry(dataset_id: str) -> dict[str, Any]:
     cannot be invented for it, and ``record_count=0`` would be a lie the
     registry publishes.
     """
-    from processing.index_namespace import load_whg_dataset_meta, validate_dataset_id
+    from processing.index_namespace import (dataset_staged_dir, load_whg_dataset_meta,
+                                            validate_dataset_id)
 
     ds = validate_dataset_id(dataset_id)
     # Resolve through THIS module's STAGED_BASE_DIR so the sidecar read agrees
@@ -688,10 +721,22 @@ def build_single_dataset_entry(dataset_id: str) -> dict[str, Any]:
             f"(`authorities/whg-places.py --dataset {ds}`); refusing to push a "
             f"registry row with no measured record_count or status."
         )
-    bulk = build_single_authority_entry(_WHG_NAMESPACE)
+    if str(meta.get("dataset_status") or "published") == "retracted":
+        raise RuntimeError(f"whg:{ds} is retracted; refusing to push a registry row for it")
     key = f"{_WHG_NAMESPACE}:{ds}"
     entry = dict(meta)
     entry["id"] = key
+    own = dataset_staged_dir(ds, STAGED_BASE_DIR) / "final" / "places.jsonl"
+    if own.is_file():
+        # Measured from this dataset's own documents, not the whg namespace.
+        count, coverage, extent = _measure_dataset(own, f"{key}:")
+        entry["record_count"] = count
+        rows = _expand_whg_dataset_entries([], extent, per_dataset_h3={key: coverage},
+                                           datasets=[entry])
+        if len(rows) != 1:
+            raise RuntimeError(f"expected exactly one row for {key}, built {len(rows)}")
+        return rows[0]
+    bulk = build_single_authority_entry(_WHG_NAMESPACE)
     rows = _expand_whg_dataset_entries(
         bulk["h3_coverage"], bulk["temporal_extent"],
         per_dataset_h3=_whg_per_dataset_h3(), datasets=[entry],

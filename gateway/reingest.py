@@ -278,6 +278,10 @@ class ReingestStatusResponse(BaseModel):
     # ``status == "failed"``, else null. Omitted (with the two above) for a
     # plain-namespace job.
     reason: Optional[str] = None
+    # Local dataset jobs only: what happened to the steps after search indexing
+    # (embeddings, tiles, registry), each "ok…" / "none…" or why not. Omitted
+    # when the job recorded none.
+    stages: Optional[dict[str, str]] = None
 
     @model_serializer(mode="wrap")
     def _omit_indexed_for_plain_jobs(self, handler):
@@ -286,6 +290,8 @@ class ReingestStatusResponse(BaseModel):
             data.pop("indexed", None)
             data.pop("indexed_count", None)
             data.pop("reason", None)
+        if self.stages is None:
+            data.pop("stages", None)
         return data
 
 

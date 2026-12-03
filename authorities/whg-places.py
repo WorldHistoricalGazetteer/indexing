@@ -833,6 +833,10 @@ def _stage_one(
     # Owner-supplied per-place source-link template (place#121), carried
     # through to the inventory push so the registry (and Atlas popups) get it.
     metrics["web_item"] = ds.get("web_item")
+    # The dataset's own licence, when this Django reports it (tiles, registry row).
+    for key in ("license_spdx", "redistributable"):
+        if key in ds:
+            metrics[key] = ds[key]
     return metrics
 
 
@@ -921,6 +925,7 @@ def _sidecar_entry(ds_id: str, meta: dict[str, Any]) -> dict[str, Any]:
         "owner_user_id": meta.get("owner_user_id"),
         "record_count": int(meta.get("docs_written") or 0),
         **({"web_item": meta["web_item"]} if meta.get("web_item") else {}),
+        **{k: meta[k] for k in ("license_spdx", "redistributable") if k in meta},
     }
 
 

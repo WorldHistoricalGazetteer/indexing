@@ -42,6 +42,7 @@ Usage::
 
 from __future__ import annotations
 
+import functools
 import json
 import os
 import re
@@ -61,6 +62,7 @@ from processing.feature_ids import (
     encode_feature_id,
     encode_misc_feature_id,
 )
+from processing import whg_dataset_sidecar as whg_sidecar
 from processing.geom_store import GeomStoreReader
 from processing.osm_boundary_geometry import (
     is_admin_boundary_value,
@@ -394,9 +396,43 @@ def _load_whg_dataset_sub_ids() -> list[str]:
             _, sub = ds_id.split(":", 1)
         else:
             sub = ds_id
-        if sub:
+        # Never rebuild the tileset of a retracted or unpublished dataset.
+        if sub and not whg_sidecar.withdrawn(STAGED_BASE_DIR, sub):
             sub_ids.append(sub)
     return sub_ids
+
+
+def _iter_bucket_docs(bucket: str, namespace: str) -> Iterator[dict[str, Any]]:
+    """The documents a bucket is built from.
+
+    A ``whg-<id>`` bucket reads ``staged/whg/datasets/<id>/final`` (what the
+    per-dataset job indexed) unless the namespace-wide ``staged/whg`` snapshot
+    is newer AND holds the dataset. A withdrawn dataset yields nothing.
+    Every other bucket reads its namespace as before.
+    """
+    sub_id = _whg_dataset_sub_id(bucket)
+    if sub_id is None or namespace != "whg":
+        yield from _iter_namespace_docs(namespace)
+        return
+    if whg_sidecar.withdrawn(STAGED_BASE_DIR, sub_id):
+        print(f"  {bucket}: dataset is withdrawn or unpublished — no documents", flush=True)
+        return
+    own = whg_sidecar.per_dataset_dir(STAGED_BASE_DIR, sub_id) / "final" / "places.jsonl"
+    if not own.exists():
+        yield from _iter_namespace_docs(namespace)
+        return
+    shared = _staged_namespace_source(namespace)
+    if shared is not None and shared.stat().st_mtime > own.stat().st_mtime:
+        found = False
+        prefix = f"whg:{sub_id}:"
+        for doc in _iter_namespace_docs(namespace):
+            if (doc.get("place_id") or "").startswith(prefix):
+                found = True
+                yield doc
+        if found:
+            return
+    print(f"  {bucket}: reading {own}", flush=True)
+    yield from _iter_staged_docs(own)
 
 
 def resolve_buckets(manifest: dict | None = None) -> list[str]:
@@ -1695,11 +1731,21 @@ _POLYGON_TYPES = frozenset(("Polygon", "MultiPolygon"))
 _LINE_TYPES = frozenset(("LineString", "MultiLineString"))
 
 
+@functools.lru_cache(maxsize=4096)
+def _whg_outlines_withheld(staged_base: str, sub_id: str) -> bool:
+    return whg_sidecar.outlines_withheld(staged_base, sub_id)
+
+
 def _restricted_source(doc: dict[str, Any], namespace: str) -> str | None:
     """The non-redistributable namespace whose terms cover this record's shape."""
     restricted = non_redistributable_namespaces()
     if namespace in restricted:
         return namespace
+    # A contributed dataset whose own licence does not state redistribution.
+    if namespace == "whg":
+        parts = (doc.get("place_id") or "").split(":", 2)
+        if len(parts) == 3 and _whg_outlines_withheld(str(STAGED_BASE_DIR), parts[1]):
+            return namespace
     geoms = doc.get("geometries") or []
     first = geoms[0] if geoms else None
     lender = first.get("source") if isinstance(first, dict) else None
@@ -1817,6 +1863,9 @@ def restricted_outline_violations(mbtiles: Path, bucket: str) -> list[str]:
     """
     restricted = non_redistributable_namespaces()
     contributors = _bucket_contributors(bucket)
+    sub_id = _whg_dataset_sub_id(bucket)
+    if sub_id and whg_sidecar.outlines_withheld(STAGED_BASE_DIR, sub_id):
+        restricted = restricted | {"whg"}
     if not restricted.intersection(contributors):
         return []
     wholly = restricted.issuperset(contributors)
@@ -2369,7 +2418,7 @@ def _stream_bucket(
     labels_fh = open(paths[CHANNEL_LABELS], "ab") if emit_labels else None
     try:
         for namespace in contributors:
-            for doc in _iter_namespace_docs(namespace):
+            for doc in _iter_bucket_docs(bucket, namespace):
                 place_id = doc.get("place_id") or ""
                 ns = place_id.split(":", 1)[0] if ":" in place_id else namespace
                 # Trust place_id over file location: cross-namespace docs in
@@ -2504,7 +2553,7 @@ def _stream_bucket_banded(
     handles = {name: open(p, "ab") for name, p in band_paths.items()}
     try:
         for namespace in contributors:
-            for doc in _iter_namespace_docs(namespace):
+            for doc in _iter_bucket_docs(bucket, namespace):
                 place_id = doc.get("place_id") or ""
                 ns = place_id.split(":", 1)[0] if ":" in place_id else namespace
                 matches, is_misc = _doc_belongs_to_bucket(doc, bucket, ns)

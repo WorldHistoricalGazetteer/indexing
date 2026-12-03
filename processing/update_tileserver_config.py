@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -336,6 +337,52 @@ def update_tileserver_config(buckets: list[str], *, execute: bool = False,
     return True
 
 
+_REMOVABLE_RE = re.compile(r"^whg-\d+$")
+
+
+def remove_tilesets(buckets: list[str], *, execute: bool = False) -> bool:
+    """Take contributed-dataset tilesets out of service: deregister, restart,
+    confirm they no longer serve, then rename the file to ``<b>.mbtiles.retracted``.
+
+    ``whg-<id>`` only: nothing else is ever removed by this module."""
+    buckets = list(dict.fromkeys(buckets))
+    bad = [b for b in buckets if not _REMOVABLE_RE.fullmatch(b)]
+    if bad:
+        print(f"  ✗ refusing to remove {bad}: only whg-<id> tilesets", file=sys.stderr)
+        return False
+    cfg = read_remote_config()
+    registered = [b for b in buckets if b in cfg["data"]]
+    print(f"  remove: {', '.join(registered) or '-'}  (not registered: "
+          f"{', '.join(b for b in buckets if b not in registered) or '-'})")
+    if not execute:
+        print("DRY-RUN: no changes made.")
+        return True
+    if registered:
+        merged = json.loads(json.dumps(cfg))
+        for b in registered:
+            del merged["data"][b]
+        backup = write_remote_config(merged)
+        if not restart_tileserver():
+            rollback_config(backup)
+            print("  ✗ tileserver did not come back; config restored, tilesets STILL SERVED",
+                  file=sys.stderr)
+            return False
+        still = [b for b in registered
+                 if _ssh(f"curl -s -o /dev/null -w '%{{http_code}}' "
+                         f"http://localhost:{HTTP_PORT}/data/{b}.json", timeout=30).stdout.strip() != "404"]
+        if still:
+            print(f"  ✗ not confirmed gone (no 404): {', '.join(still)}", file=sys.stderr)
+            return False
+        snapshot_config_to_repo(merged)
+    for b in buckets:
+        r = _ssh(f"if [ -f {TILES_DIR}/{b}.mbtiles ]; then "
+                 f"mv -f {TILES_DIR}/{b}.mbtiles {TILES_DIR}/{b}.mbtiles.retracted; fi")
+        if r.returncode != 0:
+            print(f"  ✗ could not move {b}.mbtiles aside: {r.stderr.strip()}", file=sys.stderr)
+            return False
+    return True
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -352,6 +399,8 @@ def main() -> None:
                     help="Override the served TileJSON `description`. Same merge "
                          "semantics as --tilejson-name.")
     ap.add_argument("--execute", action="store_true", help="Apply (default: dry-run)")
+    ap.add_argument("--remove", action="store_true",
+                    help="Take the named whg-<id> tilesets OUT of service instead")
     ap.add_argument("--no-restart", dest="restart", action="store_false",
                     help="Rewrite config but do not restart (not recommended)")
     ap.add_argument("--no-verify", dest="verify", action="store_false",
@@ -368,6 +417,9 @@ def main() -> None:
     if tilejson and len(dict.fromkeys(args.bucket)) != 1:
         ap.error("--tilejson-name/--tilejson-description apply to a single "
                  "bucket; pass exactly one --bucket, or run once per bucket.")
+
+    if args.remove:
+        sys.exit(0 if remove_tilesets(args.bucket, execute=args.execute) else 1)
 
     ok = update_tileserver_config(args.bucket, execute=args.execute,
                                   do_restart=args.restart, do_verify=args.verify,

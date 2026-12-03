@@ -578,4 +578,5 @@ def status_payload(state: dict) -> dict:
         "finished_at": state.get("finished_at"),
         "message": state.get("message"),
         "reason": state.get("reason") if state.get("status") == "failed" else None,
+        "stages": state.get("stages"),
     }

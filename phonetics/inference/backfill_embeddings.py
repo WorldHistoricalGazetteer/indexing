@@ -81,6 +81,11 @@ def cmd_export(args) -> None:
     must = []
     if args.namespace:
         must.append({"term": {"namespaces": args.namespace}})
+    prefix = getattr(args, "attestation_prefix", None)
+    if prefix:
+        # one contributed dataset (whg:<id>:); refresh so just-indexed toponyms are seen
+        must.append({"prefix": {"attestations": prefix}})
+        es.indices.refresh(index=args.index)
     query = {"bool": {"must": must, "must_not": must_not}} if (must or must_not) else {"match_all": {}}
 
     total = es.count(index=args.index, query=query)["count"]
@@ -255,6 +260,8 @@ def main() -> None:
     pe.add_argument("--es-password-file", default=DEFAULT_ES_PASSWORD_FILE)
     pe.add_argument("--index", default="toponyms")
     pe.add_argument("--namespace", help="restrict to toponyms attested by this namespace")
+    pe.add_argument("--attestation-prefix",
+                    help="restrict to toponyms attested by place_ids with this prefix, e.g. whg:12:")
     pe.add_argument("--out", required=True)
     pe.add_argument("--batch-size", type=int, default=5000)
     pe.set_defaults(func=cmd_export)
