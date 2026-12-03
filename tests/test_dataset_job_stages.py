@@ -148,6 +148,14 @@ class TestStages(_Stages):
         self.assertEqual(self.modules, [("update_tileserver_config",
                                          ["--bucket", f"whg-{DS}", "--remove", "--execute"])])
 
+    def test_a_second_retraction_also_succeeds(self):
+        # A v4 withdrawal can ask twice (its own task and the ingestion record).
+        self.records.clear()
+        for job in ("1700000000001", "1700000000002"):
+            dj.create_state(job, DS, "retract")
+            _, rc = self.run_job("retract", job=job)
+            self.assertEqual(rc, 0, dj.read_state(job))
+
     def test_stages_reach_the_api_only_when_recorded(self):
         state = {"job_id": "1", "status": "completed"}
         self.assertNotIn("stages", ReingestStatusResponse(**dj.status_payload(state)).model_dump())
