@@ -502,8 +502,13 @@ def generate_tileset(
     maxzoom: int = 10,
     cluster_points: bool = False,
     preserve_all: bool = False,
+    buffer: int | None = None,
 ):
     """Generate .mbtiles from GeoJSON Lines file using tippecanoe.
+
+    ``buffer`` overrides tippecanoe's tile-edge overlap. It is 0 for the footprint
+    standing in for restricted shapes: with an overlap, tippecanoe leaves holes
+    in that hole-free cover, which ``restricted_outline_violations`` refuses.
 
     ``preserve_all`` (place#140 boundary pass) guarantees **every** feature
     survives at every zoom in its ``tippecanoe:minzoom``..maxzoom range: it drops
@@ -561,6 +566,8 @@ def generate_tileset(
         '--no-tile-compression',
         '--read-parallel',
     ]
+    if buffer is not None:
+        cmd += ['--buffer', str(buffer)]
     if preserve_all:
         # place#140: keep every feature at every zoom in its min..max range —
         # no coalesce-dropping, no tiny-polygon reduction, no size/feature caps.
@@ -2231,6 +2238,9 @@ def _coverage_feature(poly_geoms: list, namespace: str,
     ``coarse_cells`` is the H3 cover standing in for restricted shapes, which
     are never in ``poly_geoms``. It is added after the ordinary simplify and
     hole filter, which apply only to the unrestricted polygons.
+
+    A footprint with such a cover is marked ``coarse: 1``. It is tiled with no
+    edge overlap, so the map must not draw its outline (the tile edges would show).
     """
     if not poly_geoms and not coarse_cells:
         return None
@@ -2248,12 +2258,12 @@ def _coverage_feature(poly_geoms: list, namespace: str,
             merged = cover if merged is None else unary_union([merged, cover])
         if merged is None or merged.is_empty:
             return None
+        properties = {"coverage": 1, "namespace": namespace}
+        if coarse_cells:
+            properties["coarse"] = 1
         return {
             "type": "Feature",
-            "properties": {
-                "coverage": 1,
-                "namespace": namespace,
-            },
+            "properties": properties,
             "geometry": merged.__geo_interface__,
         }
     except Exception as exc:  # pragma: no cover - defensive
@@ -2336,14 +2346,16 @@ class BucketStream:
     * ``written`` — ``{namespace: real-feature count}`` for metrics.
     * ``labels`` — label anchors written.
     * ``extent`` — True when a dissolved footprint was written.
+    * ``footprint_coarse`` — True when it includes the cover for withheld shapes.
     * ``withheld`` — shapes NOT written because their source may not be
       redistributed (they still yield a label anchor and feed the extent).
     """
 
     __slots__ = ("paths", "counts", "written", "labels", "extent", "withheld",
-                 "footprint_h3_res")
+                 "footprint_h3_res", "footprint_coarse")
 
     def __init__(self) -> None:
+        self.footprint_coarse: bool = False
         self.paths: dict[str, Path] = {}
         self.counts: dict[str, int] = {"point": 0, "polygon": 0, "line": 0}
         self.written: dict[str, int] = {}
@@ -2486,6 +2498,7 @@ def _stream_bucket(
         if cov_feature is not None:
             paths[CHANNEL_EXTENT].write_bytes(orjson.dumps(cov_feature) + b"\n")
             stream.extent = True
+            stream.footprint_coarse = bool(cells)
             stream.footprint_h3_res = sorted(r for r, c in coarse.items() if c)
 
     stream.written = dict(written)
@@ -2818,6 +2831,7 @@ def _build_channels(
             minzoom=minzoom, maxzoom=pass_["maxzoom"],
             cluster_points=pass_["cluster_points"],
             preserve_all=pass_["preserve_all"],
+            buffer=0 if ch == CHANNEL_EXTENT and stream.footprint_coarse else None,
         )
         if ok:
             built_mbtiles.append(target)

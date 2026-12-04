@@ -337,5 +337,35 @@ class EndToEndRestrictedBucket(unittest.TestCase):
         self.assertIn("withheld", "\n".join(report))
 
 
+class CoarseFootprintMarkTests(unittest.TestCase):
+    def test_only_a_footprint_with_a_withheld_cover_is_marked_coarse(self):
+        import h3
+        cells = {h3.latlng_to_cell(10.0, 20.0, 3)}
+        open_shape = Point(0, 0).buffer(1)
+        self.assertEqual(gt._coverage_feature([], "whg", cells)["properties"]["coarse"], 1)
+        self.assertEqual(gt._coverage_feature([open_shape], "whg", cells)["properties"]["coarse"], 1)
+        self.assertNotIn("coarse", gt._coverage_feature([open_shape], "whg")["properties"])
+
+    def test_buffer_reaches_tippecanoe_only_when_asked(self):
+        def argv(**kw):
+            seen = {}
+
+            def fake_run(cmd, **_):
+                seen["cmd"] = [str(c) for c in cmd]
+                return mock.Mock(returncode=1)
+
+            with TemporaryDirectory() as tmp, \
+                    mock.patch.object(gt.shutil, "which", return_value="tippecanoe"), \
+                    mock.patch.object(gt.subprocess, "run", fake_run):
+                src = Path(tmp) / "x.geojsonl"
+                src.write_text("{}\n")
+                gt.generate_tileset(src, Path(tmp) / "x.mbtiles", "x", "x", **kw)
+            return seen["cmd"]
+
+        tight = argv(buffer=0)
+        self.assertEqual(tight[tight.index("--buffer") + 1], "0")
+        self.assertNotIn("--buffer", argv())
+
+
 if __name__ == "__main__":
     unittest.main()
