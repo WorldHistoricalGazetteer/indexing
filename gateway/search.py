@@ -56,7 +56,7 @@ from .es_helpers import (
     apply_lexical_boost,
     LEXICAL_EXACT_BOOST,
     build_places_filter,
-    build_toponym_lookup,
+    fetch_toponyms,
     build_suggest_query,
     collect_namespaces,
     format_hit_links,
@@ -825,18 +825,12 @@ async def search(req: SearchRequest):
         place_toponyms: dict[str, list[dict]] = defaultdict(list)
 
         if surviving_pids:
-            topo_body = build_toponym_lookup(
-                surviving_pids,
-                size=max(len(surviving_pids) * 30, 500),
-                with_embeddings=req.include_embeddings,
-            )
             try:
-                topo_resp = await client.post(
-                    f"{ES_BACKEND}/{TOPONYMS_INDEX}/_search",
-                    json=topo_body, auth=auth, headers=ES_HEADERS,
+                topo_json = await fetch_toponyms(
+                    client, surviving_pids, auth=auth, headers=ES_HEADERS,
+                    with_embeddings=req.include_embeddings,
                 )
-                topo_resp.raise_for_status()
-                topo_hits = topo_resp.json().get("hits", {}).get("hits", [])
+                topo_hits = topo_json.get("hits", {}).get("hits", [])
                 for th in topo_hits:
                     src = th.get("_source", {})
                     label = src.get("name", "")

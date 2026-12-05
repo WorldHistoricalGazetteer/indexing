@@ -33,7 +33,7 @@ from .config import (
 from .es_helpers import (
     es_auth,
     ES_HEADERS,
-    build_toponym_lookup,
+    fetch_toponyms,
     extract_place_geoms as _extract_geojson_geoms,
     extract_repr_point as _extract_repr_point_raw,
 )
@@ -428,19 +428,11 @@ async def extend(req: ExtendRequest):
         }
         if found_ids and name_props & set(prop_ids):
             found_list = list(found_ids)
-            topo_body = build_toponym_lookup(
-                found_list,
-                size=max(len(found_list) * 30, 500),
-            )
             try:
-                topo_resp = await client.post(
-                    f"{ES_BACKEND}/{TOPONYMS_INDEX}/_search",
-                    json=topo_body,
-                    auth=auth,
-                    headers=ES_HEADERS,
+                topo_json = await fetch_toponyms(
+                    client, found_list, auth=auth, headers=ES_HEADERS,
                 )
-                topo_resp.raise_for_status()
-                for th in topo_resp.json().get("hits", {}).get("hits", []):
+                for th in topo_json.get("hits", {}).get("hits", []):
                     tsrc = th.get("_source", {})
                     label = tsrc.get("name", "")
                     lang = tsrc.get("lang")

@@ -96,7 +96,7 @@ from .es_helpers import (
     LEXICAL_EXACT_BOOST,
     rank_candidate_ids as _rank_candidate_ids,
     build_places_filter as _build_places_filter,
-    build_toponym_lookup as _build_toponym_lookup,
+    fetch_toponyms as _fetch_toponyms,
     collect_namespaces as _collect_namespaces,
 )
 
@@ -1145,22 +1145,14 @@ async def _reconcile_search(req: ReconcileRequest, st):
         place_toponyms: dict[str, list[dict]] = defaultdict(list)
 
         if surviving_pids:
-            topo_body = _build_toponym_lookup(
-                surviving_pids,
-                # Sized from the UNTRIMMED count, as before: a smaller cap could
-                # only truncate a large place's names sooner, never help.
-                size=max(n_before_trim * 30, 500),
-                with_embeddings=req.include_embeddings,
-            )
             try:
-                topo_resp = await client.post(
-                    f"{ES_BACKEND}/{TOPONYMS_INDEX}/_search",
-                    json=topo_body,
-                    auth=auth,
-                    headers=ES_HEADERS,
+                _tj = await _fetch_toponyms(
+                    client, surviving_pids, auth=auth, headers=ES_HEADERS,
+                    # Sized from the UNTRIMMED count, as before: a smaller cap could
+                    # only truncate a large place's names sooner, never help.
+                    size=max(n_before_trim * 30, 500),
+                    with_embeddings=req.include_embeddings,
                 )
-                topo_resp.raise_for_status()
-                _tj = topo_resp.json()
                 st.took("enrich", _tj)
                 st.mark("es_enrich")
                 topo_hits = _tj.get("hits", {}).get("hits", [])

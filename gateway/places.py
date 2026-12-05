@@ -30,7 +30,7 @@ from .config import (
 from .es_helpers import (
     es_auth,
     ES_HEADERS,
-    build_toponym_lookup,
+    fetch_toponyms,
     collect_namespaces,
 )
 
@@ -500,19 +500,11 @@ async def fetch_places(req: PlacesRequest):
 
         if found_ids:
             found_list = list(found_ids)
-            topo_body = build_toponym_lookup(
-                found_list,
-                size=max(len(found_list) * 30, 500),
-            )
             try:
-                topo_resp = await client.post(
-                    f"{ES_BACKEND}/{TOPONYMS_INDEX}/_search",
-                    json=topo_body,
-                    auth=auth,
-                    headers=ES_HEADERS,
+                topo_json = await fetch_toponyms(
+                    client, found_list, auth=auth, headers=ES_HEADERS,
                 )
-                topo_resp.raise_for_status()
-                topo_hits = topo_resp.json().get("hits", {}).get("hits", [])
+                topo_hits = topo_json.get("hits", {}).get("hits", [])
                 for th in topo_hits:
                     src = th.get("_source", {})
                     label = src.get("name", "")

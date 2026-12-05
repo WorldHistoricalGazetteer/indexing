@@ -8,6 +8,7 @@ Extracted from ``reconcile.py`` to avoid duplication.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import logging
@@ -1635,6 +1636,55 @@ def build_toponym_lookup(place_ids: list[str], size: int = 2000,
         },
         "_source": source,
     }
+
+
+#: Elasticsearch's ``index.max_result_window``: a search asking for more rows is
+#: refused outright with 400.
+ES_MAX_RESULT_WINDOW = 10_000
+#: Rows allowed per place when sizing a toponym lookup, and so the number of
+#: places one request can name without passing the window.
+TOPONYMS_PER_PLACE = 30
+TOPONYM_BATCH = ES_MAX_RESULT_WINDOW // TOPONYMS_PER_PLACE
+
+
+async def fetch_toponyms(client, place_ids: list[str], *, auth=None, headers=None,
+                         size: Optional[int] = None, with_embeddings: bool = False) -> dict:
+    """Every toponym attested by ``place_ids``, as an ES search response
+    (``took`` and ``hits.hits``).
+
+    One request when ``size`` (default 30 per place, at least 500) fits ES's
+    result window. Beyond that the places are asked for in batches: the single
+    request was refused with 400, which callers treat as non-fatal, so every
+    result came back with no names and no name embeddings (place#374). A
+    toponym shared by places in two batches is returned once.
+
+    Raises on any failed request.
+    """
+    wanted = size if size is not None else max(len(place_ids) * TOPONYMS_PER_PLACE, 500)
+    if wanted <= ES_MAX_RESULT_WINDOW:
+        bodies = [build_toponym_lookup(place_ids, size=wanted, with_embeddings=with_embeddings)]
+    else:
+        bodies = [build_toponym_lookup(place_ids[i:i + TOPONYM_BATCH], size=ES_MAX_RESULT_WINDOW,
+                                       with_embeddings=with_embeddings)
+                  for i in range(0, len(place_ids), TOPONYM_BATCH)]
+
+    async def one(body):
+        resp = await client.post(f"{ES_BACKEND}/{TOPONYMS_INDEX}/_search",
+                                 json=body, auth=auth, headers=headers)
+        resp.raise_for_status()
+        return resp.json()
+
+    answers = await asyncio.gather(*(one(b) for b in bodies))
+    if len(answers) == 1:
+        return answers[0]
+    hits, seen = [], set()
+    for answer in answers:
+        for hit in answer.get("hits", {}).get("hits", []):
+            key = hit.get("_id")
+            if key is None or key not in seen:
+                seen.add(key)
+                hits.append(hit)
+    return {"took": max((a.get("took") or 0) for a in answers), "hits": {"hits": hits}}
 
 
 # ---------------------------------------------------------------------------
