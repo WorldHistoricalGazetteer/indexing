@@ -608,6 +608,10 @@ class Runner:
         built = out_dir / f"{bucket}.mbtiles"
         built.unlink(missing_ok=True)  # never publish an earlier build as this one
         argv = ["--bucket", bucket, "--output-dir", str(out_dir)]
+        # Never rate-drop points: tippecanoe's default silently thins them at low
+        # zoom (whg-1578: 47 of 1,665 at z6). Cluster instead, as the corpus
+        # tilesets are built (place#166, place#389).
+        os.environ.setdefault("WHG_POINTS_DROP_RATE", "1")
         self._module("processing.generate_tiles", [*argv, "--no-deploy"])
         if not built.is_file():
             return "failed: generate_tiles exited 0 but wrote no tileset"
