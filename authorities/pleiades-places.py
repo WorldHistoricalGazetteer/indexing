@@ -142,9 +142,13 @@ def create_place_doc(pleiades_record):
     # Extract toponyms with timespans array
     toponyms = extract_toponyms(pleiades_record)
 
-    # Skip if no name data
+    # A record with a title and no Name resources is named by its title (place#389):
+    # skipping it left 39% of Pleiades out of search and off the map.
     if not toponyms:
-        return None
+        title = (pleiades_record.get('title') or '').strip()
+        if not title or title.lower().startswith('untitled'):
+            return None
+        toponyms = [{'toponym_id': f"{title}@und"}]
 
     # Extract all geometries with temporal attestations
     geometries = extract_geometries(pleiades_record)
