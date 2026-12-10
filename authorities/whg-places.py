@@ -285,6 +285,16 @@ def _toponyms_from_lpf(names: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return out
 
 
+def _toponyms_for(props: dict[str, Any]) -> list[dict[str, Any]]:
+    """The place's toponyms: its LPF names, else its title.
+
+    Some contributed datasets hold no name rows at all, only a title
+    (place#387). Indexed with no toponym such a place cannot be found by name.
+    """
+    return (_toponyms_from_lpf(props.get("names") or [])
+            or _toponyms_from_lpf([{"toponym": str(props.get("title") or "").strip()}]))
+
+
 def _types_from_lpf(types: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Map LPF ``properties.types`` to staged type entries.
 
@@ -425,7 +435,7 @@ def lpf_feature_to_staged_doc(
         "dataset_id": dataset_id,
         "dataset_status": dataset_status,
         "title": props.get("title", ""),
-        "toponyms": _toponyms_from_lpf(props.get("names") or []),
+        "toponyms": _toponyms_for(props),
         "types": _types_from_lpf(props.get("types") or []),
         "relations": _relations_from_lpf(props.get("related") or []),
         "links": _links_from_lpf(props.get("links") or []),

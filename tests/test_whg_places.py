@@ -106,6 +106,20 @@ class TestLpfFeatureToStagedDoc(unittest.TestCase):
         self.assertIn("geometries", doc)
         self.assertEqual(doc["geometries"][0]["repr_point"], {"lon": 0.0, "lat": 0.0})
 
+    def test_title_is_the_name_when_there_are_no_names(self):
+        """A place with only a title must still be findable by name (place#387)."""
+        for names in (None, [], [{"toponym": ""}]):
+            doc = self.module.lpf_feature_to_staged_doc(
+                {"id": "x", "properties": {"title": " Mombasa ", "names": names}}, dataset_sub_id=7)
+            self.assertEqual(doc["toponyms"], [{"toponym_id": "Mombasa@und"}])
+        doc = self.module.lpf_feature_to_staged_doc(
+            {"id": "x", "properties": {"title": "A title", "names": [{"toponym": "A name"}]}},
+            dataset_sub_id=7)
+        self.assertEqual(doc["toponyms"], [{"toponym_id": "A name@und"}], "names, where given, win")
+        doc = self.module.lpf_feature_to_staged_doc(
+            {"id": "x", "properties": {"title": ""}}, dataset_sub_id=7)
+        self.assertEqual(doc["toponyms"], [])
+
     def test_missing_id_returns_none(self):
         doc = self.module.lpf_feature_to_staged_doc(
             {"type": "Feature", "properties": {}}, dataset_sub_id=7,
