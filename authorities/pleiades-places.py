@@ -108,7 +108,43 @@ def extract_toponyms(pleiades_record):
 
             toponyms.append(toponym_entry)
 
+    # Where a name has an original-script form, its Latin spelling is a name
+    # too: "Empourios" beside "Εμπουρειός" (place#389).
+    held = {t['toponym_id'].rpartition('@')[0].casefold() for t in toponyms}
+    for name_obj in pleiades_record.get('names', []):
+        if not name_obj.get('attested'):
+            continue
+        lang = name_obj.get('language', 'und') or 'und'
+        for name in (n.strip() for n in (name_obj.get('romanized') or '').split(',')):
+            if not name or name.casefold() in held:
+                continue
+            held.add(name.casefold())
+            entry = {'toponym_id': f"{name}@{lang if lang == 'und' or 'Latn' in lang else lang + '-Latn'}"}
+            timespan = {}
+            if name_obj.get('start') is not None:
+                timespan['start'] = {'in': name_obj['start']}
+            if name_obj.get('end') is not None:
+                timespan['end'] = {'in': name_obj['end']}
+            if timespan:
+                entry['timespans'] = [timespan]
+            toponyms.append(entry)
+
     return toponyms
+
+
+def title_toponyms(title, toponyms):
+    """The record's title, and each side of a "/" in it, as names it does not
+    already have. A place is looked for by its title (place#389)."""
+    title = (title or '').strip()
+    if not title or title.lower().startswith('untitled'):
+        return []
+    held = {t['toponym_id'].rpartition('@')[0].casefold() for t in toponyms}
+    out = []
+    for name in [title] + [p.strip() for p in title.split('/')]:
+        if len(name) > 1 and name.casefold() not in held:
+            held.add(name.casefold())
+            out.append({'toponym_id': f"{name}@und"})
+    return out
 
 
 def extract_place_types(pleiades_record):
@@ -142,13 +178,11 @@ def create_place_doc(pleiades_record):
     # Extract toponyms with timespans array
     toponyms = extract_toponyms(pleiades_record)
 
-    # A record with a title and no Name resources is named by its title (place#389):
-    # skipping it left 39% of Pleiades out of search and off the map.
+    # The title is a name too. A record with neither a name nor a real title
+    # cannot be searched for, and is skipped (place#389).
+    toponyms += title_toponyms(pleiades_record.get('title'), toponyms)
     if not toponyms:
-        title = (pleiades_record.get('title') or '').strip()
-        if not title or title.lower().startswith('untitled'):
-            return None
-        toponyms = [{'toponym_id': f"{title}@und"}]
+        return None
 
     # Extract all geometries with temporal attestations
     geometries = extract_geometries(pleiades_record)
