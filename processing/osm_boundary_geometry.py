@@ -45,6 +45,7 @@ from shapely.validation import make_valid
 # where ``antimeridian`` is not installed. A top-level import made that import
 # fail outright (forcing a standalone applier for the place#145 way patch).
 
+from processing.osm_names import display_name
 from processing.helpers import enrich_geometry, compute_h3_fields, select_h3_cover_geometry
 from processing.settings import ES_HOST, DATA_DIR
 
@@ -145,7 +146,8 @@ def process_relation_tags(tags):
     Returns dict of extracted tags, or None if this relation should be skipped.
     Accepts both boundary=administrative and curated miscellaneous types.
     """
-    if 'name' not in tags:
+    name = display_name(tags)
+    if not name:
         return None
 
     boundary_value = tags.get('boundary', '')
@@ -174,7 +176,7 @@ def process_relation_tags(tags):
         return None
 
     result = {
-        'name': tags['name'],
+        'name': name,
         'boundary_field': boundary_field,
     }
 

@@ -187,9 +187,9 @@ class SourceSpecificGateTest(unittest.TestCase):
         ohm_keys = set(eval(m.group(1)))
 
         osm_src = (REPO / "authorities" / "osm-places.py").read_text()
-        m2 = re.search(r"elif any\(k in tags for k in (\[[^\]]*\])\)", osm_src, re.S)
+        m2 = re.search(r"^TYPE_KEYS = (\([^)]*\))", osm_src, re.M)
         self.assertIsNotNone(m2, "osm-places.py tag gate not found")
-        osm_keys = set(eval(m2.group(1))) | {"place"}
+        osm_keys = set(eval(m2.group(1)))
 
         self.assertEqual(len(osm_keys), 7, f"osm gate changed: {sorted(osm_keys)}")
         self.assertEqual(len(ohm_keys), 13, f"ohm gate changed: {sorted(ohm_keys)}")

@@ -25,6 +25,7 @@ import osmium
 import shapely.wkb as wkblib
 from shapely.geometry import mapping
 
+from processing.osm_names import display_name, unlisted_names
 from processing.helpers import (enrich_geometry, write_staged_place_doc,
                                language_subtag_or_none, record_rejected_name_subkey,
                                report_rejected_name_subkeys)
@@ -246,7 +247,8 @@ def create_doc(osm_id, osm_type, tags, geometry):
 
 def process_tags(tags):
     """Filters tags before processing geometry to save CPU."""
-    if 'name' not in tags:
+    name = display_name(tags)
+    if not name:
         return None
 
     # Check if we care about this feature — any recognised type tag key
@@ -254,8 +256,8 @@ def process_tags(tags):
         return None
 
     # Extract tags
-    result = {'name': tags['name']}
-    result['names'] = []
+    result = {'name': name}
+    result['names'] = unlisted_names(tags)
 
     wanted_keys = set(TYPE_TAG_KEYS) | EXTRA_TAG_KEYS
 
@@ -321,7 +323,7 @@ class OHMHandler(osmium.SimpleHandler):
         OHM's 13 TYPE_TAG_KEYS. OSM accepts 7; using the OSM set here silently
         drops ~57k ways (place#145 OHM canary).
         """
-        if 'name' not in a.tags:
+        if not display_name(a.tags):
             return
         if self.tracker.should_skip('area'):
             return
@@ -359,7 +361,7 @@ class OHMHandler(osmium.SimpleHandler):
         self.tracker.increment('node')
 
     def way(self, w):
-        if 'name' not in w.tags:
+        if not display_name(w.tags):
             return
 
         # Already polygonised by the area pass — writing a LineString now would
@@ -390,7 +392,7 @@ class OHMHandler(osmium.SimpleHandler):
         self.tracker.increment('way')
 
     def relation(self, r):
-        if 'name' not in r.tags:
+        if not display_name(r.tags):
             return
 
         if self.tracker.should_skip('relation'):
@@ -425,59 +427,26 @@ class OHMHandler(osmium.SimpleHandler):
     def apply_file(self, path, **_ignored):
         """FileProcessor iteration, replacing ``SimpleHandler.apply_file``.
 
-        Under ``SimpleHandler`` every object in the file crossed the C++/Python
-        boundary and the discard decision was made in Python. Most objects in a
-        planet extract carry no ``name``, so nearly all of that traffic was paid
-        for and thrown away one object at a time. ``KeyFilter("name")`` makes the
-        same rejection in C++.
-
-        MEASURED on the OHM planet (1.1 GB, same code, same predicate, job
-        11168150): objects reaching Python fell from 172,308,444 to 1,809,768 —
-        95x — and wall clock from 201.6 s to 10.0 s, a 20.16x speedup. The old
-        API ran SECOND in that comparison, holding any page-cache advantage, so
-        the result is biased against this change and still favours it.
-
-        ⚠ WHY ``KeyFilter("name")`` IS THE EXACT PREFILTER, not merely a fast one.
-        All three per-object methods reject anything ``process_tags`` would
-        reject, and ``process_tags`` returns ``None`` unless ``"name"`` is
-        present. So filtering on ``name`` in C++ removes only objects the Python
-        code was going to discard anyway. It is a superset of the true predicate
-        (``name`` AND one of our tag keys), and the existing checks still run
-        behind it — which is what keeps this change semantically inert. Verified,
-        not assumed: both APIs returned byte-identical counts through the same
-        predicate (ingested 821,880, start_date 180,746, either 186,133).
-
-        ⚠ Do NOT narrow this filter to also require our tag keys without
-        re-verifying. A filter that is not exactly equivalent to the Python
-        predicate makes objects vanish silently, and the only thing that catches
-        it is a document count against a prior run.
-
-        Signature keeps ``**_ignored`` so the call site's ``locations=True,
-        idx='flex_mem'`` keeps working — locations are now requested below,
-        where they belong.
+        ``KeyFilter(*TYPE_TAG_KEYS)`` rejects in C++ what ``process_tags`` would
+        reject for want of a type tag, so that most of the file never crosses
+        into Python. It must stay a superset of ``process_tags``. It used to be
+        ``KeyFilter("name")``, which dropped every feature named only in
+        ``name:<lang>`` or ``old_name`` (place#389); a feature's names cannot be
+        listed as keys, its type tags can.
 
         TWO PASSES, and the order is load-bearing (place#256). Areas are
-        emitted by osmium only AFTER every way in the stream, so a single pass
-        cannot know at way-time whether a closed way is about to be
-        polygonised. Pass 1 collects the area way ids (and writes the
-        polygons); pass 2 then writes LineStrings for everything else,
-        skipping those ids. Mirrors ``processing/osm_way_area_geometry.py``.
-
-        ⚠ The alternative — emit both and let the later row win — was
-        rejected: ``write_staged_place_doc`` APPENDS, so both rows survive
-        into ``places.jsonl`` and which geometry reaches the index depends on
-        row ordering through four downstream stages.
-
-        ⚠ ``KeyFilter('name')`` is kept on BOTH passes. It does not break area
-        assembly: verified on a fixture whose member nodes are entirely
-        untagged, where the polygon still assembled — so the filter applies to
-        the yielded stream, not to the location index.
+        emitted by osmium only AFTER every way in the stream, so pass 1 assembles
+        the polygons and records their way ids, and pass 2 writes LineStrings for
+        everything else. ``write_staged_place_doc`` APPENDS, so emitting a way
+        twice would leave its geometry to depend on row order. The filter does
+        not disturb area assembly: it applies to the yielded stream, not to the
+        location index.
         """
         # Pass 1 — area assembly. Closed, area-tagged ways become polygons.
         fp_areas = (osmium.FileProcessor(path)
                     .with_locations()   # default storage IS 'flex_mem'
                     .with_areas()
-                    .with_filter(osmium.filter.KeyFilter('name')))
+                    .with_filter(osmium.filter.KeyFilter(*TYPE_TAG_KEYS)))
         for obj in fp_areas:
             if isinstance(obj, osmium.osm.Area) and obj.from_way():
                 self.area(obj)
@@ -485,7 +454,7 @@ class OHMHandler(osmium.SimpleHandler):
         # Pass 2 — everything else. Ways already polygonised are skipped.
         fp = (osmium.FileProcessor(path)
               .with_locations()   # default storage IS 'flex_mem'
-              .with_filter(osmium.filter.KeyFilter('name')))
+              .with_filter(osmium.filter.KeyFilter(*TYPE_TAG_KEYS)))
         for obj in fp:
             if isinstance(obj, osmium.osm.Node):
                 self.node(obj)

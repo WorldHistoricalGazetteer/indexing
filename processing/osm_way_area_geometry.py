@@ -48,6 +48,7 @@ from elasticsearch import Elasticsearch, helpers
 from shapely.geometry import mapping
 from shapely.validation import make_valid
 
+from processing.osm_names import display_name
 from processing.helpers import enrich_geometry, geom_class_of  # noqa: F401
 from processing.settings import ES_HOST
 from processing.osm_boundary_geometry import (
@@ -110,11 +111,12 @@ def process_way_tags(tags, keys):
     emitting it as an ``Area``); we only reproduce the place-eligibility gate so
     the ways we rebuild match the indexed ``{ns}:w*`` set. Returns None to skip.
     """
-    if "name" not in tags:
+    name = display_name(tags)
+    if not name:
         return None
     if not any(k in tags for k in keys):
         return None
-    result = {"name": tags["name"]}
+    result = {"name": name}
     for tag in tags:
         if tag.k in ("start_date", "end_date"):
             result[tag.k] = tag.v
