@@ -49,6 +49,73 @@ def _cover_for(geom_geojson, res=6):
     return list(h3.compact_cells(list(cells)))
 
 
+def _viewport(w, e, s=-45, n=65, step=60):
+    """A box as the Atlas sends its viewport: a point at least every ``step``°."""
+    count = math.ceil((e - w) / step)
+    xs = [w + i * (e - w) / count for i in range(count + 1)]
+    ring = [[x, s] for x in xs] + [[x, n] for x in reversed(xs)] + [[w, s]]
+    return {"type": "Polygon", "coordinates": [ring]}
+
+
+@unittest.skipUnless(_DEPS, "h3 + shapely required")
+class TestWideRegion(unittest.TestCase):
+    """place#385: a wide viewport matched nothing."""
+
+    SPRINGFIELD = (-89.65, 39.8)
+    LONDON = (-0.1, 51.5)
+    TOKYO = (139.7, 35.7)
+
+    def _inside(self, region, lonlat):
+        return spatial._point_in_region_h3(lonlat, region)
+
+    def _check(self, w, e, inside, outside):
+        region = spatial.region_from_geojson(_viewport(w, e))
+        cells = sum(len(c) for c in region.cover_by_res.values())
+        self.assertGreater(cells, 100)
+        self.assertLessEqual(cells, spatial.H3_POLYFILL_MAX_CELLS)
+        for point in inside:
+            self.assertTrue(self._inside(region, point), point)
+        for point in outside:
+            self.assertFalse(self._inside(region, point), point)
+        self.assertEqual(spatial._bbox_list(region.bbox_geojson), [w, -45, e, 65])
+        return region
+
+    def test_a_region_smaller_than_a_cell_stays_small(self):
+        region = spatial.region_from_geojson(_square(2.3500, 48.8500, 2.3550, 48.8550))
+        self.assertEqual(region.resolutions, (spatial.H3_CENTROID_RESOLUTION,))
+        self.assertLess(region.area_km2, 20)
+        self.assertFalse(self._inside(region, (2.13, 48.80)))   # Versailles
+
+    def test_a_failing_overlap_fill_still_covers_the_region(self):
+        with mock.patch.object(spatial._h3, "h3shape_to_cells_experimental",
+                               side_effect=TypeError("older h3"), create=True):
+            region = spatial.region_from_geojson(_viewport(-170, 170, s=-60, n=70))
+        self.assertTrue(self._inside(region, self.LONDON))
+
+    def test_too_many_cells_at_resolution_3(self):
+        self._check(-133, 40, [self.SPRINGFIELD, self.LONDON], [self.TOKYO])
+
+    def test_wider_than_180_degrees(self):
+        region = self._check(-133, 133, [self.SPRINGFIELD, self.LONDON], [self.TOKYO])
+        self.assertEqual(region.bbox_geojson["type"], "MultiPolygon")
+        for polygon in region.bbox_geojson["coordinates"]:
+            xs = [pt[0] for pt in polygon[0]]
+            self.assertLessEqual(max(xs) - min(xs), spatial._MAX_SLICE_DEG)
+
+    def test_two_boxes_either_side_of_the_antimeridian(self):
+        region = spatial.region_from_geojson({"type": "GeometryCollection", "geometries": [
+            _viewport(100, 180), _viewport(-180, -100)]})
+        self.assertTrue(self._inside(region, self.TOKYO))
+        self.assertFalse(self._inside(region, self.LONDON))
+        self.assertFalse(self._inside(region, self.SPRINGFIELD))
+
+    def test_an_antimeridian_edge_still_means_the_short_way(self):
+        region = spatial.region_from_geojson(_square(170, -20, -170, -10))
+        self.assertEqual(region.bbox_geojson["type"], "Polygon")
+        self.assertTrue(self._inside(region, (178.4, -18.1)))   # Suva
+        self.assertFalse(self._inside(region, (0.0, -15.0)))
+
+
 @unittest.skipUnless(_DEPS, "h3 + shapely required")
 class TestRegionBuild(unittest.TestCase):
     def test_cover_built_and_bounded(self):

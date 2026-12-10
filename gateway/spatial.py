@@ -52,7 +52,7 @@ except Exception:  # pragma: no cover
     _H3_AVAILABLE = False
 
 try:
-    from shapely.geometry import shape as _shape, Point as _Point, mapping as _mapping
+    from shapely.geometry import shape as _shape, Point as _Point, mapping as _mapping, box as _box
     from shapely.ops import unary_union as _unary_union
     from shapely.prepared import prep as _prep
     from shapely import wkb as _wkb
@@ -177,25 +177,106 @@ def _pick_polyfill_resolution(bbox_area_deg2: float,
     return 3
 
 
+#: Widest piece handed to h3 or Elasticsearch (place#385).
+_MAX_SLICE_DEG = 90.0
+#: Coarsest resolution tried. The whole globe is 5,882 cells here, so a region
+#: of any size fits H3_POLYFILL_MAX_CELLS.
+_COARSEST_POLYFILL_RES = 2
+
+
+def _polygons(geom) -> list:
+    """The areal parts of a shapely geometry."""
+    if geom.geom_type == "Polygon":
+        return [geom] if geom.area > 0 else []
+    return [p for part in getattr(geom, "geoms", []) for p in _polygons(part)]
+
+
+def _has_antimeridian_edge(polygons: list) -> bool:
+    """True if any edge spans more than 180° of longitude. H3 and Elasticsearch
+    both read such an edge as crossing the antimeridian."""
+    for poly in polygons:
+        for ring in (poly.exterior, *poly.interiors):
+            xs = [pt[0] for pt in ring.coords]
+            if any(abs(b - a) > 180.0 for a, b in zip(xs, xs[1:])):
+                return True
+    return False
+
+
+def _lng_slices(geom) -> list:
+    """``geom`` cut into pieces at most ``_MAX_SLICE_DEG`` of longitude wide.
+
+    h3 and Elasticsearch cannot hold one polygon more than 180° wide: they fill
+    the other side of the world, or fail. A geometry with an edge over 180° is
+    left alone, since that is how a polygon crossing the antimeridian is written.
+    """
+    polygons = _polygons(geom)
+    minx, miny, maxx, maxy = geom.bounds
+    if maxx - minx <= _MAX_SLICE_DEG or _has_antimeridian_edge(polygons):
+        return [geom]
+    count = math.ceil((maxx - minx) / _MAX_SLICE_DEG)
+    step = (maxx - minx) / count
+    return [
+        piece
+        for i in range(count)
+        for poly in polygons
+        for piece in _polygons(poly.intersection(
+            _box(minx + i * step, miny, minx + (i + 1) * step, maxy)))
+    ]
+
+
+def _bbox_gate(geom) -> dict:
+    """The envelope for the Elasticsearch gate: one box, or for a wide region a
+    MultiPolygon of narrow ones (see ``_lng_slices``)."""
+    minx, miny, maxx, maxy = geom.bounds
+
+    def ring(w, e):
+        return [[w, miny], [e, miny], [e, maxy], [w, maxy], [w, miny]]
+
+    if maxx - minx <= _MAX_SLICE_DEG or _has_antimeridian_edge(_polygons(geom)):
+        return {"type": "Polygon", "coordinates": [ring(minx, maxx)]}
+    count = math.ceil((maxx - minx) / _MAX_SLICE_DEG)
+    step = (maxx - minx) / count
+    return {"type": "MultiPolygon", "coordinates": [
+        [ring(minx + i * step, minx + (i + 1) * step)] for i in range(count)]}
+
+
+def _cells_for(shape_obj, res: int):
+    """Cells of one shape. At the coarsest resolution a cell is some 170 km
+    across, so any overlap counts: over-admitting is better than losing places
+    near the edge of the region."""
+    overlap = getattr(_h3, "h3shape_to_cells_experimental", None)
+    if res == _COARSEST_POLYFILL_RES and overlap is not None:
+        try:
+            return overlap(shape_obj, res, contain="overlap")
+        except Exception as exc:                               # noqa: BLE001
+            logger.warning("h3 overlap fill failed, using centre fill: %s", exc)
+    return _h3.h3shape_to_cells(shape_obj, res)
+
+
 def _polyfill(geom) -> set[str]:
     if not _H3_AVAILABLE:
         return set()
     try:
-        shape_obj = _h3.geo_to_h3shape(_mapping(geom))
+        shapes = [_h3.geo_to_h3shape(_mapping(part)) for part in _lng_slices(geom)]
     except Exception:
         return set()
     minx, miny, maxx, maxy = geom.bounds
     start = _pick_polyfill_resolution(
         max(0.0, (maxx - minx) * (maxy - miny)), (miny + maxy) / 2.0)
-    tried: list[int] = []
-    for res in (start, 5, 3):
-        if res in tried:
-            continue
-        tried.append(res)
+    # Never finer than ``start``: filling a continent at res 5 only to throw it
+    # away held the event loop for over a second.
+    ladder = [start] + [r for r in (5, 3, _COARSEST_POLYFILL_RES) if r < start]
+    for res in ladder:
         try:
-            cells = _h3.h3shape_to_cells(shape_obj, res)
-            if len(cells) <= H3_POLYFILL_MAX_CELLS:
-                return set(cells)
+            cells: set[str] = set()
+            for shape_obj in shapes:
+                cells.update(_cells_for(shape_obj, res))
+                if len(cells) > H3_POLYFILL_MAX_CELLS:
+                    break
+            else:
+                # Empty means smaller than a cell: the caller takes the single
+                # cell at the region, not a coarser (vastly larger) one.
+                return cells
         except Exception:
             continue
     return set()
@@ -562,12 +643,10 @@ def region_from_geojson(bounds: dict) -> Optional[ResolvedRegion]:
             cover = {H3_CENTROID_RESOLUTION: {_h3.latlng_to_cell(rp.y, rp.x, H3_CENTROID_RESOLUTION)}}
         except Exception:
             cover = {}
-    minx, miny, maxx, maxy = union.bounds
     region = ResolvedRegion(
         cover_by_res=cover,
         resolutions=tuple(sorted(cover.keys())),
-        bbox_geojson={"type": "Polygon", "coordinates": [[
-            [minx, miny], [maxx, miny], [maxx, maxy], [minx, maxy], [minx, miny]]]},
+        bbox_geojson=_bbox_gate(union),
         h3_terms=_es_h3_terms(cover),
         union=union,
         prepared=_prep(union),
@@ -1407,7 +1486,11 @@ class ScopeInfo(BaseModel):
 def _bbox_list(bbox_geojson: Optional[dict]) -> Optional[list[float]]:
     """``[w, s, e, n]`` of a region's envelope polygon, or None if it has none."""
     try:
-        ring = bbox_geojson["coordinates"][0]
+        coords = bbox_geojson["coordinates"]
+        if bbox_geojson.get("type") == "MultiPolygon":
+            ring = [pt for polygon in coords for pt in polygon[0]]
+        else:
+            ring = coords[0]
         xs = [float(pt[0]) for pt in ring]
         ys = [float(pt[1]) for pt in ring]
     except Exception:
