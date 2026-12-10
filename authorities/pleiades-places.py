@@ -141,7 +141,7 @@ def title_toponyms(title, toponyms):
     held = {t['toponym_id'].rpartition('@')[0].casefold() for t in toponyms}
     out = []
     for name in [title] + [p.strip() for p in title.split('/')]:
-        if len(name) > 1 and name.casefold() not in held:
+        if name and name.casefold() not in held:
             held.add(name.casefold())
             out.append({'toponym_id': f"{name}@und"})
     return out
