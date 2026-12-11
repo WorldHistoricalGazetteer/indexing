@@ -1147,7 +1147,7 @@ AUTHORITIES = [
         'license_spdx': 'custom-chgis-academic',  # WHG custom License row (non-SPDX terms)
         'license_url': 'https://chgis.fas.harvard.edu/data/chgis/v6/',
         'rights_holder': 'Fairbank Center for Chinese Studies, Harvard University & Center for Historical Geographical Studies, Fudan University',
-        'source_url': 'https://chgis.fairbank.fas.harvard.edu/',
+        'source_url': 'https://chgis.fas.harvard.edu/',
         'contributors': [],
         'api_item': '',
         'citation': 'China Historical GIS / Temporal Gazetteer (TGAZ). Harvard University & Fudan University. https://sites.fas.harvard.edu/~chgis/',
