@@ -31,6 +31,8 @@ AAT_CACHE_DIR = DATA_DIR / "aat_cache"
 # ---------------------------------------------------------------------------
 # AAT bulk download URL  (explicit export — separate .nt files)
 # ---------------------------------------------------------------------------
+# RETIRED by Getty (Dec 2026, place#398): returns 404; the cached AAT data under data/aat_cache is the
+# only copy. New bulk files (Linked Art JSON-LD, CSV) are promised at data.getty.edu/vocabularies/docs.
 AAT_EXPLICIT_DUMP_URL = "http://aatdownloads.getty.edu/VocabData/explicit.zip"
 
 # Filename for the metadata file that tracks last-modified / etag

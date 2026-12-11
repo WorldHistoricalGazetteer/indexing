@@ -576,19 +576,23 @@ AUTHORITIES = [
     {  # 2024: 3m+ places
         'dataset_name': 'Getty TGN',
         'namespace': 'tgn',
-        'redistributable': True,  # ODC-By-1.0 (attribution)
-        # Verified 2026-06-06 against getty.edu/research/tools/vocabularies/obtain.
-        'citation_text': 'Getty Thesaurus of Geographic Names (TGN), J. Paul Getty Trust.',
-        'license_spdx': 'ODC-By-1.0',
-        'license_url': 'https://opendatacommons.org/licenses/by/1-0/',
+        'redistributable': True,  # CC0-1.0 since Dec 2026 (was ODC-By-1.0); place#398
+        # Verified 2026-12-11 against getty.edu/research-conservation/tools-databases/vocabularies/faqs/.
+        'citation_text': 'Contains information from the Getty Thesaurus of Geographic Names (TGN), J. Paul Getty Trust, which is made available under CC0.',
+        'license_spdx': 'CC0-1.0',
+        'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
         'rights_holder': 'J. Paul Getty Trust',
-        'source_url': 'https://www.getty.edu/research/tools/vocabularies/tgn/',
+        'source_url': 'https://www.getty.edu/research/vocabularies/tgn',
         'contributors': [],
         'api_item': 'https://vocab.getty.edu/tgn/<id>.jsonld',
-        'web_item': 'https://vocab.getty.edu/tgn/<id>',  # place#121: source human page
-        'citation': 'The Getty Thesaurus of Geographic Names® (TGN) is provided by the J. Paul Getty Trust under the Open Data Commons Attribution License (ODC-By) 1.0. https://www.getty.edu/research/tools/vocabularies/tgn/',
+        'web_item': 'https://www.getty.edu/research/vocabularies/tgn/<id>',  # place#121: source human page (vocab.getty.edu/tgn/<id> now answers with JSON; place#398)
+        'citation': 'Contains information from the Getty Thesaurus of Geographic Names® (TGN), J. Paul Getty Trust, which is made available under CC0. https://www.getty.edu/research/vocabularies/tgn',
         'files': [
             {
+                # RETIRED by Getty (Dec 2026, place#398): this address now returns 404, and the
+                # N-Triples/XML downloads are not coming back. Our last copy is
+                # /ix1/ishi/data/authorities/tgn/explicit.zip (2026-07-30). Getty promises Linked Art
+                # JSON-LD and CSV bulk files at https://data.getty.edu/vocabularies/docs#data-downloads.
                 'url': 'http://tgndownloads.getty.edu/VocabData/explicit.zip',
                 'file_type': 'nt',
                 'filters': [
