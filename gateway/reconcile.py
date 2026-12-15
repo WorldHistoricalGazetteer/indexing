@@ -592,6 +592,42 @@ def _normalise_variants(
     return variants, vectors
 
 
+def _is_radial(req: "ReconcileRequest") -> bool:
+    return req.lat is not None and req.lng is not None and bool(req.radius)
+
+
+def _secondary_regions(req: "ReconcileRequest"):
+    """Scopes requested alongside the primary one (place#400).
+
+    The primary scope is, in order of precedence, ``contained_in``, then the
+    radial disc, then ``bounds`` (unchanged). Every other requested scope is
+    returned here to be intersected with it. Returns
+    ``(regions, names, unbuilt_names)``; a scope that could not be built is
+    named in ``unbuilt_names`` so the caller can fail closed.
+    """
+    wanted: list[str] = []
+    if req.contained_in:
+        if _is_radial(req):
+            wanted.append("radius")
+        if req.bounds:
+            wanted.append("bounds")
+    elif _is_radial(req) and req.bounds:
+        wanted.append("bounds")
+
+    regions, names, unbuilt = [], [], []
+    for name in wanted:
+        if name == "radius":
+            r = spatial.region_from_circle(req.lat, req.lng, req.radius)
+        else:
+            r = spatial.region_from_geojson(req.bounds)
+        if r is None:
+            unbuilt.append(name)
+        else:
+            regions.append(r)
+            names.append(name)
+    return regions, names, unbuilt
+
+
 def _build_scope_info(req: "ReconcileRequest", region) -> Optional["ScopeInfo"]:
     """Describe how the requested geographic scope was applied.
 
@@ -829,7 +865,7 @@ async def _reconcile_search(req: ReconcileRequest, st):
                 region = await spatial.resolve_region(req.contained_in, client, auth)
             except spatial.RegionError as exc:
                 raise HTTPException(status_code=422, detail=str(exc))
-        elif req.lat is not None and req.lng is not None and req.radius:
+        elif _is_radial(req):
             # Radial filter as an H3 disc. Answering "near this point" needs no
             # geometry at all — every indexed geometry already carries an H3 cover —
             # so this path builds no polygon, unions nothing and prepares nothing.
@@ -837,8 +873,26 @@ async def _reconcile_search(req: ReconcileRequest, st):
         elif req.bounds:
             region = spatial.region_from_geojson(req.bounds)
 
+        # place#400: the remaining requested scopes are INTERSECTED with the
+        # primary one instead of being dropped (before, `contained_in` silently
+        # replaced `lat/lng/radius` and `bounds`). They are refined in Python
+        # after the primary prefilter, so they can only narrow — never widen —
+        # and cost nothing when absent.
+        extra_regions, extra_names, extra_unbuilt = _secondary_regions(req)
+
         scope = _build_scope_info(req, region)
         st.mark("region")
+        if scope is not None and scope.applied and extra_names:
+            note = "Also intersected with: " + ", ".join(extra_names) + "."
+            scope.message = f"{scope.message} {note}".strip() if scope.message else note
+        if scope is not None and scope.applied and extra_unbuilt:
+            # A scope that was asked for but cannot be built must fail closed,
+            # exactly as the primary one does (place#144).
+            scope.applied = False
+            scope.mode = "none"
+            scope.message = ("Could not build the requested " + ", ".join(extra_unbuilt)
+                             + " scope, so no results are returned rather than "
+                               "results that ignore it.")
 
         if scope is not None and not scope.applied:
             # FAIL CLOSED. A scope was explicitly requested but no spatial
@@ -1114,6 +1168,12 @@ async def _reconcile_search(req: ReconcileRequest, st):
             raw_hits = await spatial.apply_containment_async(
                 raw_hits, region, req.containment, req.relation, reader=reader,
             )
+            for extra in extra_regions:
+                raw_hits = await spatial.apply_containment_async(
+                    raw_hits, extra, req.containment, req.relation, reader=reader,
+                )
+                if spatial.exact_degraded(extra, req.containment):
+                    spatial.mark_scope_degraded(scope)
             # An `exact` request that found no polygon behind the region was
             # answered by the fuzzy test. Say so — `applied: true, mode:
             # "polygon"` is true of the region and silent about its precision,
