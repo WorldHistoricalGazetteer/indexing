@@ -482,6 +482,23 @@ async def search(req: SearchRequest):
             region=region, contained_in=req.contained_in, bounds=req.bounds)
         spatially_scoped = region is not None or bool(req.bounds)
 
+        # place#400: `bounds` used to be silently DROPPED whenever `contained_in`
+        # was also sent. It is now intersected with it, refined in Python after
+        # the primary prefilter (so it can only narrow). Same contract as
+        # /api/reconcile: a scope that cannot be built fails closed.
+        extra_region = None
+        if req.contained_in and req.bounds and scope is not None and scope.applied:
+            extra_region = spatial.region_from_geojson(req.bounds)
+            if extra_region is None:
+                scope.applied = False
+                scope.mode = "none"
+                scope.message = ("Could not build the requested bounds scope, so no "
+                                 "results are returned rather than results that "
+                                 "ignore it.")
+            else:
+                note = "Also intersected with: bounds."
+                scope.message = f"{scope.message} {note}".strip() if scope.message else note
+
         if scope is not None and not scope.applied:
             # FAIL CLOSED. Until 2026-08-31 search answered this case
             # GLOBALLY: `contained_in: ["un:not_a_real_place"]` returned Paris
@@ -804,6 +821,13 @@ async def search(req: SearchRequest):
             raw_hits = await spatial.apply_containment_async(
                 raw_hits, region, req.containment, req.relation, reader=reader,
             )
+            if extra_region is not None:
+                raw_hits = await spatial.apply_containment_async(
+                    raw_hits, extra_region, req.containment, req.relation,
+                    reader=reader,
+                )
+                if spatial.exact_degraded(extra_region, req.containment):
+                    spatial.mark_scope_degraded(scope)
             # An `exact` request that found no polygon behind the region was
             # answered by the fuzzy test. Say so — `applied: true, mode:
             # "polygon"` is true of the region and silent about its precision,
