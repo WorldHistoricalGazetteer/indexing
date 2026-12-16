@@ -611,7 +611,11 @@ def _secondary_regions(req: "ReconcileRequest"):
             wanted.append("radius")
         if req.bounds:
             wanted.append("bounds")
-    elif _is_radial(req) and req.bounds:
+    elif _is_radial(req) and req.bounds and (req.query or "").strip():
+        # Only for a NAMED query. A name-less circle arrives from WHG's Django
+        # app with the circle repeated as `bounds` (whg3 api/crc_client.py, to
+        # get past the no-query guard), so intersecting it would clip the disc
+        # with its own polygon and report a scope the caller never sent.
         wanted.append("bounds")
 
     regions, names, unbuilt = [], [], []

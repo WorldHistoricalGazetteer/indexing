@@ -38,6 +38,11 @@ class TestSecondaryRegions(unittest.TestCase):
         self.assertEqual(names, ["bounds"])
         self.assertEqual(len(regions), 1)
 
+    def test_nameless_circle_ignores_the_bounds_django_echoes(self):
+        for q in (None, "", "  "):
+            req = ReconcileRequest(query=q, bounds=BOX, lat=52, lng=0, radius=10)
+            self.assertEqual(_secondary_regions(req), ([], [], []), repr(q))
+
     def test_unbuildable_scope_is_reported_not_dropped(self):
         req = ReconcileRequest(query="x", contained_in=["un:gbr"],
                                bounds={"type": "GeometryCollection",
