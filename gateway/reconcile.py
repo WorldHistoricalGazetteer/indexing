@@ -333,7 +333,8 @@ class ReconcileRequest(BaseModel):
     radius: Optional[float] = Field(
         None,
         description="Radius in km for a radial filter. Resolved as an H3 disc — no "
-                    "polygon is built — at a resolution chosen from the radius.",
+                    "polygon is built — at a resolution chosen from the radius. "
+                    "With no `query`, results are ordered nearest first.",
     )
     contained_in: Optional[list[str]] = Field(
         None,
@@ -596,6 +597,16 @@ def _is_radial(req: "ReconcileRequest") -> bool:
     return req.lat is not None and req.lng is not None and bool(req.radius)
 
 
+def _nearest_first(lat: float, lng: float) -> dict:
+    """ES sort clause: distance from the centre to a place's nearest ``repr_point``."""
+    return {"_geo_distance": {
+        "geometries.repr_point": {"lat": lat, "lon": lng},
+        "order": "asc",
+        "mode": "min",
+        "nested": {"path": "geometries"},
+    }}
+
+
 def _secondary_regions(req: "ReconcileRequest"):
     """Scopes requested alongside the primary one (place#400).
 
@@ -612,9 +623,9 @@ def _secondary_regions(req: "ReconcileRequest"):
         if req.bounds:
             wanted.append("bounds")
     elif _is_radial(req) and req.bounds and (req.query or "").strip():
-        # Only for a NAMED query. A name-less circle arrives from WHG's Django
-        # app with the circle repeated as `bounds` (whg3 api/crc_client.py, to
-        # get past the no-query guard), so intersecting it would clip the disc
+        # Only for a NAMED query. A name-less circle can arrive from WHG's
+        # Django app with the circle repeated as `bounds` (whg3
+        # api/crc_client.py, from when a bare circle was rejected), so intersecting it would clip the disc
         # with its own polygon and report a scope the caller never sent.
         wanted.append("bounds")
 
@@ -811,7 +822,7 @@ async def _reconcile_search(req: ReconcileRequest, st):
     ns_searched = list(req.namespaces or [])
     # Echoed alongside it (place#294): the exclusion that really applies.
     ns_excluded = [] if req.namespaces else list(req.exclude_namespaces or [])
-    if not has_query and not req.contained_in and not req.bounds:
+    if not has_query and not req.contained_in and not req.bounds and not _is_radial(req):
         return ReconcileResponse(namespaces_searched=ns_searched, namespaces_excluded=ns_excluded)
     pure_spatial = not has_query
 
@@ -1148,6 +1159,12 @@ async def _reconcile_search(req: ReconcileRequest, st):
             # search hit's payload is a separate decision from fixing reconcile.
             extra_source=["types"],
         )
+        # A name-less circle has no match score, so nearest-first is the only
+        # meaningful order. It must be Elasticsearch's sort, not a later one:
+        # the pool is capped, and an unsorted cap keeps an arbitrary slice of
+        # the disc. Every later step preserves the order of equal scores.
+        if pure_spatial and _is_radial(req):
+            places_body["sort"] = [_nearest_first(req.lat, req.lng)]
         places_resp = await client.post(
             f"{ES_BACKEND}/{PLACES_INDEX}/_search",
             json=places_body,
