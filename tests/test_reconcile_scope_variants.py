@@ -175,11 +175,11 @@ class TestVariantQueryBuilding(unittest.TestCase):
         self.assertEqual(dis_max["tie_breaker"], 0.0)
         self.assertEqual(len(dis_max["queries"]), 3)
         # primary clause is unwrapped and unboosted
-        self.assertEqual(dis_max["queries"][0], {"term": {"name.keyword": "Sarum"}})
+        self.assertEqual(dis_max["queries"][0], {"term": {"name.raw": "sarum"}})
         for clause, form in zip(dis_max["queries"][1:], ["Old Sarum", "Searoburh"]):
             self.assertEqual(clause["bool"]["boost"], VARIANT_SCORE_WEIGHT)
             self.assertEqual(clause["bool"]["must"],
-                             [{"term": {"name.keyword": form}}])
+                             [{"term": {"name.raw": form.lower()}}])
 
     def test_namespace_filter_still_wraps_the_variant_query(self):
         body = build_toponym_query("Sarum", "exact", namespaces=["gn"],
