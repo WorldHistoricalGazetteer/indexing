@@ -130,3 +130,18 @@ resumed."
   checkpoint does not flush the doc buffer, up to 2,000 docs lost); `kain_par`
   `un` `nl` publish `source_year` (whg3 needs a registry field); search/app
   years still historical vs astronomical pl/tm (website switch needed).
+
+### 2026-12-22 ~08:30 UTC
+- #405 (from whg3 session "edops"): `geom_class` on hits and place records, LIVE
+  (af8c15e); commented on #405 and replied. Gateway restarted on af8c15e, which
+  also deployed #286 (fclasses -> AAT): verified, fclasses=["P"] 0.16 s.
+- #406 filed: OSM/OHM area ways are LineStrings in the live index. Fixed by the
+  osm/ohm re-extract; verify `osm:w` has a large `area` count afterwards.
+- `rebuild/wd-extract` and `rebuild/tgn-extract` merged and pushed (4cf9987).
+  `toponyms.historic_flag` added to the live mapping.
+- Rebuild notes from the wd/tgn work: wd was reading the 2025-07 dump, now reads
+  /ix1/ishi/data/authorities/wd/latest-all.json.gz (gzip check: Slurm job
+  12606164, log /vast/ishi/elastic/logs/wd-gzip-t-12606164.log). Delete old wd
+  docs on re-index (off-Earth places no longer staged). Run wd via
+  `ingest_all_authorities`. Do not use `scripts/reingest.sbatch tgn`.
+- Open: Fable deciding TGN-Wikidata co-reference (#259) and TGN title language.
