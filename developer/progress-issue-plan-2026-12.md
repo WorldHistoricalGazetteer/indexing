@@ -101,3 +101,14 @@ resumed."
   datasets get no `aat_ids` (add under #402).
 - Test baseline on origin/main: 33 failing entries before this work (missing
   local deps and older failures); compare, do not expect green.
+- 2026-12-22 07:35 UTC: #364 pipeline installed (rollback in
+  `logs/extract_namespace.pipeline.rollback-20261222.json`). Crosswalk fixed,
+  committed, and synced to `types` index (rollback
+  `logs/types-crosswalk-rollback-20261222.jsonl`). Pilot pl 31,878 and tm 59,310
+  enriched, 0 errors.
+- **RUNNING: live AAT write** on pitt, `scripts/aat_apply_all.sh` (all
+  namespaces but gb, small to large; gn, wd, osm last; hours). Log
+  `logs/aat_apply_20261222.log`; markers `logs/aat_apply_20261222/*.done`,
+  `STOPPED`, `ALL_DONE`. To resume, rerun the script with the same list.
+- Pulling on pitt as stg135 needs `ssh -A pitt 'cd /vast/ishi/elastic && umask
+  002 && git pull --ff-only origin main'`.
