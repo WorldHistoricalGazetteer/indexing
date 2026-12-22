@@ -23,7 +23,7 @@ resumed."
    `final/` files → measure → clustering parity → fclasses translation and
    deprecation.
 2. [ ] **Small fixes:** ~~#291~~ done, #364 (install pipeline), #290 (merge
-   (2026-12-22: #285, #291 closed; #290 merged; #364 installed; #341 awaiting compaction check.)
+   (2026-12-22: #285, #291 closed; #290 merged; #364 installed; #341 compaction confirmed, deleted=36.)
    `origin/fix/wd-qid-titles`), #285 (browser check), #341 (overlay cleanup).
 3. [ ] **Batched rebuild:** settle #312, #305, #175 first. Land #290, #270,
    #259, #258, #389, #288, #369, #249, #246 → re-extract wd (~96 h), tgn, osm,
