@@ -137,6 +137,29 @@ def get_geom_reader(now: float | None = None):
         return _reader
 
 
+#: How often each worker refreshes its reader heartbeat when idle. Must stay well
+#: under ``geom_overlay.HEARTBEAT_STALE_S``.
+HEARTBEAT_TICK_S = 60.0
+
+
+async def keep_reader_announced() -> None:
+    """Open this worker's geom reader and keep its heartbeat current.
+
+    The heartbeat is otherwise written only as a side effect of a request that
+    reads geometry, so an idle worker looked dead to the nightly compactor and
+    no folded overlay was ever deleted (place#341). Runs off the event loop: an
+    unresponsive store volume must not stall requests.
+    """
+    while True:
+        try:
+            reader = await asyncio.to_thread(get_geom_reader)
+            if reader is not None:
+                await asyncio.to_thread(reader.tick)
+        except Exception as exc:  # noqa: BLE001 — a heartbeat must never stop the loop
+            logger.warning("geom reader heartbeat failed: %s", exc)
+        await asyncio.sleep(HEARTBEAT_TICK_S)
+
+
 def _store_epoch() -> int:
     """The open reader's generation epoch, or -1 when no reader is open.
 

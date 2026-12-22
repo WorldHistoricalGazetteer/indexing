@@ -126,6 +126,7 @@ async def _warm_aat_labels():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from . import spatial
     logger.info(f"Gateway starting — ES: {ES_BACKEND}, Kibana: {KIBANA_BACKEND}")
     # Pre-warm the Symphonym model (lazy import — won't crash if unavailable)
     try:
@@ -139,7 +140,9 @@ async def lifespan(app: FastAPI):
     # slow `types` read must not delay startup, and
     # /api/search loads it lazily anyway if this has not finished.
     aat_warm = asyncio.create_task(_warm_aat_labels())
+    heartbeat = asyncio.create_task(spatial.keep_reader_announced())
     yield
+    heartbeat.cancel()
     aat_warm.cancel()
     sweeper.cancel()
     try:
