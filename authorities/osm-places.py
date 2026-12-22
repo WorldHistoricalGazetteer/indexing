@@ -21,7 +21,8 @@ from shapely.geometry import mapping
 
 
 from processing.osm_names import display_name, unlisted_names
-from processing.helpers import (enrich_geometry, write_staged_place_doc,
+from processing.helpers import (
+    node_location_storage, enrich_geometry, write_staged_place_doc,
                                language_subtag_or_none, record_rejected_name_subkey,
                                report_rejected_name_subkeys)
 from processing.settings import DATA_DIR, OSM_STATE_FILE
@@ -430,9 +431,12 @@ class OSMHandler(osmium.SimpleHandler):
         not disturb area assembly: it applies to the yielded stream, not to the
         location index.
         """
+        storage = node_location_storage("osm")
+        print(f"Node index: {storage}")
+
         # Pass 1 — area assembly. Closed, area-tagged ways become polygons.
         fp_areas = (osmium.FileProcessor(path)
-                    .with_locations()   # default storage IS 'flex_mem'
+                    .with_locations(storage)
                     .with_areas()
                     .with_filter(osmium.filter.KeyFilter(*TYPE_KEYS)))
         for obj in fp_areas:
@@ -441,7 +445,7 @@ class OSMHandler(osmium.SimpleHandler):
 
         # Pass 2 — everything else. Ways already polygonised are skipped.
         fp = (osmium.FileProcessor(path)
-              .with_locations()   # default storage IS 'flex_mem'
+              .with_locations(storage)
               .with_filter(osmium.filter.KeyFilter(*TYPE_KEYS)))
         for obj in fp:
             if isinstance(obj, osmium.osm.Node):
@@ -557,7 +561,7 @@ def index_osm_optimized(pbf_file):
             print(f"Starting Single-Pass Ingestion: {active_pbf}")
 
             handler = OSMHandler(tracker, add_to_buffer)
-            handler.apply_file(str(active_pbf), locations=True, idx='flex_mem')
+            handler.apply_file(str(active_pbf))
 
             flush_buffer()
             tracker.save_state()

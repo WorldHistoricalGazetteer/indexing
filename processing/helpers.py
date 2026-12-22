@@ -21,6 +21,7 @@ from shapely.ops import transform
 from shapely.validation import make_valid as shapely_make_valid
 from pyproj import Transformer, CRS
 from typing import Iterable
+import os
 import re
 import json
 import logging
@@ -1920,3 +1921,18 @@ def report_rejected_name_subkeys():
         print(f"    {n:>10,}  name:{k}")
     if len(_REJECTED_NAME_SUBKEYS) > 40:
         print(f"    ... {len(_REJECTED_NAME_SUBKEYS) - 40} more distinct subkeys")
+
+
+def node_location_storage(name: str) -> str:
+    """The pyosmium ``with_locations()`` storage for a planet-scale pass.
+
+    A file on the job's local scratch, so node locations are paged rather than
+    held in RAM; ``flex_mem`` only where there is no scratch (small local runs).
+    With ``flex_mem`` the OSM extract's area pass was OOM-killed at 120G, while
+    the file-backed way-polygon pass covered the planet in 96G (place#145).
+    Any pass over a planet file must use this.
+    """
+    scratch = os.environ.get("SLURM_SCRATCH") or os.environ.get("TMPDIR")
+    if scratch and os.path.isdir(scratch):
+        return f"dense_file_array,{os.path.join(scratch, f'nodes_{name}.idx')}"
+    return "flex_mem"
