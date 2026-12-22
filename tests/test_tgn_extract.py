@@ -62,7 +62,7 @@ def _fixture(path):
               start="-0146", end="0450"),
         _term("9-en", "Bologna", "en", pred="prefLabelGVP",
               kind="OfficialName"),
-        # A later per-language prefLabel must not displace the GVP title.
+        # A non-English prefLabel must not displace the GVP title.
         _term("10-es", "Bolonia", "es", pred="prefLabel"),
         # One spelling, published both as a historic and as a current term.
         _term("100", "Bononia", historic="historic", end="-0001"),
@@ -72,6 +72,24 @@ def _fixture(path):
         # A place whose only term is a code keeps it.
         _term("200", "XY", concept="1000002", pred="prefLabelGVP",
               kind="FIPSCode"),
+        # `en` preferred beats both GVP and an earlier `en-GB` preferred.
+        _term("300", "Wien", "de", concept="1000010", pred="prefLabelGVP"),
+        _term("301", "Vienna-GB", "en-GB", concept="1000010", pred="prefLabel"),
+        _term("302", "Vienna", "en", concept="1000010", pred="prefLabel"),
+        _term("303", "Vindobona", "en", concept="1000010"),
+        # No `en`: the first `en-*` preferred term, not the GVP one.
+        _term("310", "Kobenhavn", "da", concept="1000011", pred="prefLabelGVP"),
+        _term("311", "Copenhagen", "en-US", concept="1000011", pred="prefLabel"),
+        _term("312", "Cheapinghaven", "en-GB", concept="1000011",
+              pred="prefLabel"),
+        # An English altLabel never titles; nor does a non-English prefLabel.
+        _term("320", "Praha", "cs", concept="1000012", pred="prefLabelGVP"),
+        _term("321", "Prague", "en", concept="1000012"),
+        _term("322", "Praga", "es", concept="1000012", pred="prefLabel"),
+        # An English preferred term that is a code is not emitted, so no title.
+        _term("330", "Roma", "it", concept="1000013", pred="prefLabelGVP"),
+        _term("331", "IT", "en", concept="1000013", pred="prefLabel",
+              kind="ISOalpha2"),
     ])
     rel = f"{V}/tgn/rel/1000001-broader-1000003"
     hier = _t(rel, ONT + "estStart", f'"-0015"^^<{GYEAR}>') + \
@@ -117,12 +135,14 @@ class TgnExtractTests(unittest.TestCase):
             zip_path = Path(tmp) / "explicit.zip"
             _fixture(zip_path)
             docs = []
+            out = io.StringIO()
             with mock.patch.object(
                     tgn, "write_staged_place_doc",
                     lambda namespace, doc: docs.append(doc)), \
-                    contextlib.redirect_stdout(io.StringIO()):
+                    contextlib.redirect_stdout(out):
                 tgn.index_tgn(str(zip_path))
             cls.relations = parse_relation_dates(zip_path)
+        cls.output = out.getvalue()
         cls.docs = {d["place_id"]: d for d in docs}
         cls.toponyms = {t["toponym_id"]: t
                         for t in cls.docs["tgn:1000001"]["toponyms"]}
@@ -136,6 +156,18 @@ class TgnExtractTests(unittest.TestCase):
         self.assertEqual(
             [t["toponym_id"] for t in self.docs["tgn:1000002"]["toponyms"]],
             ["XY@und"])
+
+    def test_title_prefers_the_english_preferred_term(self):
+        self.assertEqual(
+            {i: self.docs[f"tgn:{i}"]["title"]
+             for i in ("1000010", "1000011", "1000012", "1000013")},
+            {"1000010": "Vienna", "1000011": "Copenhagen",
+             "1000012": "Praha", "1000013": "Roma"})
+
+    def test_title_sources_are_counted(self):
+        # GVP: 1000001, 1000002, 1000012, 1000013; English: 1000010, 1000011.
+        self.assertIn("Titles: 2 English preferred term, 4 prefLabelGVP "
+                      "fallback, 0 first-toponym fallback (of 6)", self.output)
 
     def test_historic_flag(self):
         self.assertEqual(self.toponyms["Felsina@en"]["historic_flag"], "historic")
