@@ -60,13 +60,22 @@ class MissingInput(RuntimeError):
 
 
 def normalise_name(name: str) -> str:
-    """NFKC, casefold, strip combining marks, punctuation to space, collapse."""
+    """NFKC, casefold, strip diacritics, punctuation to space, collapse.
+
+    Marks are stripped only from Latin, Greek and Cyrillic letters: in scripts
+    such as Devanagari or Thai they are vowels, and dropping them would make
+    different names equal.
+    """
     text = unicodedata.normalize("NFKC", name).casefold()
     chars = []
+    strip = False
     for ch in unicodedata.normalize("NFD", text):
         category = unicodedata.category(ch)
         if category.startswith("M"):
-            continue
+            if strip:
+                continue
+        else:
+            strip = unicodedata.name(ch, "").startswith(("LATIN", "GREEK", "CYRILLIC"))
         chars.append(" " if category.startswith("P") else ch)
     return " ".join(unicodedata.normalize("NFC", "".join(chars)).split())
 
