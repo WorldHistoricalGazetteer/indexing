@@ -25,7 +25,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from processing.temporal import attested_at, bounded, lifespan
+from processing.temporal import to_astronomical
 
 # gYear literal on a term URI: <…/tgn/term/8-en> <…#estStart> "1800"^^<…gYear>
 _TERM_DATE_RE = re.compile(
@@ -57,11 +57,18 @@ PLACEHOLDER_YEAR = _default_release_year()
 
 
 def parse_gyear(s: str) -> int | None:
-    """XSD gYear → int. Handles zero-padded + negative (BCE) years: ``-0015`` → -15."""
+    """Getty gYear → astronomical int year.
+
+    Getty writes HISTORICAL numbers despite typing them ``xsd:gYear``: the
+    relation commented "from 146 BCE" carries ``"-0146"``, not ``"-0145"``
+    (checked in the 2026-01 ``explicit.zip``). So BCE values are shifted by one
+    to astronomical numbering here (place#369): ``-0146`` → ``-145``.
+    """
     try:
-        return int(s.strip())
+        year = int(s.strip())
     except (ValueError, AttributeError):
         return None
+    return to_astronomical(year)
 
 
 def timespan(start: int | None, end: int | None,

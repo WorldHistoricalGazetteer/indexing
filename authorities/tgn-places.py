@@ -24,6 +24,12 @@ from processing.tgn_temporal import parse_gyear, parse_relation_dates, timespan
 
 NAMESPACE = "tgn"
 
+#: ``gvp:termKind`` values that mark a term as an administrative CODE, not a
+#: name (``US``, ``840``, ``CA``). Getty states this itself, so no string
+#: heuristic is involved (place#249).
+CODE_TERM_KINDS = frozenset(
+    {"FIPSCode", "ISOalpha2", "ISOalpha3", "ISOnumeric3", "USPSCode"})
+
 
 def decode_nt_string(s):
     """Decode N-Triples Unicode escapes like \\uXXXX and \\UXXXXXXXX"""
@@ -154,6 +160,9 @@ def build_side_index(zip_path):
 
     VALID_LABEL_PREDS = ("prefLabelGVP", "altLabel", "prefLabel")
 
+    code_terms = set()  # term_uri whose termKind is in CODE_TERM_KINDS
+    historic_terms = {}  # term_uri -> "historic" | "currentAndHistoric"
+
     print("Step 3/4: Loading Terms, Concept-Term Links, and Term Dates...")
     for i, line in enumerate(stream_nt(zip_path, "TGNOut_2Terms.nt"), 1):
         parsed = parse_nt(line)
@@ -170,8 +179,13 @@ def build_side_index(zip_path):
             if isinstance(obj, tuple): continue  # Skip literals
             tgn_id = subj.split("/tgn/")[-1]
 
-            if pred.endswith("prefLabelGVP") or pred.endswith("prefLabel"):
+            # prefLabelGVP (Getty's one default name) wins. A concept also has
+            # a prefLabel per language, and taking the last of those in file
+            # order titled Paris "París" and Germany in Arabic.
+            if pred.endswith("prefLabelGVP"):
                 place_pref[tgn_id] = obj
+            elif pred.endswith("prefLabel"):
+                place_pref.setdefault(tgn_id, obj)
 
             place_terms[tgn_id].append(obj)
 
@@ -183,12 +197,23 @@ def build_side_index(zip_path):
                 d = term_dates.setdefault(subj, [None, None])
                 d[0 if pred.endswith("estStart") else 1] = y
 
+        elif pred.endswith("#termKind"):
+            if str(obj).rsplit("/", 1)[-1] in CODE_TERM_KINDS:
+                code_terms.add(subj)
+
+        # Getty's export publishes only these two values; no flag = not marked
+        elif pred.endswith("#historicFlag"):
+            flag = str(obj).rsplit("/", 1)[-1]
+            if flag in ("historic", "currentAndHistoric"):
+                historic_terms[subj] = flag
+
         if i % 1_000_000 == 0:
             sys.stdout.write(f"\r  {i:,} triples")
             sys.stdout.flush()
 
     print(f"\n  ✓ {len(term_literals):,} terms, {len(place_terms):,} concepts linked, "
-          f"{len(term_dates):,} dated terms")
+          f"{len(term_dates):,} dated terms, {len(historic_terms):,} historic-flagged, "
+          f"{len(code_terms):,} code terms")
 
     place_types = load_place_types(zip_path)
 
@@ -197,7 +222,7 @@ def build_side_index(zip_path):
     print(f"  ✓ {len(relation_dates):,} places with relation dates")
 
     return (coordinates, place_map, term_literals, place_pref, place_terms,
-            place_types, term_dates, relation_dates)
+            place_types, term_dates, relation_dates, historic_terms, code_terms)
 
 
 def index_tgn(zip_path):
@@ -206,7 +231,8 @@ def index_tgn(zip_path):
     print("=" * 60)
 
     (coordinates, place_map, term_literals, place_pref, place_terms,
-     place_types, term_dates, relation_dates) = build_side_index(zip_path)
+     place_types, term_dates, relation_dates,
+     historic_terms, code_terms) = build_side_index(zip_path)
 
     # --- SANITY CHECK ---
     print("\n🔎 RUNNING SANITY CHECK (First 5 records)...")
@@ -239,15 +265,20 @@ def index_tgn(zip_path):
 
     # Build a helper to create a doc from a tgn_id + optional (lat, lon)
     def make_doc(tgn_id, lat=None, lon=None):
-        term_uris = set(place_terms.get(tgn_id, []))
+        # Sorted, so the same source always yields the same document.
+        term_uris = sorted(set(place_terms.get(tgn_id, [])))
 
-        toponyms = []
-        seen_ids = set()
-        for term_uri in term_uris:
-            literal_data = term_literals.get(term_uri)
-            if not literal_data:
-                continue
-            name, lang = literal_data
+        # Drop administrative codes (place#249) — unless a place has nothing
+        # else, which would otherwise delete the place from the extract.
+        names = [u for u in term_uris if u in term_literals and u not in code_terms]
+        if not names:
+            names = [u for u in term_uris if u in term_literals]
+
+        # Several terms can share one name@lang: merge them into one toponym,
+        # keeping every date and the historic/current distinction (place#258).
+        merged = {}  # toponym_id -> {"dates": set, "flags": set}
+        for term_uri in names:
+            name, lang = term_literals[term_uri]
             # ⚠ `und` (ISO 639-2 "undetermined"), never an empty tag. The
             # `extract_namespace` ingest pipeline discards any toponym whose
             # language segment is empty —
@@ -265,18 +296,28 @@ def index_tgn(zip_path):
             # rather than inventing a convention.
             lang = lang or "und"
             toponym_id = f"{name}@{lang}"
-            if toponym_id in seen_ids:
-                continue
-            # Real name-in-use dates if Getty has them, else the present-day placeholder.
+            entry = merged.setdefault(toponym_id, {"dates": set(), "flags": set()})
             td = term_dates.get(term_uri)
-            toponyms.append({
-                "toponym_id": toponym_id,
-                # Undated terms go through the same builder, which now
-                # records an ATTESTATION at the release year rather than
-                # claiming the name existed only in 2025 (place#164).
-                "timespans": timespan(td[0], td[1]) if td else timespan(None, None),
-            })
-            seen_ids.add(toponym_id)
+            entry["dates"].add((td[0], td[1]) if td else (None, None))
+            entry["flags"].add(historic_terms.get(term_uri))
+
+        toponyms = []
+        for toponym_id, entry in merged.items():
+            spans = []
+            # Undated terms go through the same builder, which records an
+            # ATTESTATION at the release year rather than claiming the name
+            # existed only in that year (place#164).
+            for start, end in sorted(entry["dates"], key=repr):
+                spans.extend(timespan(start, end))
+            toponym = {"toponym_id": toponym_id, "timespans": spans}
+            flags = entry["flags"]
+            if flags == {"historic"}:
+                toponym["historic_flag"] = "historic"
+            elif flags - {None}:
+                # Both a marked and an unmarked term, or Getty's own "both":
+                # this spelling is not purely historic.
+                toponym["historic_flag"] = "currentAndHistoric"
+            toponyms.append(toponym)
 
         # Skip unnamed records (no terms resolving to literals)
         if not toponyms:
@@ -286,10 +327,10 @@ def index_tgn(zip_path):
         title = None
         if tgn_id in place_pref:
             pref_uri = place_pref[tgn_id]
-            if pref_uri in term_literals:
+            if pref_uri in names:
                 title = term_literals[pref_uri][0]
         if not title and toponyms:
-            title = toponyms[0]["toponym_id"].split("@")[0]
+            title = toponyms[0]["toponym_id"].rsplit("@", 1)[0]
         if not title:
             return None  # truly unnamed — skip
 
