@@ -1,0 +1,159 @@
+"""The TGN extractor, end to end over a miniature ``explicit.zip``.
+
+The triples copy the shapes of the 2026-01 Getty release (predicate URIs,
+typed gYear literals, term URIs with and without a language suffix).
+"""
+
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest import mock
+
+from processing.temporal import to_astronomical
+from processing.tgn_temporal import parse_gyear, parse_relation_dates
+
+_PATH = Path(__file__).resolve().parent.parent / "authorities" / "tgn-places.py"
+_spec = importlib.util.spec_from_file_location("tgn_places", str(_PATH))
+tgn = importlib.util.module_from_spec(_spec)
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    _spec.loader.exec_module(tgn)
+
+V = "http://vocab.getty.edu"
+XL = "http://www.w3.org/2008/05/skos-xl#"
+ONT = f"{V}/ontology#"
+GYEAR = "http://www.w3.org/2001/XMLSchema#gYear"
+
+
+def _t(s, p, o):
+    return f"<{s}> <{p}> {o} .\n"
+
+
+def _uri(u):
+    return f"<{u}>"
+
+
+def _term(tid, literal, lang=None, *, concept="1000001", pred="altLabel",
+          kind=None, historic=None, start=None, end=None):
+    term = f"{V}/tgn/term/{tid}"
+    label = f'"{literal}"' + (f"@{lang}" if lang else "")
+    ns = ONT if pred == "prefLabelGVP" else XL
+    out = [_t(f"{V}/tgn/{concept}", ns + pred, _uri(term)),
+           _t(term, XL + "literalForm", label)]
+    if kind:
+        out.append(_t(term, ONT + "termKind", _uri(f"{V}/term/kind/{kind}")))
+    if historic:
+        out.append(_t(term, ONT + "historicFlag", _uri(f"{V}/historic/{historic}")))
+    if start:
+        out.append(_t(term, ONT + "estStart", f'"{start}"^^<{GYEAR}>'))
+    if end:
+        out.append(_t(term, ONT + "estEnd", f'"{end}"^^<{GYEAR}>'))
+    return "".join(out)
+
+
+def _fixture(path):
+    terms = "".join([
+        _term("8-en", "Felsina", "en", historic="historic",
+              start="-0146", end="0450"),
+        _term("9-en", "Bologna", "en", pred="prefLabelGVP",
+              kind="OfficialName"),
+        # One spelling, published both as a historic and as a current term.
+        _term("100", "Bononia", historic="historic", end="-0001"),
+        _term("101", "Bononia"),
+        _term("102", "840", kind="ISOnumeric3"),
+        _term("103", "US", "en", kind="ISOalpha2"),
+        # A place whose only term is a code keeps it.
+        _term("200", "XY", concept="1000002", pred="prefLabelGVP",
+              kind="FIPSCode"),
+    ])
+    rel = f"{V}/tgn/rel/1000001-broader-1000003"
+    hier = _t(rel, ONT + "estStart", f'"-0015"^^<{GYEAR}>') + \
+        _t(rel, ONT + "estEnd", f'"0450"^^<{GYEAR}>')
+    coords = "".join(
+        _t(f"{V}/tgn/1000001-place", f"http://www.w3.org/2003/01/geo/wgs84_pos#{a}",
+           f'"{v}"^^<http://www.w3.org/2001/XMLSchema#decimal>')
+        for a, v in (("lat", "44.5"), ("long", "11.34")))
+    members = {
+        "TGNOut_PlaceMap.nt": _t(
+            f"{V}/tgn/1000001", "http://xmlns.com/foaf/0.1/focus",
+            _uri(f"{V}/tgn/1000001-place")),
+        "TGNOut_Coordinates.nt": coords,
+        "TGNOut_2Terms.nt": terms,
+        "TGNOut_PlaceTypes.nt": "",
+        "TGNOut_HierarchicalRels.nt": hier,
+        "TGNOut_AssociativeRels.nt": "",
+    }
+    with zipfile.ZipFile(path, "w") as z:
+        for name, body in members.items():
+            z.writestr(name, body)
+
+
+class BceNumberingTests(unittest.TestCase):
+
+    def test_to_astronomical(self):
+        self.assertEqual(
+            [to_astronomical(y) for y in (-500, -1, 1, 450, None)],
+            [-499, 0, 1, 450, None])
+
+    def test_getty_gyear_is_historical(self):
+        self.assertEqual(parse_gyear("-0146"), -145)
+        self.assertEqual(parse_gyear("-0001"), 0)
+        self.assertEqual(parse_gyear("0046"), 46)
+        self.assertIsNone(parse_gyear(""))
+
+
+class TgnExtractTests(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            zip_path = Path(tmp) / "explicit.zip"
+            _fixture(zip_path)
+            docs = []
+            with mock.patch.object(
+                    tgn, "write_staged_place_doc",
+                    lambda namespace, doc: docs.append(doc)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                tgn.index_tgn(str(zip_path))
+            cls.relations = parse_relation_dates(zip_path)
+        cls.docs = {d["place_id"]: d for d in docs}
+        cls.toponyms = {t["toponym_id"]: t
+                        for t in cls.docs["tgn:1000001"]["toponyms"]}
+
+    def test_code_terms_are_not_names(self):
+        self.assertEqual(set(self.toponyms),
+                         {"Felsina@en", "Bologna@en", "Bononia@und"})
+        self.assertEqual(self.docs["tgn:1000001"]["title"], "Bologna")
+
+    def test_place_with_only_a_code_is_not_lost(self):
+        self.assertEqual(
+            [t["toponym_id"] for t in self.docs["tgn:1000002"]["toponyms"]],
+            ["XY@und"])
+
+    def test_historic_flag(self):
+        self.assertEqual(self.toponyms["Felsina@en"]["historic_flag"], "historic")
+        self.assertNotIn("historic_flag", self.toponyms["Bologna@en"])
+        self.assertEqual(self.toponyms["Bononia@und"]["historic_flag"],
+                         "currentAndHistoric")
+
+    def test_merged_spelling_keeps_both_terms_dates(self):
+        spans = self.toponyms["Bononia@und"]["timespans"]
+        self.assertEqual(len(spans), 2)
+        self.assertIn({"start": {"latest": 0}, "end": {"in": 0}}, spans)
+
+    def test_term_and_relation_bce_years_are_astronomical(self):
+        self.assertEqual(self.toponyms["Felsina@en"]["timespans"],
+                         [{"start": {"in": -145}, "end": {"in": 450}}])
+        self.assertEqual(self.relations["1000001"][:2], (-14, 450))
+        self.assertEqual(
+            self.docs["tgn:1000001"]["geometries"][0]["timespans"],
+            [{"start": {"in": -14}, "end": {"in": 450}}])
+
+
+if __name__ == "__main__":
+    unittest.main()

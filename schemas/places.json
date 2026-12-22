@@ -55,6 +55,9 @@
               }
             }
           },
+          "historic_flag": {
+            "type": "keyword"
+          },
           "timespans": {
             "type": "nested",
             "properties": {
