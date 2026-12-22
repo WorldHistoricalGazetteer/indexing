@@ -233,3 +233,12 @@ resumed."
 H3 12611494 → ccode 12611551 → aat_enrich + temporal_extent 12612100, all COMPLETED.
 `final/` AAT coverage: tm 59,310/64,196 (92.4%, as live), chgis 81,292/81,292, tgn 2,991,143/2,991,143.
 Indexing waits for the whole batch (one new places index). Still to stage: pl, ohm, osm, wd, gn.
+
+## gn extract done; full gn chain submitted
+
+- gn 12608349 COMPLETED: 13,454,817 places (identical to previous). Update patch 8,112,130 lines
+  vs 8,125,650 (-0.17%) — name counts are compared inside the chain job; CHECK before indexing.
+- Chain job **12613734** (`staged/runs/<run_id>/chain_gn.sbatch`): update_merge → h3 → ccode →
+  aat_enrich → temporal_extent (gn has no stored polygons).
+- wd, when its extract ends, needs the same shape of chain (update_merge first) but AFTER the
+  geom-store merge if it has stored geometries.
