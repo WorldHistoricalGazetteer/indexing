@@ -28,6 +28,7 @@ from .config import (
     TOPONYMS_INDEX,
 )
 from .es_helpers import (
+    geom_class_of_place,
     es_auth,
     ES_HEADERS,
     fetch_toponyms,
@@ -110,6 +111,7 @@ class PlaceDetail(BaseModel):
     ccodes: list[str] = []
     types: list[dict] = []
     geometries: list[dict] = []
+    geom_class: str | None = None  # greatest extent (place#405)
     repr_point: list[float] | None = None
     links: list[dict] = []
     descriptions: list[dict] = []
@@ -411,6 +413,7 @@ def _format_place_detail(
         ccodes=src.get("ccodes") or [],
         types=types,
         geometries=geometries,
+        geom_class=geom_class_of_place(src),
         repr_point=repr_point,
         links=links,
         descriptions=descriptions,

@@ -84,6 +84,16 @@ def collect_namespaces(records) -> list[str]:
 # Geometry extraction from a place ``_source`` (shared by extend + spatial)
 # ---------------------------------------------------------------------------
 
+def geom_class_of_place(src: dict) -> str | None:
+    """The greatest extent among a place's geometries: area > line > point.
+
+    None when the place has no geometry. A MultiPoint is "point" (place#405).
+    """
+    found = {g.get("geom_class") for g in src.get("geometries") or []
+             if isinstance(g, dict)}
+    return next((c for c in ("area", "line", "point") if c in found), None)
+
+
 def extract_place_geoms(src: dict) -> list[dict]:
     """Extract GeoJSON geometry objects from a place ``_source``.
 

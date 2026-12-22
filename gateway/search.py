@@ -38,6 +38,7 @@ from .config import (
     TOPONYMS_INDEX,
 )
 from .es_helpers import (
+    geom_class_of_place,
     es_auth,
     ES_HEADERS,
     build_toponym_query,
@@ -253,6 +254,9 @@ class SearchHit(BaseModel):
     ccodes: list[str] = []
     types: list[dict] = []        # [{"identifier": ..., "label": ..., "sourceLabel": ...}, ...]
     repr_point: Optional[list[float]] = None  # [lon, lat] — always populated when any geometry exists
+    # "area" | "line" | "point", or null with no geometry (place#405): whether
+    # repr_point stands for a point or for something with extent.
+    geom_class: Optional[str] = None
     geometries: Optional[list[dict]] = None   # Full GeoJSON geoms; only present when geom="full"
     score: float = 0
     # ABSOLUTE match confidence, 0–100 — the twin of the /api/reconcile field
@@ -965,6 +969,7 @@ async def search(req: SearchRequest):
             hit_kwargs["links"], hit_kwargs["links_total"] = format_hit_links(
                 src.get("links"))
 
+        hit_kwargs["geom_class"] = geom_class_of_place(src)
         results.append(SearchHit(**hit_kwargs))
 
     # Sort by score descending, then by name-variant count as the prominence
