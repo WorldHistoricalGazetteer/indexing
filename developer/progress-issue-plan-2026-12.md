@@ -208,3 +208,14 @@ resumed."
   Now `processing.helpers.node_location_storage()`, used by osm- and ohm-places (47dd14f).
 - 12609477 (360G, flex_mem) cancelled; **12610080** at 120G is the live osm extract.
   Verify once areas start: log says `Node index: dense_file_array,...` and the .idx is on scratch.
+
+## Checks on 12610080 and the other jobs (22 Dec)
+
+- osm 12610080: VERIFIED file-backed — `Node index: dense_file_array,/scratch/slurm-12610080/nodes_osm.idx`
+  (105G file); RssAnon 6.5G of the 120G. 150,000 of ~2.25M+ areas at 76/s and rising when checked.
+  Next on completion: submit the osm boundary chain.
+- pl 12607766: 38,783 places staged (needed >= 38,765). Done.
+- Rollback move 12608352 completed; /vast 666G used (65%).
+- ohm boundary: mega done; regular array 12607769 still running at 5h (1-day limit; August's longest
+  comparable task took 16h); finalize 12607770 waits on it.
+- wd 12607042 and gn 12608349 running.
