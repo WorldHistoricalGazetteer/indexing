@@ -156,7 +156,7 @@ WHG_SOURCELABEL_AAT: dict[str, list[int]] = {
     "island": [300008791],                   # islands (landforms)
     "bay": [300132316],                      # bays (bodies of water)
     "cape": [300008850],                     # capes (landforms)
-    "archaeological site": [300000809],      # archaeological sites
+    "archaeological site": [300000810],      # archaeological sites
     "point": [300386846],                    # points (locations)
 }
 

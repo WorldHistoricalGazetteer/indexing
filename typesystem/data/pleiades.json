@@ -18,7 +18,7 @@
       "count": 8217,
       "aat_mapping": {
         "aat_id": 300008347,
-        "aat_term": "settlement",
+        "aat_term": "inhabited places",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -44,7 +44,7 @@
       "count": 1563,
       "aat_mapping": {
         "aat_id": 300008707,
-        "aat_term": "river, drainage",
+        "aat_term": "rivers",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -62,7 +62,7 @@
       "count": 1436,
       "aat_mapping": {
         "aat_id": 300387177,
-        "aat_term": "people, tribe (historical cultural group)",
+        "aat_term": "historical cultural groups",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -88,7 +88,7 @@
       "count": 984,
       "aat_mapping": {
         "aat_id": 300000810,
-        "aat_term": "archaeological site",
+        "aat_term": "archaeological sites",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -106,7 +106,7 @@
       "count": 718,
       "aat_mapping": {
         "aat_id": 300008791,
-        "aat_term": "island",
+        "aat_term": "islands (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -138,7 +138,7 @@
       "count": 598,
       "aat_mapping": {
         "aat_id": 300008795,
-        "aat_term": "mountain",
+        "aat_term": "mountains (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -156,7 +156,7 @@
       "count": 475,
       "aat_mapping": {
         "aat_id": 300387178,
-        "aat_term": "region",
+        "aat_term": "historical regions",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -174,7 +174,7 @@
       "count": 456,
       "aat_mapping": {
         "aat_id": 300007595,
-        "aat_term": "temple",
+        "aat_term": "temples (buildings)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -192,7 +192,7 @@
       "count": 438,
       "aat_mapping": {
         "aat_id": 300005517,
-        "aat_term": "villa",
+        "aat_term": "villas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -210,7 +210,7 @@
       "count": 401,
       "aat_mapping": {
         "aat_id": 300008850,
-        "aat_term": "cape, promontory, promuntory",
+        "aat_term": "capes (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -228,7 +228,7 @@
       "count": 392,
       "aat_mapping": {
         "aat_id": 300391482,
-        "aat_term": "sanctuary (religious center)",
+        "aat_term": "sanctuary centers (religious centers)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -246,7 +246,7 @@
       "count": 372,
       "aat_mapping": {
         "aat_id": 300006909,
-        "aat_term": "fort",
+        "aat_term": "forts",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -264,7 +264,7 @@
       "count": 272,
       "aat_mapping": {
         "aat_id": 300451414,
-        "aat_term": "findspot, place of finding, find place",
+        "aat_term": "find-place",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -275,13 +275,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 236,
-      "aat_mapping": {
-        "aat_id": 300386588,
-        "aat_term": "port glasses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 236
     },
     {
       "value": "unknown",
@@ -326,7 +320,7 @@
       "count": 171,
       "aat_mapping": {
         "aat_id": 300005926,
-        "aat_term": "tomb",
+        "aat_term": "tombs",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -344,7 +338,7 @@
       "count": 157,
       "aat_mapping": {
         "aat_id": 300008680,
-        "aat_term": "lake",
+        "aat_term": "lakes (bodies of water)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -384,7 +378,7 @@
       "count": 132,
       "aat_mapping": {
         "aat_id": 300007466,
-        "aat_term": "church",
+        "aat_term": "churches (buildings)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -402,7 +396,7 @@
       "count": 113,
       "aat_mapping": {
         "aat_id": 300006958,
-        "aat_term": "monument",
+        "aat_term": "monuments",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -428,7 +422,7 @@
       "count": 110,
       "aat_mapping": {
         "aat_id": 300386854,
-        "aat_term": "archipelago, island group",
+        "aat_term": "archipelagos",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -460,7 +454,7 @@
       "count": 104,
       "aat_mapping": {
         "aat_id": 300000774,
-        "aat_term": "province",
+        "aat_term": "provinces",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -488,7 +482,7 @@
       "count": 86,
       "aat_mapping": {
         "aat_id": 300007836,
-        "aat_term": "bridge",
+        "aat_term": "bridges (built works)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -506,7 +500,7 @@
       "count": 79,
       "aat_mapping": {
         "aat_id": 300007558,
-        "aat_term": "shrine",
+        "aat_term": "shrines (structures)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -524,7 +518,7 @@
       "count": 77,
       "aat_mapping": {
         "aat_id": 300264596,
-        "aat_term": "archive repository",
+        "aat_term": "archive repositories (storage facilities)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -542,7 +536,7 @@
       "count": 76,
       "aat_mapping": {
         "aat_id": 300007128,
-        "aat_term": "amphitheatre, amphitheater",
+        "aat_term": "amphitheaters (built works)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -560,7 +554,7 @@
       "count": 69,
       "aat_mapping": {
         "aat_id": 300387238,
-        "aat_term": "settlement (fortified)",
+        "aat_term": "fortified settlements",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -578,7 +572,7 @@
       "count": 68,
       "aat_mapping": {
         "aat_id": 300007117,
-        "aat_term": "theatre, theater",
+        "aat_term": "theaters (buildings)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -596,7 +590,7 @@
       "count": 65,
       "aat_mapping": {
         "aat_id": 300008777,
-        "aat_term": "hill",
+        "aat_term": "hills (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -614,7 +608,7 @@
       "count": 64,
       "aat_mapping": {
         "aat_id": 300008217,
-        "aat_term": "road",
+        "aat_term": "roads",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -632,7 +626,7 @@
       "count": 60,
       "aat_mapping": {
         "aat_id": 300008746,
-        "aat_term": "cave",
+        "aat_term": "caves",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -650,7 +644,7 @@
       "count": 57,
       "aat_mapping": {
         "aat_id": 300008805,
-        "aat_term": "plain",
+        "aat_term": "plains (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -668,7 +662,7 @@
       "count": 51,
       "aat_mapping": {
         "aat_id": 300008697,
-        "aat_term": "spring",
+        "aat_term": "springs (bodies of water)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -686,7 +680,7 @@
       "count": 51,
       "aat_mapping": {
         "aat_id": 300008545,
-        "aat_term": "tell",
+        "aat_term": "tells",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -697,13 +691,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 51,
-      "aat_mapping": {
-        "aat_id": 300019360,
-        "aat_term": "Tumulus (Bronze Age culture or period)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 51
     },
     {
       "value": "ruin",
@@ -718,7 +706,7 @@
       "count": 50,
       "aat_mapping": {
         "aat_id": 300008057,
-        "aat_term": "ruin",
+        "aat_term": "ruins",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -736,7 +724,7 @@
       "count": 49,
       "aat_mapping": {
         "aat_id": 300000700,
-        "aat_term": "acropolis",
+        "aat_term": "acropolises",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -762,7 +750,7 @@
       "count": 46,
       "aat_mapping": {
         "aat_id": 300005072,
-        "aat_term": "wall (of a city), city wall",
+        "aat_term": "city walls",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -780,7 +768,7 @@
       "count": 45,
       "aat_mapping": {
         "aat_id": 300000705,
-        "aat_term": "district",
+        "aat_term": "districts",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -798,7 +786,7 @@
       "count": 43,
       "aat_mapping": {
         "aat_id": 300259572,
-        "aat_term": "pass, \"gates\" (landform)",
+        "aat_term": "passes (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -816,7 +804,7 @@
       "count": 38,
       "aat_mapping": {
         "aat_id": 300006891,
-        "aat_term": "castle",
+        "aat_term": "castles (fortifications)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -827,13 +815,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 37,
-      "aat_mapping": {
-        "aat_id": 300055608,
-        "aat_term": "real estate",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 37
     },
     {
       "value": "tribus",
@@ -856,7 +838,7 @@
       "count": 35,
       "aat_mapping": {
         "aat_id": 300000642,
-        "aat_term": "abbey (monastery)",
+        "aat_term": "abbeys (monasteries)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -869,13 +851,7 @@
         "https://www.wikidata.org/wiki/Q41176"
       ],
       "deprecated": false,
-      "count": 35,
-      "aat_mapping": {
-        "aat_id": 300000811,
-        "aat_term": "building sites",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 35
     },
     {
       "value": "monastery",
@@ -890,7 +866,7 @@
       "count": 34,
       "aat_mapping": {
         "aat_id": 300000641,
-        "aat_term": "monastery",
+        "aat_term": "monasteries (built complexes)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -922,7 +898,7 @@
       "count": 30,
       "aat_mapping": {
         "aat_id": 300170443,
-        "aat_term": "basilica",
+        "aat_term": "basilicas (works by form)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -948,7 +924,7 @@
       "count": 29,
       "aat_mapping": {
         "aat_id": 300006075,
-        "aat_term": "canal",
+        "aat_term": "canals (waterways)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -966,7 +942,7 @@
       "count": 29,
       "aat_mapping": {
         "aat_id": 300000402,
-        "aat_term": "quarry",
+        "aat_term": "quarries (extracting complexes)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -992,7 +968,7 @@
       "count": 26,
       "aat_mapping": {
         "aat_id": 300005734,
-        "aat_term": "palace",
+        "aat_term": "palaces (official residences)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1010,7 +986,7 @@
       "count": 25,
       "aat_mapping": {
         "aat_id": 300000390,
-        "aat_term": "mine",
+        "aat_term": "mines (extracting complexes)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1028,7 +1004,7 @@
       "count": 25,
       "aat_mapping": {
         "aat_id": 300008804,
-        "aat_term": "peninsula",
+        "aat_term": "peninsulas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1046,7 +1022,7 @@
       "count": 23,
       "aat_mapping": {
         "aat_id": 300000994,
-        "aat_term": "arch",
+        "aat_term": "arches",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1057,13 +1033,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300387503,
-        "aat_term": "forest stations",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "nuraghe",
@@ -1078,7 +1048,7 @@
       "count": 21,
       "aat_mapping": {
         "aat_id": 300005727,
-        "aat_term": "nuraghe",
+        "aat_term": "nuraghi",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1096,7 +1066,7 @@
       "count": 21,
       "aat_mapping": {
         "aat_id": 300004838,
-        "aat_term": "pyramid",
+        "aat_term": "pyramids (tombs or platforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1114,7 +1084,7 @@
       "count": 20,
       "aat_mapping": {
         "aat_id": 300132316,
-        "aat_term": "bay",
+        "aat_term": "bays (bodies of water)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1132,7 +1102,7 @@
       "count": 20,
       "aat_mapping": {
         "aat_id": 300002485,
-        "aat_term": "wall (defensive)",
+        "aat_term": "defensive walls",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1160,7 +1130,7 @@
       "count": 20,
       "aat_mapping": {
         "aat_id": 300387057,
-        "aat_term": "river mouth",
+        "aat_term": "river mouths",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1178,7 +1148,7 @@
       "count": 19,
       "aat_mapping": {
         "aat_id": 300008085,
-        "aat_term": "forum",
+        "aat_term": "forums (open spaces)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1196,7 +1166,7 @@
       "count": 19,
       "aat_mapping": {
         "aat_id": 300008899,
-        "aat_term": "wetland (swamp, marsh, or bog)",
+        "aat_term": "wetlands",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1222,7 +1192,7 @@
       "count": 18,
       "aat_mapping": {
         "aat_id": 300006911,
-        "aat_term": "hillfort",
+        "aat_term": "hillforts",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1240,7 +1210,7 @@
       "count": 17,
       "aat_mapping": {
         "aat_id": 300007741,
-        "aat_term": "lighthouse",
+        "aat_term": "lighthouses",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1251,13 +1221,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300387317,
-        "aat_term": "oasis settlements",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "palace-complex",
@@ -1272,7 +1236,7 @@
       "count": 17,
       "aat_mapping": {
         "aat_id": 300417317,
-        "aat_term": "palace complex",
+        "aat_term": "palace complexes",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1290,7 +1254,7 @@
       "count": 17,
       "aat_mapping": {
         "aat_id": 300005144,
-        "aat_term": "stoa",
+        "aat_term": "stoas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1301,13 +1265,7 @@
       "description": "An architectural feature that furnishes water for drinking, washing or aesthetic display into a built basin of some kind.",
       "same_as": [],
       "deprecated": false,
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300108307,
-        "aat_term": "fountain-houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "nome-gr",
@@ -1330,7 +1288,7 @@
       "count": 14,
       "aat_mapping": {
         "aat_id": 300052558,
-        "aat_term": "cistern",
+        "aat_term": "cisterns (plumbing components)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1370,7 +1328,7 @@
       "count": 13,
       "aat_mapping": {
         "aat_id": 300004862,
-        "aat_term": "tower (defensive)",
+        "aat_term": "defensive towers",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1381,13 +1339,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300010721,
-        "aat_term": "valley tile",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "well",
@@ -1402,7 +1354,7 @@
       "count": 13,
       "aat_mapping": {
         "aat_id": 300006207,
-        "aat_term": "well",
+        "aat_term": "wells (structures)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1420,7 +1372,7 @@
       "count": 12,
       "aat_mapping": {
         "aat_id": 300008932,
-        "aat_term": "cultural landscape",
+        "aat_term": "cultural landscapes",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1438,7 +1390,7 @@
       "count": 12,
       "aat_mapping": {
         "aat_id": 300008678,
-        "aat_term": "harbor",
+        "aat_term": "harbors",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1456,7 +1408,7 @@
       "count": 11,
       "aat_mapping": {
         "aat_id": 300006910,
-        "aat_term": "fortlet",
+        "aat_term": "fortlets",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1474,7 +1426,7 @@
       "count": 10,
       "aat_mapping": {
         "aat_id": 300266571,
-        "aat_term": "estuary",
+        "aat_term": "estuaries",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1492,7 +1444,7 @@
       "count": 10,
       "aat_mapping": {
         "aat_id": 300232420,
-        "aat_term": "state (polity)",
+        "aat_term": "sovereign states",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1510,7 +1462,7 @@
       "count": 10,
       "aat_mapping": {
         "aat_id": 300002469,
-        "aat_term": "wall",
+        "aat_term": "walls",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1539,13 +1491,7 @@
       "description": "A lagoon is a shallow body of water separated from a larger body of water by barrier islands or reefs.",
       "same_as": [],
       "deprecated": false,
-      "count": 9,
-      "aat_mapping": {
-        "aat_id": 300262859,
-        "aat_term": "Lagoon people",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 9
     },
     {
       "value": "mosque",
@@ -1553,13 +1499,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 9,
-      "aat_mapping": {
-        "aat_id": 300451438,
-        "aat_term": "mosque complexes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 9
     },
     {
       "value": "pagus",
@@ -1582,7 +1522,7 @@
       "count": 9,
       "aat_mapping": {
         "aat_id": 300008247,
-        "aat_term": "street",
+        "aat_term": "streets",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1600,7 +1540,7 @@
       "count": 9,
       "aat_mapping": {
         "aat_id": 300004847,
-        "aat_term": "tower (single)",
+        "aat_term": "towers (single built works)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1618,7 +1558,7 @@
       "count": 8,
       "aat_mapping": {
         "aat_id": 300007495,
-        "aat_term": "abbey church",
+        "aat_term": "abbey churches",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1636,7 +1576,7 @@
       "count": 8,
       "aat_mapping": {
         "aat_id": 300008074,
-        "aat_term": "agora",
+        "aat_term": "agoras",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1662,7 +1602,7 @@
       "count": 8,
       "aat_mapping": {
         "aat_id": 300069189,
-        "aat_term": "gateway",
+        "aat_term": "gateways",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1688,7 +1628,7 @@
       "count": 7,
       "aat_mapping": {
         "aat_id": 300006902,
-        "aat_term": "citadel",
+        "aat_term": "citadels",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1720,7 +1660,7 @@
       "count": 7,
       "aat_mapping": {
         "aat_id": 300007297,
-        "aat_term": "gymnasium, gymnasion",
+        "aat_term": "gymnasiums (physical education buildings)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1754,7 +1694,7 @@
       "count": 7,
       "aat_mapping": {
         "aat_id": 300132325,
-        "aat_term": "volcano",
+        "aat_term": "volcanoes",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1772,7 +1712,7 @@
       "count": 6,
       "aat_mapping": {
         "aat_id": 300007255,
-        "aat_term": "circus",
+        "aat_term": "circuses (Roman arenas)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1790,7 +1730,7 @@
       "count": 6,
       "aat_mapping": {
         "aat_id": 300008884,
-        "aat_term": "grove",
+        "aat_term": "groves (plant communities)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1808,7 +1748,7 @@
       "count": 6,
       "aat_mapping": {
         "aat_id": 300127075,
-        "aat_term": "odeon",
+        "aat_term": "odea",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1835,13 +1775,7 @@
       "description": "A desert is a barren area of land where little precipitation occurs and consequently living conditions are hostile for plant and animal life. As defined at https://en.wikipedia.org/wiki/Desert",
       "same_as": [],
       "deprecated": false,
-      "count": 4,
-      "aat_mapping": {
-        "aat_id": 300458826,
-        "aat_term": "desert kites",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 4
     },
     {
       "value": "ekklesiasterion",
@@ -1864,7 +1798,7 @@
       "count": 4,
       "aat_mapping": {
         "aat_id": 300387505,
-        "aat_term": "league, organization, association",
+        "aat_term": "leagues (organizations)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1900,7 +1834,7 @@
       "count": 4,
       "aat_mapping": {
         "aat_id": 300008808,
-        "aat_term": "reef",
+        "aat_term": "reefs",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1926,7 +1860,7 @@
       "count": 4,
       "aat_mapping": {
         "aat_id": 300266559,
-        "aat_term": "strait",
+        "aat_term": "straits",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1937,13 +1871,7 @@
       "description": null,
       "same_as": [],
       "deprecated": false,
-      "count": 4,
-      "aat_mapping": {
-        "aat_id": 300431679,
-        "aat_term": "tunnel carriages",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 4
     },
     {
       "value": "ziggurat",
@@ -1958,7 +1886,7 @@
       "count": 4,
       "aat_mapping": {
         "aat_id": 300007626,
-        "aat_term": "ziggurat",
+        "aat_term": "ziggurats",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1976,7 +1904,7 @@
       "count": 3,
       "aat_mapping": {
         "aat_id": 300386968,
-        "aat_term": "anchorage",
+        "aat_term": "anchorages",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -1990,7 +1918,7 @@
       "count": 3,
       "aat_mapping": {
         "aat_id": 300006084,
-        "aat_term": "dams",
+        "aat_term": "dams (hydraulic structures)",
         "confidence": "curated",
         "source": "static_pleiades"
       }
@@ -2001,13 +1929,7 @@
       "description": "an area of relatively level high ground, as described at https://en.wikipedia.org/wiki/Plateau.",
       "same_as": [],
       "deprecated": false,
-      "count": 3,
-      "aat_mapping": {
-        "aat_id": 300263022,
-        "aat_term": "Plateau Tonga",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 3
     },
     {
       "value": "stadion",
@@ -2030,7 +1952,7 @@
       "count": 3,
       "aat_mapping": {
         "aat_id": 300007590,
-        "aat_term": "synagogue",
+        "aat_term": "synagogues (buildings)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2048,7 +1970,7 @@
       "count": 3,
       "aat_mapping": {
         "aat_id": 300003639,
-        "aat_term": "tower (wall)",
+        "aat_term": "wall towers",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2066,7 +1988,7 @@
       "count": 2,
       "aat_mapping": {
         "aat_id": 300387322,
-        "aat_term": "hunting base",
+        "aat_term": "hunting bases",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2092,7 +2014,7 @@
       "count": 2,
       "aat_mapping": {
         "aat_id": 300375665,
-        "aat_term": "platform",
+        "aat_term": "platforms (general)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2110,7 +2032,7 @@
       "count": 2,
       "aat_mapping": {
         "aat_id": 300008397,
-        "aat_term": "polis",
+        "aat_term": "poleis",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2128,7 +2050,7 @@
       "count": 2,
       "aat_mapping": {
         "aat_id": 300004044,
-        "aat_term": "room (interior)",
+        "aat_term": "rooms (interior spaces)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2154,7 +2076,7 @@
       "count": 2,
       "aat_mapping": {
         "aat_id": 300075460,
-        "aat_term": "space (uncovered)",
+        "aat_term": "uncovered spaces",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2180,7 +2102,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300007218,
-        "aat_term": "brothel",
+        "aat_term": "brothels",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2198,7 +2120,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300006960,
-        "aat_term": "cairn",
+        "aat_term": "cairns",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2232,7 +2154,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300008760,
-        "aat_term": "delta",
+        "aat_term": "deltas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2250,7 +2172,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300132353,
-        "aat_term": "escarpment",
+        "aat_term": "escarpments (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2268,7 +2190,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300000206,
-        "aat_term": "farm",
+        "aat_term": "farms",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2296,7 +2218,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300008767,
-        "aat_term": "gorge",
+        "aat_term": "gorges (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2324,7 +2246,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300169784,
-        "aat_term": "metalworking facility",
+        "aat_term": "metalworking plants",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2342,7 +2264,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300006973,
-        "aat_term": "milestone",
+        "aat_term": "milestones",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2376,7 +2298,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300008027,
-        "aat_term": "pit",
+        "aat_term": "pits (earthworks)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2394,7 +2316,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300235102,
-        "aat_term": "satrapy",
+        "aat_term": "satrapies",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2412,7 +2334,7 @@
       "count": 1,
       "aat_mapping": {
         "aat_id": 300387091,
-        "aat_term": "watercourse",
+        "aat_term": "watercourses",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2430,7 +2352,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300003725,
-        "aat_term": "altar",
+        "aat_term": "altars (religious fixtures)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2466,7 +2388,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300000835,
-        "aat_term": "battlefield",
+        "aat_term": "battlefields",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2484,7 +2406,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008763,
-        "aat_term": "canyon",
+        "aat_term": "canyons",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2502,7 +2424,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300006792,
-        "aat_term": "cascade",
+        "aat_term": "cascades (water features)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2520,7 +2442,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008450,
-        "aat_term": "castellum",
+        "aat_term": "castelli (fortified towns)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2538,7 +2460,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300007027,
-        "aat_term": "cenotaph",
+        "aat_term": "cenotaphs",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2564,7 +2486,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300133792,
-        "aat_term": "channel (artificial)",
+        "aat_term": "artificial water channels",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2582,7 +2504,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008077,
-        "aat_term": "city block",
+        "aat_term": "city blocks",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2636,7 +2558,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300000799,
-        "aat_term": "diocese (church)",
+        "aat_term": "dioceses",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2654,7 +2576,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300006178,
-        "aat_term": "ditch",
+        "aat_term": "ditches",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2680,7 +2602,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300343519,
-        "aat_term": "field",
+        "aat_term": "fields (land)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2698,7 +2620,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300263447,
-        "aat_term": "church (fortified)",
+        "aat_term": "fortified churches",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2716,7 +2638,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300132315,
-        "aat_term": "gulf",
+        "aat_term": "gulfs (bodies of water)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2734,7 +2656,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300005433,
-        "aat_term": "house",
+        "aat_term": "houses",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2752,7 +2674,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300002535,
-        "aat_term": "wall (interior)",
+        "aat_term": "interior walls",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2770,7 +2692,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300235096,
-        "aat_term": "kingdom",
+        "aat_term": "kingdoms (political administrative bodies)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2788,7 +2710,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300006971,
-        "aat_term": "landmark",
+        "aat_term": "landmarks",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2816,7 +2738,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300006404,
-        "aat_term": "lime kiln",
+        "aat_term": "lime kilns",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2834,7 +2756,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300005241,
-        "aat_term": "macellum",
+        "aat_term": "macella",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2852,7 +2774,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008876,
-        "aat_term": "meadow",
+        "aat_term": "meadows",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2870,7 +2792,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300000455,
-        "aat_term": "military base",
+        "aat_term": "military bases",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2888,7 +2810,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008024,
-        "aat_term": "mound",
+        "aat_term": "mounds",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2906,7 +2828,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300007301,
-        "aat_term": "palaestra",
+        "aat_term": "palaestrae",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2924,7 +2846,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008112,
-        "aat_term": "paradise garden, park",
+        "aat_term": "paradise gardens",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2942,7 +2864,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300375619,
-        "aat_term": "piscina (pool, Roman)",
+        "aat_term": "piscinae (pools)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2960,7 +2882,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300004145,
-        "aat_term": "portico",
+        "aat_term": "porticoes",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -2978,7 +2900,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300002932,
-        "aat_term": "postern",
+        "aat_term": "posterns",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3014,7 +2936,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300000645,
-        "aat_term": "priory",
+        "aat_term": "priories",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3032,7 +2954,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300386975,
-        "aat_term": "protected area (modern)",
+        "aat_term": "protected areas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3050,7 +2972,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300127097,
-        "aat_term": "prytaneion",
+        "aat_term": "prytaneia",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3068,7 +2990,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300266640,
-        "aat_term": "ridge",
+        "aat_term": "ridges (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3086,7 +3008,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300404733,
-        "aat_term": "rock (landform)",
+        "aat_term": "rocks (landforms)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3104,7 +3026,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300265365,
-        "aat_term": "route",
+        "aat_term": "routes",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3122,7 +3044,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300006122,
-        "aat_term": "sewer",
+        "aat_term": "sewers (drainage structures)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3166,7 +3088,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300000832,
-        "aat_term": "slag heap",
+        "aat_term": "slag heaps",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3184,7 +3106,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300075459,
-        "aat_term": "space (exterior covered)",
+        "aat_term": "exterior covered spaces",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3202,7 +3124,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300078790,
-        "aat_term": "space (interior)",
+        "aat_term": "interior spaces (spaces by location)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3220,7 +3142,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300047600,
-        "aat_term": "statue",
+        "aat_term": "statues",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3238,7 +3160,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300007576,
-        "aat_term": "stupa",
+        "aat_term": "stupas",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3256,7 +3178,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300182723,
-        "aat_term": "subcontinent",
+        "aat_term": "subcontinents",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3274,7 +3196,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300007376,
-        "aat_term": "swimming pool",
+        "aat_term": "swimming pools",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3302,7 +3224,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300003625,
-        "aat_term": "tower (church)",
+        "aat_term": "church towers",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3320,7 +3242,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300003615,
-        "aat_term": "tower (building division)",
+        "aat_term": "towers (building divisions)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3338,7 +3260,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300003627,
-        "aat_term": "tower (gate)",
+        "aat_term": "gate towers",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3356,7 +3278,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300411567,
-        "aat_term": "tower mill",
+        "aat_term": "tower mills",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3374,7 +3296,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300120649,
-        "aat_term": "tower tomb",
+        "aat_term": "tower-tombs",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3392,7 +3314,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300451437,
-        "aat_term": "treasure house, treasury",
+        "aat_term": "treasure houses",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3410,7 +3332,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300132410,
-        "aat_term": "tree",
+        "aat_term": "trees (woody plants)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3464,7 +3386,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300180674,
-        "aat_term": "water feature (landscaping)",
+        "aat_term": "water features (landscaping)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }
@@ -3482,7 +3404,7 @@
       "count": 0,
       "aat_mapping": {
         "aat_id": 300008736,
-        "aat_term": "waterfall",
+        "aat_term": "waterfalls (natural bodies of water)",
         "confidence": "authoritative",
         "source": "pleiades_same_as"
       }

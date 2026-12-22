@@ -299,305 +299,612 @@ def load_p1014_crosswalk(path, wanted_qids):
 # OSM/OHM: sourceLabel → (aat_id, aat_term)
 # These are authoritative hand-curated mappings.
 OSM_OHM_STATIC_MAPPINGS = {
-    # ── place=* ──────────────────────────────────────────────────────────
-    # Sorted by descending TagInfo count
-    "place=hamlet": (300008369, "hamlets"),                         # 2,087K
-    # "place=locality": (300008347, "inhabited places"),  ## NB: OSM defines this as "an unpopulated location for which there is no extant feature"            # 1,944K
-    "place=village": (300008372, "villages"),                       # 1,741K
-    "place=isolated_dwelling": (300005425, "dwellings"),            # 851K
-    "place=islet": (300008680, "islands"),                          # 701K
-    "place=neighbourhood": (300000745, "suburbs"),                  # 532K  closest AAT
-    "place=plot": (300000280, "plots (land)"),                      # 308K
-    "place=farm": (300000206, "farms"),                             # 282K
-    "place=suburb": (300000745, "suburbs"),                         # 160K
-    "place=quarter": (300000745, "suburbs"),                        # 159K
-    "place=town": (300008375, "towns"),                             # 117K
-    "place=square": (300008072, "open spaces"),                     # 108K
-    "place=island": (300008680, "islands"),                         # 100K
-    "place=municipality": (300265612, "municipalities"),            # 17K
-    "place=city": (300008389, "cities"),                            # 15K
-    "place=county": (300000771, "counties"),                        # 9K
-    "place=civil_parish": (300000778, "parishes"),                  # 4K
-    "place=region": (300182722, "geographic regions"),              # 3K
-    "place=archipelago": (300386854, "archipelagos"),               # 3K
-    "place=state": (300000776, "boroughs"),                         # 2K  approx
-    "place=borough": (300000776, "boroughs"),                       # 590
-    "place=country": (300128207, "nations"),                        # 227
-    "place=sea": (300008694, "seas"),                               # 148
-    "place=continent": (300128176, "continents"),                   # 9
-    "place=ocean": (300008687, "oceans"),                           # 5
-
-    # ── natural=* ────────────────────────────────────────────────────────
-    "natural=water": (300008680, "bodies of water"),                # 22,600K
-    "natural=wood": (300132294, "natural landscapes"),              # 12,233K
-    "natural=scrub": (300132294, "natural landscapes"),             # 5,444K
-    "natural=wetland": (300008832, "wetlands"),                     # 4,465K
-    "natural=peak": (300008795, "peaks (landforms)"),               # 1,094K
-    "natural=cliff": (300008773, "cliffs"),                         # 980K
-    "natural=heath": (300132294, "natural landscapes"),             # 647K
-    "natural=sand": (300008750, "dunes"),                           # 589K
-    "natural=spring": (300008697, "springs (bodies of water)"),     # 277K
-    "natural=ridge": (300266640, "ridges (landforms)"),             # 246K
-    "natural=beach": (300008816, "beaches"),                        # 242K
-    "natural=reef": (300132316, "reefs"),                           # 117K
-    "natural=glacier": (300008781, "glaciers"),                     # 115K
-    "natural=bay": (300132315, "bays (bodies of water)"),           # 89K
-    "natural=saddle": (300386884, "saddles (landforms)"),           # 78K
-    "natural=cave_entrance": (300008746, "caves"),                  # 71K
-    "natural=valley": (300008861, "valleys"),                       # 62K
-    "natural=cape": (300008850, "capes (landforms)"),               # 56K
-    "natural=volcano": (300132325, "volcanoes"),                    # 10K
-    "natural=strait": (300266559, "straits"),                       # 8K
-    "natural=hot_spring": (300266559, "hot springs"),               # 7K
-    "natural=peninsula": (300008804, "peninsulas"),                 # 5K
-
-    # ── water=* ──────────────────────────────────────────────────────────
-    "water=pond": (300008689, "ponds"),                             # 2,293K
-    "water=lake": (300008680, "lakes"),                             # 886K  (was: islands — fixed)
-    "water=reservoir": (300006191, "reservoirs"),                   # 859K
-    "water=river": (300008707, "rivers"),                           # 513K
-    "water=canal": (300006075, "canals"),                           # 68K
-    "water=stream": (300008699, "streams"),                         # 55K
-    "water=oxbow": (300008707, "rivers"),                           # 53K  part of river system
-    "water=ditch": (300006178, "ditches"),                          # 40K
-    "water=lagoon": (300132315, "bays (bodies of water)"),          # 13K  approx
-    "water=moat": (300003716, "moats"),                             # 3K
-    "water=harbour": (300008678, "harbors"),                        # 1K
-
-    # ── waterway=* ───────────────────────────────────────────────────────
-    "waterway=stream": (300008699, "streams"),                      # 28,877K
-    "waterway=ditch": (300006178, "ditches"),                       # 4,581K
-    "waterway=river": (300008707, "rivers"),                        # 2,006K
-    "waterway=canal": (300006075, "canals"),                        # 956K
-    "waterway=dam": (300006079, "dams"),                            # 264K
-    "waterway=waterfall": (300132324, "waterfalls"),                # 86K
-    "waterway=dock": (300120801, "docks"),                          # 7K
-
-    # ── historic=* ───────────────────────────────────────────────────────
-    "historic=memorial": (300006956, "memorials"),                  # 481K
-    "historic=archaeological_site": (300000810, "archaeological sites"),  # 223K
-    "historic=ruins": (300008057, "ruins"),                         # 178K
-    "historic=wayside_shrine": (300007558, "shrines"),              # 163K
-    "historic=boundary_stone": (300006971, "boundary markers"),     # 94K
-    "historic=building": (300004792, "buildings"),                  # 89K
-    "historic=tomb": (300005926, "tombs"),                          # 71K
-    "historic=monument": (300006958, "monuments"),                  # 71K
-    "historic=castle": (300006891, "castles (fortifications)"),     # 54K
-    "historic=manor": (300005579, "manor houses"),                  # 19K
-    "historic=mine": (300000390, "mines (extractive industry sites)"),  # 13K
-    "historic=church": (300007466, "churches"),                     # 12K
-    "historic=fort": (300006909, "forts"),                          # 9K
-    "historic=city_gate": (300002779, "city gates"),                # 9K
-    "historic=milestone": (300006973, "milestones"),                # 9K
-    "historic=wreck": (300188746, "shipwrecks"),                    # 6K
-    "historic=monastery": (300443474, "monasteries"),               # 3K
-    "historic=farm": (300000206, "farms"),                          # 3K
-    "historic=bridge": (300007836, "bridges (built works)"),        # 3K
-    "historic=tower": (300004847, "towers (building divisions)"),   # 3K
-    "historic=battlefield": (300000824, "battlefields"),            # 2K
-    "historic=cemetery": (300000632, "cemeteries"),                 # 2K
-    "historic=palace": (300005734, "palaces"),                      # ~1K (not in table; historic)
-    "historic=temple": (300007595, "temples"),                      # ~1K
-    "historic=aqueduct": (300006165, "aqueducts"),                  # 1K
-    "historic=lighthouse": (300007741, "lighthouses"),              # ~1K
-
-    # ── boundary=* ───────────────────────────────────────────────────────
-    "boundary=administrative": (300261086, "political administrative bodies"),  # 2,100K
-    "boundary=protected_area": (300008189, "national parks"),       # 132K  approx
-    "boundary=historic": (300261086, "political administrative bodies"),  # 14K
-    "boundary=national_park": (300008189, "national parks"),        # 6K
-
-    # ── landuse=* ────────────────────────────────────────────────────────
-    "landuse=farmland": (300000206, "farms"),                       # 11,328K
-    "landuse=residential": (300008347, "inhabited places"),         # 10,417K
-    "landuse=forest": (300132294, "natural landscapes"),            # 5,847K
-    "landuse=meadow": (300132294, "natural landscapes"),            # 5,380K
-    "landuse=orchard": (300000206, "farms"),                        # 1,835K
-    "landuse=industrial": (300000739, "industrial districts"),      # 1,393K
-    "landuse=vineyard": (300000206, "farms"),                       # 847K
-    "landuse=cemetery": (300266755, "cemeteries"),                  # 587K
-    "landuse=commercial": (300000745, "suburbs"),                   # 572K  approx
-    "landuse=quarry": (300000390, "mines (extractive industry sites)"),  # 252K
-    "landuse=reservoir": (300006191, "reservoirs"),                 # 197K
-    "landuse=recreation_ground": (300008072, "open spaces"),        # 181K
-    "landuse=military": (300000810, "archaeological sites"),        # 94K  approx
-    "landuse=port": (300120801, "docks"),                           # approx
-    "landuse=harbour": (300120599, "ports"),                        # 3K
-
-    # ── amenity=* ────────────────────────────────────────────────────────
-    "amenity=place_of_worship": (300007391, "religious buildings"),  # 1,600K
-    "amenity=school": (300006495, "schools (buildings)"),            # 1,435K
-    "amenity=hospital": (300451354, "hospitals"),                    # 217K
-    "amenity=fountain": (300006203, "fountains"),                   # 196K
-    "amenity=townhall": (300006063, "town halls"),                  # 172K
-    "amenity=grave_yard": (300000360, "burial grounds"),            # 159K
-    "amenity=library": (300312241, "libraries (institutions)"),     # 111K
-    "amenity=marketplace": (300000250, "marketplaces"),             # 96K
-    "amenity=college": (300008331, "colleges"),                     # 71K
-    "amenity=university": (300007166, "universities (institutions)"),  # 57K
-    "amenity=theatre": (300007117, "theaters (buildings)"),         # 52K
-    "amenity=courthouse": (300005969, "courthouses"),               # 31K
-    "amenity=monastery": (300000641, "monasteries"),                # 16K
-    "amenity=prison": (300006460, "prisons"),                       # 15K
-
-    # ── tourism=* ────────────────────────────────────────────────────────
-    "tourism=hotel": (300007166, "hotels"),                         # 446K
-    "tourism=attraction": (300006958, "monuments"),                 # 251K  approx
-    "tourism=museum": (300005768, "museums (buildings)"),           # 109K
-    "tourism=gallery": (300005768, "galleries (buildings)"),        # 21K
-    "tourism=zoo": (300312333, "zoos"),                             # 9K
-    "tourism=castle": (300006891, "castles (fortifications)"),      # (overlap w/ historic)
-
-    # ── leisure=* ────────────────────────────────────────────────────────
-    "leisure=garden": (300008090, "gardens (open spaces)"),         # 1,498K
-    "leisure=park": (300008072, "open spaces"),                     # 1,277K
-    "leisure=nature_reserve": (300008189, "national parks"),        # 148K  approx
-    "leisure=stadium": (300007271, "stadiums"),                     # 52K
-    "leisure=marina": (300120824, "marinas"),                       # 31K
-
-    # ── man_made=* ───────────────────────────────────────────────────────
-    "man_made=tower": (300004847, "towers (building divisions)"),   # 449K
-    "man_made=water_well": (300006209, "wells"),                    # 344K
-    "man_made=bridge": (300007836, "bridges (built works)"),        # 311K
-    "man_made=works": (300006232, "factories"),                     # 238K
-    "man_made=water_tower": (300006204, "water towers"),            # 165K
-    "man_made=pier": (300120801, "docks"),                          # 728K  approx
-    "man_made=dyke": (300170882, "dikes"),                          # 36K
-    "man_made=aqueduct": (300006165, "aqueducts"),                  # (historic overlap)
-    "man_made=windmill": (300006273, "windmills"),                  # ~15K
-    "man_made=lighthouse": (300007741, "lighthouses"),              # ~15K
-    "man_made=watermill": (300006270, "watermills"),                # ~5K
-    "man_made=observatory": (300007680, "observatories"),           # ~2K
-
-    # ── military=* ───────────────────────────────────────────────────────
-    "military=barracks": (300005665, "barracks"),                   # 16K
-    "military=bunker": (300006940, "bunkers"),                      # 107K
-    "military=base": (300000455, "military installations"),         # 4K
-    "military=airfield": (300007027, "airfields"),                  # 2K
-    "military=naval_base": (300000888, "naval bases"),              # 526
-
-    # ── building=* (allowlist only — significant types) ──────────────────
-    "building=school": (300006495, "schools (buildings)"),           # 1,307K
-    "building=church": (300007466, "churches"),                     # 430K
-    "building=university": (300007166, "universities (institutions)"),  # 175K
-    "building=hospital": (300451354, "hospitals"),                  # 169K
-    "building=hotel": (300007166, "hotels"),                        # 157K
-    "building=chapel": (300004590, "chapels"),                      # 118K
-    "building=mosque": (300007544, "mosques"),                      # 107K
-    "building=government": (300007429, "government buildings"),     # 32K
-    "building=temple": (300007595, "temples"),                      # 31K
-    "building=stadium": (300007271, "stadiums"),                    # 12K
-    "building=tomb": (300005926, "tombs"),                          # 11K
-    "building=tower": (300004847, "towers (building divisions)"),   # 7K
-    "building=shrine": (300007558, "shrines"),                      # 6K
-    "building=military": (300000455, "military installations"),     # 6K
-    "building=castle": (300006891, "castles (fortifications)"),     # 4K
-    "building=monastery": (300000641, "monasteries"),               # 4K
-    "building=cathedral": (300007501, "cathedrals"),                # 3K
-    "building=museum": (300005768, "museums (buildings)"),          # 2K
-    "building=barracks": (300006691, "barracks"),                   # 2K
-    "building=prison": (300343479, "prisons"),                      # 2K
-    "building=water_tower": (300006204, "water towers"),            # 2K
-    "building=library": (300451354, "libraries"),                   # 2K
-    "building=synagogue": (300007590, "synagogues"),                # 2K
-    "building=train_station": (300007783, "railroad stations"),     # (overlap)
-    "building=theatre": (300007117, "theaters (buildings)"),        # 1K
-    "building=pagoda": (300007587, "pagodas"),                      # 1K
-    "building=palace": (300005734, "palaces"),                      # 870
-
-    # ── aeroway=* (Tier 3) ───────────────────────────────────────────────
-    "aeroway=aerodrome": (300007026, "airports"),                   # 46K
-
-    # ── railway=* (Tier 3) ───────────────────────────────────────────────
-    "railway=station": (300007783, "railroad stations"),            # 104K
-    "railway=halt": (300007783, "railroad stations"),               # 35K
+    'place=hamlet': (300008369, 'hamlets'),
+    'place=village': (300008372, 'villages'),
+    'place=isolated_dwelling': (300005425, 'dwellings'),
+    'place=islet': (300386852, 'islets'),
+    'place=neighbourhood': (300000745, 'neighborhoods'),
+    'place=plot': (300000837, 'lots (land)'),
+    'place=farm': (300000206, 'farms'),
+    'place=suburb': (300000745, 'neighborhoods'),
+    'place=quarter': (300000745, 'neighborhoods'),
+    'place=town': (300008375, 'towns'),
+    'place=square': (300008304, 'squares (open spaces)'),
+    'place=island': (300008791, 'islands (landforms)'),
+    'place=municipality': (300265612, 'municipalities'),
+    'place=city': (300008389, 'cities'),
+    'place=county': (300000771, 'counties'),
+    'place=civil_parish': (300387092, 'parishes'),
+    'place=region': (300182722, 'regions (geographic)'),
+    'place=archipelago': (300386854, 'archipelagos'),
+    'place=state': (300000776, 'states (political divisions)'),
+    'place=borough': (300000778, 'boroughs'),
+    'place=country': (300128207, 'nations'),
+    'place=sea': (300008694, 'seas'),
+    'place=continent': (300128176, 'continents'),
+    'place=ocean': (300008687, 'oceans (marine bodies of water)'),
+    'natural=water': (300266059, 'bodies of water (natural)'),
+    'natural=wood': (300008863, 'forests (cultural landscapes)'),
+    'natural=scrub': (300386891, 'scrublands'),
+    'natural=wetland': (300008899, 'wetlands'),
+    'natural=peak': (300008798, 'peaks (landforms)'),
+    'natural=cliff': (300008749, 'cliffs (landforms)'),
+    'natural=heath': (300132294, 'natural landscapes'),
+    'natural=sand': (300008750, 'dunes'),
+    'natural=spring': (300008697, 'springs (bodies of water)'),
+    'natural=ridge': (300266640, 'ridges (landforms)'),
+    'natural=beach': (300008816, 'beaches'),
+    'natural=reef': (300008808, 'reefs'),
+    'natural=glacier': (300008835, 'glaciers (bodies of water)'),
+    'natural=bay': (300132316, 'bays (bodies of water)'),
+    'natural=saddle': (300386884, 'saddles (landforms)'),
+    'natural=cave_entrance': (300008746, 'caves'),
+    'natural=valley': (300008761, 'valleys (landforms)'),
+    'natural=cape': (300008850, 'capes (landforms)'),
+    'natural=volcano': (300132325, 'volcanoes'),
+    'natural=strait': (300266559, 'straits'),
+    'natural=hot_spring': (300312197, 'hot springs'),
+    'natural=peninsula': (300008804, 'peninsulas'),
+    'water=pond': (300008688, 'ponds (water)'),
+    'water=lake': (300008680, 'lakes (bodies of water)'),
+    'water=reservoir': (300006191, 'reservoirs (water distribution structures)'),
+    'water=river': (300008707, 'rivers'),
+    'water=canal': (300006075, 'canals (waterways)'),
+    'water=stream': (300008699, 'streams'),
+    'water=oxbow': (300008707, 'rivers'),
+    'water=ditch': (300006178, 'ditches'),
+    'water=lagoon': (300008679, 'lagoons (bodies of water)'),
+    'water=moat': (300003716, 'moats'),
+    'water=harbour': (300008678, 'harbors'),
+    'waterway=stream': (300008699, 'streams'),
+    'waterway=ditch': (300006178, 'ditches'),
+    'waterway=river': (300008707, 'rivers'),
+    'waterway=canal': (300006075, 'canals (waterways)'),
+    'waterway=dam': (300006084, 'dams (hydraulic structures)'),
+    'waterway=waterfall': (300008736, 'waterfalls (natural bodies of water)'),
+    'waterway=dock': (300120801, 'docks (waterfront spaces)'),
+    'historic=memorial': (300006956, 'memorials (monuments)'),
+    'historic=archaeological_site': (300000810, 'archaeological sites'),
+    'historic=ruins': (300008057, 'ruins'),
+    'historic=wayside_shrine': (300395577, 'wayside shrines'),
+    'historic=boundary_stone': (300006962, 'boundary stones'),
+    'historic=building': (300004792, 'buildings (structures)'),
+    'historic=tomb': (300005926, 'tombs'),
+    'historic=monument': (300006958, 'monuments'),
+    'historic=castle': (300006891, 'castles (fortifications)'),
+    'historic=manor': (300005579, 'manor houses'),
+    'historic=mine': (300000390, 'mines (extracting complexes)'),
+    'historic=church': (300007466, 'churches (buildings)'),
+    'historic=fort': (300006909, 'forts'),
+    'historic=city_gate': (300005080, 'city gates'),
+    'historic=milestone': (300006973, 'milestones'),
+    'historic=wreck': (300188746, 'shipwrecks'),
+    'historic=monastery': (300443474, 'monasteries (institutions)'),
+    'historic=farm': (300000206, 'farms'),
+    'historic=bridge': (300007836, 'bridges (built works)'),
+    'historic=tower': (300004847, 'towers (single built works)'),
+    'historic=battlefield': (300000835, 'battlefields'),
+    'historic=cemetery': (300266755, 'cemeteries'),
+    'historic=palace': (300005734, 'palaces (official residences)'),
+    'historic=temple': (300007595, 'temples (buildings)'),
+    'historic=aqueduct': (300006165, 'aqueducts'),
+    'historic=lighthouse': (300007741, 'lighthouses'),
+    'boundary=administrative': (300261086, 'political administrative bodies'),
+    'boundary=protected_area': (300386975, 'protected areas'),
+    'boundary=historic': (300261086, 'political administrative bodies'),
+    'boundary=national_park': (300008189, 'national parks'),
+    'landuse=farmland': (300008631, 'agricultural land'),
+    'landuse=residential': (300000742, 'residential districts'),
+    'landuse=forest': (300008863, 'forests (cultural landscapes)'),
+    'landuse=meadow': (300008876, 'meadows'),
+    'landuse=orchard': (300008890, 'orchards'),
+    'landuse=industrial': (300000739, 'industrial districts'),
+    'landuse=vineyard': (300000206, 'farms'),
+    'landuse=cemetery': (300266755, 'cemeteries'),
+    'landuse=commercial': (300000725, 'business districts'),
+    'landuse=quarry': (300000390, 'mines (extracting complexes)'),
+    'landuse=reservoir': (300006191, 'reservoirs (water distribution structures)'),
+    'landuse=recreation_ground': (300008072, 'open spaces'),
+    'landuse=military': (300164060, 'military installations'),
+    'landuse=port': (300120801, 'docks (waterfront spaces)'),
+    'landuse=harbour': (300008678, 'harbors'),
+    'amenity=place_of_worship': (300007391, 'religious buildings'),
+    'amenity=school': (300006495, 'schools (buildings)'),
+    'amenity=hospital': (300006676, 'hospitals (buildings for health facility)'),
+    'amenity=fountain': (300006179, 'fountains'),
+    'amenity=townhall': (300006063, 'town halls'),
+    'amenity=grave_yard': (300000360, 'graveyards'),
+    'amenity=library': (300312241, 'libraries (institutions)'),
+    'amenity=marketplace': (300000250, 'marketplaces'),
+    'amenity=college': (300006610, 'colleges (building complexes)'),
+    'amenity=university': (300006617, 'universities (building complexes)'),
+    'amenity=theatre': (300007117, 'theaters (buildings)'),
+    'amenity=courthouse': (300005969, 'courthouses'),
+    'amenity=monastery': (300000641, 'monasteries (built complexes)'),
+    'amenity=prison': (300006460, 'prisons (buildings)'),
+    'tourism=hotel': (300007166, 'hotels (built public accommodations)'),
+    'tourism=attraction': (300006958, 'monuments'),
+    'tourism=museum': (300005768, 'museums (buildings)'),
+    'tourism=gallery': (300444151, 'galleries (buildings)'),
+    'tourism=zoo': (300312333, 'zoos (institutions)'),
+    'tourism=castle': (300006891, 'castles (fortifications)'),
+    'leisure=garden': (300008090, 'gardens (open spaces)'),
+    'leisure=park': (300008072, 'open spaces'),
+    'leisure=nature_reserve': (300008189, 'national parks'),
+    'leisure=stadium': (300007271, 'stadiums'),
+    'leisure=marina': (300120824, 'marinas (water transportation complexes)'),
+    'man_made=tower': (300004847, 'towers (single built works)'),
+    'man_made=water_well': (300006207, 'wells (structures)'),
+    'man_made=bridge': (300007836, 'bridges (built works)'),
+    'man_made=works': (300006232, 'factories (structures)'),
+    'man_made=water_tower': (300006204, 'water towers'),
+    'man_made=pier': (300120801, 'docks (waterfront spaces)'),
+    'man_made=dyke': (300170882, 'dikes'),
+    'man_made=aqueduct': (300006165, 'aqueducts'),
+    'man_made=windmill': (300006273, 'windmills'),
+    'man_made=lighthouse': (300007741, 'lighthouses'),
+    'man_made=watermill': (300006270, 'water mills'),
+    'man_made=observatory': (300007680, 'observatories'),
+    'military=barracks': (300005665, 'barracks'),
+    'military=bunker': (300006940, 'bunkers'),
+    'military=base': (300000455, 'military bases'),
+    'military=airfield': (300000679, 'airfields'),
+    'military=naval_base': (300000467, 'naval bases'),
+    'building=school': (300006495, 'schools (buildings)'),
+    'building=church': (300007466, 'churches (buildings)'),
+    'building=university': (300006617, 'universities (building complexes)'),
+    'building=hospital': (300006676, 'hospitals (buildings for health facility)'),
+    'building=hotel': (300007166, 'hotels (built public accommodations)'),
+    'building=chapel': (300004590, 'chapels (rooms or structures)'),
+    'building=mosque': (300007544, 'mosques (buildings)'),
+    'building=government': (300005993, 'government office buildings'),
+    'building=temple': (300007595, 'temples (buildings)'),
+    'building=stadium': (300007271, 'stadiums'),
+    'building=tomb': (300005926, 'tombs'),
+    'building=tower': (300004847, 'towers (single built works)'),
+    'building=shrine': (300007558, 'shrines (structures)'),
+    'building=military': (300000455, 'military bases'),
+    'building=castle': (300006891, 'castles (fortifications)'),
+    'building=monastery': (300000641, 'monasteries (built complexes)'),
+    'building=cathedral': (300007501, 'cathedrals (works by context)'),
+    'building=museum': (300005768, 'museums (buildings)'),
+    'building=barracks': (300005665, 'barracks'),
+    'building=prison': (300343479, 'prisons (institutions)'),
+    'building=water_tower': (300006204, 'water towers'),
+    'building=library': (300006824, 'libraries (buildings)'),
+    'building=synagogue': (300007590, 'synagogues (buildings)'),
+    'building=train_station': (300007783, 'railroad stations'),
+    'building=theatre': (300007117, 'theaters (buildings)'),
+    'building=pagoda': (300004829, 'pagodas (buildings)'),
+    'building=palace': (300005734, 'palaces (official residences)'),
+    'aeroway=aerodrome': (300000681, 'airports'),
+    'railway=station': (300007783, 'railroad stations'),
+    'railway=halt': (300007783, 'railroad stations'),
+    'natural=hill': (300008777, 'hills (landforms)'),
+    'natural=grassland': (300008874, 'grasslands'),
+    'natural=rock': (300404733, 'rocks (landforms)'),
+    'natural=dune': (300008750, 'dunes'),
+    'natural=slope': (300132356, 'slopes (landforms)'),
+    'natural=arch': (300386837, 'natural arches'),
+    'natural=plateau': (300132339, 'plateaus (landforms)'),
+    'amenity=post_office': (300006036, 'post offices'),
+    'building=house': (300005433, 'houses'),
+    'historic=house': (300005433, 'houses'),
+    'amenity=restaurant': (300005182, 'restaurants'),
+    'amenity=bank': (300005214, 'banks (buildings)'),
+    'amenity=fire_station': (300006044, 'fire stations'),
+    'amenity=cinema': (300007135, 'motion picture theaters'),
+    'amenity=cafe': (300005176, 'cafés (restaurants)'),
+    'amenity=bar': (300005158, 'bars (commercial buildings)'),
+    'building=yes': (300004792, 'buildings (structures)'),
+    'place=locality': (300387575, 'areas (geography)'),
 }
 
 # GeoNames: sourceLabel (e.g. "P.PPL") → (aat_id, aat_term)
 GEONAMES_STATIC_MAPPINGS = {
-    "P.PPL": (300008347, "inhabited places"),
-    "P.PPLA": (300008347, "inhabited places"),
-    "P.PPLA2": (300008347, "inhabited places"),
-    "P.PPLA3": (300008347, "inhabited places"),
-    "P.PPLA4": (300008347, "inhabited places"),
-    "P.PPLA5": (300008347, "inhabited places"),
-    "P.PPLC": (300008347, "inhabited places"),
-    "P.PPLL": (300008347, "inhabited places"),
-    "P.PPLR": (300008347, "inhabited places"),
-    "P.PPLS": (300008347, "inhabited places"),
-    "P.PPLX": (300008347, "inhabited places"),
-    "A.ADM1": (300000776, "boroughs"),
-    "A.ADM2": (300000771, "counties"),
-    "A.ADM3": (300265612, "municipalities"),
-    "A.ADM4": (300265612, "municipalities"),
-    "A.ADM5": (300265612, "municipalities"),
-    "A.ADMD": (300261086, "political administrative bodies"),
-    "A.PCLI": (300128207, "nations"),
-    "A.PCLD": (300128207, "nations"),
-    "A.PCLIX": (300128207, "nations"),
-    "A.PCLF": (300128207, "nations"),
-    "A.PCLS": (300128207, "nations"),
-    "A.TERR": (300182722, "geographic regions"),
-    "H.STM": (300008699, "streams"),
-    "H.STMS": (300008699, "streams"),
-    "H.LK": (300132316, "reefs"),  # TODO: fix — should be lakes
-    "H.LKS": (300132316, "reefs"),  # TODO: fix — should be lakes
-    "H.RSV": (300006191, "reservoirs"),
-    "H.SPNG": (300008697, "springs (bodies of water)"),
-    "H.BAY": (300132315, "bays (bodies of water)"),
-    "H.OCN": (300008687, "oceans"),
-    "H.SEA": (300008694, "seas"),
-    "H.CHNL": (300006075, "canals"),
-    "H.FLLSW": (300132324, "waterfalls"),
-    "H.FLLS": (300132324, "waterfalls"),
-    "H.STRT": (300266559, "straits"),
-    "T.MT": (300008795, "peaks (landforms)"),
-    "T.MTS": (300008795, "peaks (landforms)"),
-    "T.PK": (300008795, "peaks (landforms)"),
-    "T.VLC": (300132325, "volcanoes"),
-    "T.ISL": (300008680, "islands"),
-    "T.ISLS": (300008680, "islands"),
-    "T.PEN": (300008804, "peninsulas"),
-    "T.CAPE": (300008850, "capes (landforms)"),
-    "T.CLF": (300008773, "cliffs"),
-    "T.VAL": (300008861, "valleys"),
-    "T.PLN": (300008805, "plains"),
-    "T.PLAT": (300008736, "plateaus"),
-    "T.RDG": (300266640, "ridges (landforms)"),
-    "T.BCH": (300008816, "beaches"),
-    "T.DSRT": (300008916, "deserts"),
-    "T.GRGE": (300008767, "gorges"),
-    "T.CAVE": (300008746, "caves"),
-    "T.GLCR": (300008781, "glaciers"),
-    "S.CH": (300007466, "churches"),
-    "S.CSTL": (300006891, "castles (fortifications)"),
-    "S.FT": (300006909, "forts"),
-    "S.MNST": (300443474, "monasteries"),
-    "S.TMPL": (300007595, "temples"),
-    "S.LIBR": (300312241, "libraries (institutions)"),
-    "S.MUS": (300005768, "museums (buildings)"),
-    "S.HSP": (300451354, "hospitals"),
-    "S.SCH": (300006495, "schools (buildings)"),
-    "S.UNIV": (300007166, "universities (institutions)"),
-    "S.LTHSE": (300007741, "lighthouses"),
-    "S.BDG": (300007836, "bridges (built works)"),
-    "S.RSTN": (300007783, "railroad stations"),
-    "S.AIRP": (300000681, "airports"),
-    "S.CMTY": (300266755, "cemeteries"),
-    "S.MN": (300000390, "mines (extractive industry sites)"),
-    "S.DAM": (300006079, "dams"),
-    "S.PSN": (300006460, "prisons"),
-    "L.PRK": (300008072, "open spaces"),
-    "L.RESN": (300008189, "national parks"),
-    "L.RESW": (300008189, "national parks"),
-    "L.AREA": (300182722, "geographic regions"),
-    "L.RGN": (300182722, "geographic regions"),
-    "L.CONT": (300128176, "continents"),
-    "R.RD": (300008217, "roads"),
-    "R.RR": (300120693, "transportation structures"),
-    "U.RDGU": (300387581, "undersea landforms"),
-    "U.TRNU": (300387581, "undersea landforms"),
-    "V.FRST": (300132294, "natural landscapes"),
+    'P.PPL': (300008347, 'inhabited places'),
+    'P.PPLA': (300387264, 'administrative centres'),
+    'P.PPLA2': (300387264, 'administrative centres'),
+    'P.PPLA3': (300387264, 'administrative centres'),
+    'P.PPLA4': (300387264, 'administrative centres'),
+    'P.PPLA5': (300387264, 'administrative centres'),
+    'P.PPLC': (300387219, 'national capitals'),
+    'P.PPLL': (300008347, 'inhabited places'),
+    'P.PPLR': (300387272, 'religious centers'),
+    'P.PPLS': (300008347, 'inhabited places'),
+    'P.PPLX': (300000745, 'neighborhoods'),
+    'A.ADM1': (300387064, 'first level subdivisions (political entities)'),
+    'A.ADM2': (300387145, 'second level subdivisions (political entities)'),
+    'A.ADM3': (300387198, 'third level subdivisions (political entities)'),
+    'A.ADM4': (300387199, 'fourth level subdivisions (political entities)'),
+    'A.ADM5': (300443857, 'fifth level subdivisions'),
+    'A.ADMD': (300232418, 'divisions (political administrative bodies)'),
+    'A.PCLI': (300387053, 'independent political entities'),
+    'A.PCLD': (300387048, 'dependent political entities'),
+    'A.PCLIX': (300387047, 'political entities'),
+    'A.PCLF': (300387049, 'freely associated states'),
+    'A.PCLS': (300387052, 'semi-independent political entities'),
+    'A.TERR': (300135982, 'territories'),
+    'H.STM': (300008699, 'streams'),
+    'H.STMS': (300008699, 'streams'),
+    'H.LK': (300008680, 'lakes (bodies of water)'),
+    'H.LKS': (300008680, 'lakes (bodies of water)'),
+    'H.RSV': (300006191, 'reservoirs (water distribution structures)'),
+    'H.SPNG': (300008697, 'springs (bodies of water)'),
+    'H.BAY': (300132316, 'bays (bodies of water)'),
+    'H.OCN': (300008687, 'oceans (marine bodies of water)'),
+    'H.SEA': (300008694, 'seas'),
+    'H.CHNL': (300387028, 'lake channels'),
+    'H.FLLS': (300008736, 'waterfalls (natural bodies of water)'),
+    'H.STRT': (300266559, 'straits'),
+    'T.MT': (300008795, 'mountains (landforms)'),
+    'T.MTS': (300008795, 'mountains (landforms)'),
+    'T.PK': (300008798, 'peaks (landforms)'),
+    'T.VLC': (300132325, 'volcanoes'),
+    'T.ISL': (300008791, 'islands (landforms)'),
+    'T.ISLS': (300008791, 'islands (landforms)'),
+    'T.PEN': (300008804, 'peninsulas'),
+    'T.CAPE': (300008850, 'capes (landforms)'),
+    'T.CLF': (300008749, 'cliffs (landforms)'),
+    'T.VAL': (300008761, 'valleys (landforms)'),
+    'T.PLN': (300008805, 'plains (landforms)'),
+    'T.PLAT': (300132339, 'plateaus (landforms)'),
+    'T.BCH': (300008816, 'beaches'),
+    'T.DSRT': (300008916, 'deserts'),
+    'T.GRGE': (300008767, 'gorges (landforms)'),
+    'S.CH': (300007466, 'churches (buildings)'),
+    'S.CSTL': (300006891, 'castles (fortifications)'),
+    'S.FT': (300006909, 'forts'),
+    'S.TMPL': (300007595, 'temples (buildings)'),
+    'S.LIBR': (300006824, 'libraries (buildings)'),
+    'S.MUS': (300005768, 'museums (buildings)'),
+    'S.HSP': (300006676, 'hospitals (buildings for health facility)'),
+    'S.SCH': (300006495, 'schools (buildings)'),
+    'S.UNIV': (300006617, 'universities (building complexes)'),
+    'S.LTHSE': (300007741, 'lighthouses'),
+    'S.BDG': (300007836, 'bridges (built works)'),
+    'S.RSTN': (300007783, 'railroad stations'),
+    'S.AIRP': (300000681, 'airports'),
+    'S.CMTY': (300266755, 'cemeteries'),
+    'S.MN': (300000390, 'mines (extracting complexes)'),
+    'S.DAM': (300006084, 'dams (hydraulic structures)'),
+    'L.PRK': (300008187, 'parks (public recreation areas)'),
+    'L.RESN': (300008178, 'nature reserves'),
+    'L.RESW': (300008181, 'wildlife refuges'),
+    'L.AREA': (300387575, 'areas (geography)'),
+    'L.RGN': (300387346, 'general regions'),
+    'L.CONT': (300128176, 'continents'),
+    'R.RD': (300008217, 'roads'),
+    'R.RR': (300008591, 'railroads (infrastructure)'),
+    'U.RDGU': (300387581, 'undersea landforms'),
+    'U.TRNU': (300387581, 'undersea landforms'),
+    'V.FRST': (300008863, 'forests (cultural landscapes)'),
+    'T.HLL': (300008777, 'hills (landforms)'),
+    'S.FRM': (300000206, 'farms'),
+    'H.STMI': (300266554, 'intermittent watercourses'),
+    'S.HTL': (300007166, 'hotels (built public accommodations)'),
+    'L.LCTY': (300387575, 'areas (geography)'),
+    'S.BLDG': (300004792, 'buildings (structures)'),
+    'T.PT': (300386846, 'points (landforms)'),
+    'H.WLL': (300006207, 'wells (structures)'),
+    'H.PND': (300008688, 'ponds (water)'),
+    'H.WAD': (300379998, 'wadis'),
+    'H.MRSH': (300008903, 'marshes'),
+    'H.SWMP': (300008905, 'swamps'),
+    'P.PPLQ': (300443856, 'former inhabited places'),
+    'S.PO': (300006036, 'post offices'),
+    'L.FLD': (300343519, 'fields (land)'),
+    'H.CNL': (300006075, 'canals (waterways)'),
+    'S.HMSD': (300000291, 'homesteads'),
+    'T.RDGE': (300266640, 'ridges (landforms)'),
+    'H.COVE': (300132317, 'coves (bodies of water)'),
+    'T.PASS': (300259572, 'passes (landforms)'),
+    'S.HSE': (300005433, 'houses'),
+    'S.MSTY': (300000641, 'monasteries (built complexes)'),
+    'S.CMP': (300000517, 'camps (recreation areas)'),
+    'A.ADM5H': (300387179, 'former administrative divisions'),
+    'H.RVN': (300008773, 'ravines'),
+    'H.INLT': (300185707, 'inlets'),
+    'T.RK': (300404733, 'rocks (landforms)'),
+    'S.TOWR': (300004847, 'towers (single built works)'),
+    'S.SHRN': (300007558, 'shrines (structures)'),
+    'T.HLLS': (300008777, 'hills (landforms)'),
+    'S.BUSTP': (300003837, 'bus stops'),
+    'H.RSVT': (300006203, 'water tanks'),
+    'P.PPLF': (300404010, 'farm villages'),
+    'S.EST': (300387502, 'estates (commercial agricultural holding)'),
+    'S.RUIN': (300008057, 'ruins'),
+    'S.MALL': (300005270, 'shopping malls'),
+    'S.TRIG': (300387033, 'triangulation stations'),
+    'H.RSVI': (300006191, 'reservoirs (water distribution structures)'),
+    'S.RNCH': (300000241, 'ranches (agricultural complexes)'),
+    'T.ISLET': (300386852, 'islets'),
+    'R.RDJCT': (300003871, 'intersections'),
+    'T.SLP': (300132356, 'slopes (landforms)'),
+    'L.RESF': (300008865, 'forest reserves'),
+    'R.ST': (300008247, 'streets'),
+    'T.DPR': (300386860, 'depressions (landforms)'),
+    'L.GRAZ': (300386990, 'grazing areas'),
+    'T.SPUR': (300387002, 'spurs (landforms)'),
+    'S.AIRF': (300000679, 'airfields'),
+    'S.HSPC': (300006665, 'clinics (buildings, medical)'),
+    'R.TRL': (300000626, 'trails (recreation areas)'),
+    'H.RPDS': (300008739, 'rapids'),
+    'S.MSQE': (300007544, 'mosques (buildings)'),
+    'S.TMB': (300005926, 'tombs'),
+    'V.CULT': (300008631, 'agricultural land'),
+    'T.HDLD': (300387499, 'headlands'),
+    'H.CHN': (300008713, 'channels (water bodies)'),
+    'H.RF': (300008808, 'reefs'),
+    'L.RES': (300403956, 'reserves'),
+    'S.FRMT': (300000206, 'farms'),
+    'S.RSTP': (300007783, 'railroad stations'),
+    'T.DUNE': (300008750, 'dunes'),
+    'H.SHOL': (300387036, 'shoals (landforms)'),
+    'S.RECG': (300000586, 'golf courses'),
+    'T.GAP': (300386834, 'gaps'),
+    'H.WTRH': (300387029, 'waterholes'),
+    'H.GLCR': (300008835, 'glaciers (bodies of water)'),
+    'H.LKI': (300387086, 'intermittent lakes'),
+    'S.HUT': (300004824, 'huts (houses)'),
+    'S.ADMF': (300435537, 'headquarters (administrative settlement)'),
+    'A.ADM4H': (300387179, 'former administrative divisions'),
+    'T.MESA': (300008811, 'mesas (landforms)'),
+    'T.RKS': (300404733, 'rocks (landforms)'),
+    'U.SHSU': (300387036, 'shoals (landforms)'),
+    'H.STMC': (300008699, 'streams'),
+    'S.HSTS': (300000809, 'sites (locations)'),
+    'H.HBR': (300008678, 'harbors'),
+    'H.PNDI': (300387019, 'intermittent bodies of water'),
+    'S.RSRT': (300000547, 'resorts'),
+    'S.ANS': (300000810, 'archaeological sites'),
+    'L.CLG': (300386890, 'clearings (landforms)'),
+    'V.GROVE': (300404741, 'woodland areas'),
+    'L.TRB': (300387323, 'tribal areas'),
+    'T.BAR': (300386885, 'bars (landforms)'),
+    'L.OILF': (300000401, 'oil fields'),
+    'S.SQR': (300008304, 'squares (open spaces)'),
+    'S.AIRH': (300000686, 'heliports (airports)'),
+    'S.MFG': (300006232, 'factories (structures)'),
+    'H.MOOR': (300386886, 'moors (landforms)'),
+    'H.CHNM': (300387026, 'marine channels'),
+    'H.STMX': (300387032, 'sections of watercourses'),
+    'T.CNYN': (300008763, 'canyons'),
+    'S.AIRQ': (300404093, 'abandoned airfields'),
+    'S.FRMQ': (300008633, 'abandoned farms'),
+    'H.STMB': (300387050, 'bends (streams)'),
+    'H.STMD': (300387055, 'distributaries (streams)'),
+    'S.CTRR': (300387272, 'religious centers'),
+    'S.RSD': (300000690, 'railroad yards'),
+    'L.INDS': (300000739, 'industrial districts'),
+    'H.DTCH': (300006178, 'ditches'),
+    'S.MNMT': (300006958, 'monuments'),
+    'S.CAVE': (300008746, 'caves'),
+    'H.LGN': (300008679, 'lagoons (bodies of water)'),
+    'H.OVF': (300266059, 'bodies of water (natural)'),
+    'S.PS': (300000414, 'power plants (complexes)'),
+    'H.POOL': (300008692, 'pools (bodies of water)'),
+    'L.PRT': (300120599, 'ports (settlements)'),
+    'S.SCHC': (300006610, 'colleges (building complexes)'),
+    'S.HSEC': (300005567, 'country houses'),
+    'V.MDW': (300008876, 'meadows'),
+    'A.ADM3H': (300387179, 'former administrative divisions'),
+    'S.LDNG': (300007928, 'landings (marine structures)'),
+    'S.STDM': (300007271, 'stadiums'),
+    'V.VIN': (300000248, 'vineyards'),
+    'T.UPLD': (300386856, 'uplands'),
+    'S.INSM': (300164060, 'military installations'),
+    'H.CRKT': (300387084, 'tidal watercourses'),
+    'P.PPLW': (300008542, 'ruined settlements'),
+    'S.SWT': (300006218, 'sewage treatment plants'),
+    'L.RESV': (300387326, 'native peoples reservations'),
+    'S.MSSN': (300008486, 'missions (settlements)'),
+    'S.BLDA': (300005707, 'apartment houses'),
+    'H.BOG': (300008901, 'bogs'),
+    'S.CRRL': (300004983, 'corrals (animal housing)'),
+    'S.FCL': (300132384, 'institutional buildings'),
+    'S.MKT': (300005238, 'markets (structures or spaces)'),
+    'H.WTLD': (300008899, 'wetlands'),
+    'T.MND': (300008024, 'mounds'),
+    'S.PP': (300404105, 'police posts'),
+    'S.GDN': (300008090, 'gardens (open spaces)'),
+    'H.LKO': (300008682, 'oxbow lakes'),
+    'T.PAN': (300386883, 'pans (landforms)'),
+    'H.STMM': (300387057, 'river mouths'),
+    'H.LKX': (300008680, 'lakes (bodies of water)'),
+    'S.REST': (300005182, 'restaurants'),
+    'S.STNF': (300387503, 'forest stations'),
+    'V.SCRB': (300386891, 'scrublands'),
+    'S.PAL': (300005734, 'palaces (official residences)'),
+    'S.MLWND': (300006273, 'windmills'),
+    'H.BNK': (300386970, 'banks (landforms)'),
+    'S.RSTNQ': (300007783, 'railroad stations'),
+    'T.SCRP': (300132353, 'escarpments (landforms)'),
+    'T.PLDR': (300006163, 'polders'),
+    'H.FJD': (300008676, 'fiords'),
+    'V.OCH': (300008890, 'orchards'),
+    'H.SBKH': (300386999, 'sabkhas'),
+    'T.SHOR': (300008733, 'shores (landforms)'),
+    'H.BGHT': (300266557, 'bights'),
+    'S.GRVE': (300005907, 'graves'),
+    'S.MTRO': (300007783, 'railroad stations'),
+    'S.BCN': (300007741, 'lighthouses'),
+    'V.HTH': (300386887, 'heaths (landforms)'),
+    'H.LKN': (300266556, 'salt lakes'),
+    'S.BANK': (300005214, 'banks (buildings)'),
+    'T.FORD': (300387042, 'fords'),
+    'S.MAR': (300120824, 'marinas (water transportation complexes)'),
+    'S.ESTX': (300387502, 'estates (commercial agricultural holding)'),
+    'L.AGRC': (300008420, 'agricultural settlements'),
+    'S.MNQR': (300000402, 'quarries (extracting complexes)'),
+    'P.PPLH': (300443856, 'former inhabited places'),
+    'S.STNM': (300007677, 'meteorological stations'),
+    'U.SMU': (300386899, 'seamounts'),
+    'R.TNL': (300007899, 'tunnels'),
+    'T.SAND': (300386870, 'sand areas'),
+    'S.ATHF': (300170875, 'athletic fields'),
+    'H.ESTY': (300266571, 'estuaries'),
+    'S.THTR': (300007117, 'theaters (buildings)'),
+    'L.DEVH': (300000498, 'housing developments'),
+    'S.CTRCM': (300005120, 'community centers'),
+    'V.GRSLD': (300008874, 'grasslands'),
+    'S.ML': (300264626, 'mills (buildings)'),
+    'A.ADM2H': (300387179, 'former administrative divisions'),
+    'H.STMA': (300266560, 'anabranches'),
+    'S.RHSE': (300404109, 'resthouses'),
+    'S.MNQ': (300000390, 'mines (extracting complexes)'),
+    'H.CNLSB': (300404095, 'underground irrigation canals'),
+    'T.ISLX': (300008791, 'islands (landforms)'),
+    'T.NTK': (300386858, 'nunataks'),
+    'H.WTLDI': (300387011, 'intermittent wetlands'),
+    'T.SDL': (300386884, 'saddles (landforms)'),
+    'S.WHRF': (300120786, 'wharves'),
+    'H.SD': (300266558, 'sounds (bodies of water)'),
+    'L.PEAT': (300443614, 'peat cutting areas'),
+    'S.RDCR': (300008217, 'roads'),
+    'S.CMPQ': (300386972, 'abandoned dwellings'),
+    'S.BP': (300420986, 'boundary markers'),
+    'T.TRGD': (300008750, 'dunes'),
+    'H.ANCH': (300386968, 'anchorages'),
+    'S.RET': (300005283, 'stores (built works)'),
+    'T.PROM': (300008853, 'promontories'),
+    'T.ISLT': (300386881, 'land-tied islands'),
+    'L.RGNE': (300387346, 'general regions'),
+    'T.SBED': (300387043, 'stream channels'),
+    'S.PSTP': (300404108, 'patrol posts'),
+    'T.LEV': (300006156, 'levees'),
+    'S.ESTR': (300000240, 'plantations'),
+    'S.PIER': (300120779, 'piers (marine landings)'),
+    'S.PSTB': (300193871, 'border inspection stations'),
+    'S.ARCH': (300386837, 'natural arches'),
+    'S.SHSE': (300265138, 'storehouses'),
+    'S.BLDO': (300007043, 'office buildings'),
+    'L.SALT': (300386871, 'salt areas'),
+    'H.LKNI': (300387086, 'intermittent lakes'),
+    'S.RECR': (300000593, 'racetracks (complexes)'),
+    'S.OBPT': (300404103, 'observation points'),
+    'T.BNCH': (300386861, 'benches (landforms)'),
+    'U.CNYU': (300008763, 'canyons'),
+    'H.WLLQ': (300006207, 'wells (structures)'),
+    'H.FLTT': (300132351, 'salt flats'),
+    'A.ADM1H': (300387179, 'former administrative divisions'),
+    'S.SCHT': (300448933, 'professional schools'),
+    'L.AMUS': (300000512, 'amusement parks'),
+    'S.AIRB': (300000456, 'air bases'),
+    'U.RFU': (300008808, 'reefs'),
+    'U.BSNU': (300386845, 'basins (landforms)'),
+    'S.STBL': (300005015, 'stables (animal housing)'),
+    'S.PMPW': (300006187, 'pumping stations'),
+    'S.AGRF': (300125766, 'agricultural complexes'),
+    'H.LBED': (300387087, 'dry lakes'),
+    'T.BLOW': (300386841, 'blowouts'),
+    'L.RESA': (300403956, 'reserves'),
+    'S.PSH': (300000422, 'hydroelectric power plants'),
+    'R.PTGE': (300386981, 'portages (routes)'),
+    'S.BRKS': (300005665, 'barracks'),
+    'T.ISTH': (300008794, 'isthmuses'),
+    'H.DCK': (300120801, 'docks (waterfront spaces)'),
+    'L.CTRB': (300000725, 'business districts'),
+    'R.TNLRD': (300007899, 'tunnels'),
+    'U.BNKU': (300386970, 'banks (landforms)'),
+    'S.DIP': (300107996, 'diplomatic buildings'),
+    'S.PGDA': (300004829, 'pagodas (buildings)'),
+    'T.KRST': (300387344, 'karst areas'),
+    'S.BUSTN': (300007805, 'bus stations'),
+    'S.COMC': (300404097, 'communication centers (buildings)'),
+    'H.WTRC': (300387091, 'watercourses'),
+    'T.CRTR': (300386991, 'craters (landforms)'),
+    'T.BUTE': (300008744, 'buttes'),
+    'H.MRSHN': (300387003, 'salt marshes'),
+    'H.CNLD': (300164058, 'drainage structures'),
+    'S.ITTR': (300007675, 'research institutes (buildings)'),
+    'S.CTRM': (300006726, 'medical centers'),
+    'S.LNDF': (300000830, 'landfills'),
+    'H.FLTM': (300132350, 'flats (landforms)'),
+    'S.MLSW': (300006306, 'sawmills (factories)'),
+    'U.LDGU': (300386918, 'undersea ledges'),
+    'T.SINK': (300343547, 'sinkholes'),
+    'S.FY': (300404009, 'ferry terminals'),
+    'S.CARN': (300006960, 'cairns'),
+    'T.ERG': (300387015, 'sandy deserts'),
+    'S.GATE': (300002916, 'gates (barriers)'),
+    'S.ZOO': (300000348, 'zoos (built complexes)'),
+    'S.STNB': (300387031, 'scientific research bases (facilities)'),
+    'T.LAVA': (300386992, 'volcanic landforms'),
+    'S.GHSE': (300007179, 'lodging houses'),
+    'S.ESTO': (300000240, 'plantations'),
+    'S.TNKD': (300265626, 'cattle housing'),
+    'S.ESTT': (300000240, 'plantations'),
+    'H.RDST': (300443611, 'roadsteads'),
+    'S.PRN': (300006460, 'prisons (buildings)'),
+    'L.OAS': (300008686, 'oases (landscapes)'),
+    'H.GULF': (300132315, 'gulfs (bodies of water)'),
+    'H.STMH': (300387035, 'headwaters'),
+    'H.SPNT': (300312197, 'hot springs'),
+    'H.FISH': (300387593, 'fishing areas (hydrographic features)'),
+    'S.FRMS': (300000206, 'farms'),
+    'H.DTCHI': (300404100, 'irrigation ditches'),
+    'H.RCH': (300386862, 'reaches'),
+    'P.PPLCH': (300387219, 'national capitals'),
+    'S.WTRW': (300006215, 'waterworks'),
+    'T.NTKS': (300386858, 'nunataks'),
+    'H.CNLQ': (300404094, 'abandoned canals'),
+    'P.STLMT': (300008347, 'inhabited places'),
+    'A.PRSH': (300000773, 'parishes (religious divisions)'),
+    'A.ADMDH': (300387179, 'former administrative divisions'),
+    'H.STMSB': (300387022, 'underground rivers'),
+    'H.CNLA': (300006165, 'aqueducts'),
+    'H.PNDSF': (300008689, 'fishponds'),
+    'H.LKC': (300266561, 'crater lakes'),
+    'H.STMQ': (300387088, 'abandoned watercourses (geographic features)'),
+    'H.DCKB': (300120801, 'docks (waterfront spaces)'),
+    'U.SMSU': (300386899, 'seamounts'),
+    'L.RGNH': (300387178, 'historical regions'),
+    'H.MGV': (300008905, 'swamps'),
+    'H.CNFL': (300387046, 'confluences'),
+    'H.CNLX': (300404096, 'sections of canals'),
+    'H.CNLI': (300404100, 'irrigation ditches'),
+    'H.DTCHD': (300404099, 'drainage ditches'),
+    'U.RFSU': (300008808, 'reefs'),
+    'H.CNLN': (300006075, 'canals (waterways)'),
+    'S.PRKHQ': (300443773, 'park headquarters'),
+    'H.CHNN': (300386965, 'navigation channels'),
+    'H.CAPG': (300266566, 'ice caps'),
+    'T.BDLD': (300387013, 'badlands'),
+    'T.BCHS': (300008816, 'beaches'),
+    'A.ZN': (300000853, 'zones'),
+    'H.WHRL': (300387030, 'whirlpools'),
+    'H.CUTF': (300387070, 'cutoffs'),
+    'H.HBRX': (300443610, 'sections of harbors'),
+    'L.RNGA': (300410458, 'artillery ranges'),
+    'H.GYSR': (300380167, 'geysers'),
+    'H.LGNX': (300008679, 'lagoons (bodies of water)'),
+    'H.FLLSX': (300008736, 'waterfalls (natural bodies of water)'),
+    'U.CNSU': (300008763, 'canyons'),
+    'S.MFGPH': (300404177, 'phosphate works'),
+    'H.LGNS': (300008679, 'lagoons (bodies of water)'),
+    'A.PCLH': (300387356, 'former primary political entities'),
+    'A.LTER': (300443612, 'concession areas'),
+    'U.KNSU': (300375099, 'knolls'),
+    'H.DOMG': (300387061, 'icecap domes'),
+    'V.VINS': (300000248, 'vineyards'),
+    'H.BAYS': (300132316, 'bays (bodies of water)'),
+    'P.PPLG': (300387218, 'capitals (seats of government)'),
+    'A.ZNB': (300387140, 'neutral zones (administrative districts)'),
+    'T.CRQS': (300386859, 'cirques'),
+    'H.CNLB': (300404096, 'sections of canals'),
+    'A.ADMS': (300000717, 'school districts'),
+    'H.INLTQ': (300185707, 'inlets'),
+    'H.DTCHM': (300404183, 'ditch mouths'),
+    'A.PCL': (300387047, 'political entities'),
+    'H.LKSN': (300266556, 'salt lakes'),
+    'H.DPRG': (300387060, 'icecap depressions'),
+    'H.LKSC': (300266561, 'crater lakes'),
+    'H.LKSI': (300387086, 'intermittent lakes'),
+    'L.QCKS': (300312094, 'quicksand'),
+    'P.PPLCD': (300008410, 'capital cities'),
+    'H.FJDS': (300008676, 'fiords'),
+    'R.TNLS': (300007899, 'tunnels'),
 }
 
 
@@ -612,19 +919,19 @@ GEONAMES_STATIC_MAPPINGS = {
 # sense and is applied inconsistently, with no clean AAT equivalent. Mapping it
 # would misclassify ~1.2k places, so it is left unmapped on purpose.
 PLEIADES_STATIC_MAPPINGS = {
-    "fort": (300006909, "forts"),
-    "fort-group": (300006909, "forts"),
-    "province": (300000774, "provinces"),
-    "church": (300007466, "churches (buildings)"),
-    "settlement-modern": (300008347, "inhabited places"),
-    "city-gate": (300005080, "city gates"),
-    "bath": (300007353, "public baths"),
-    "cemetery": (300266755, "cemeteries"),
-    "aqueduct": (300006165, "aqueducts"),
-    "temple": (300007595, "temples (buildings)"),
-    "dam": (300006084, "dams"),
-    "villa": (300005517, "villas"),
-    "military-installation-or-camp-temporary": (300164060, "military installations"),
+    'fort': (300006909, 'forts'),
+    'fort-group': (300006909, 'forts'),
+    'province': (300000774, 'provinces'),
+    'church': (300007466, 'churches (buildings)'),
+    'settlement-modern': (300008347, 'inhabited places'),
+    'city-gate': (300005080, 'city gates'),
+    'bath': (300007353, 'public baths'),
+    'cemetery': (300266755, 'cemeteries'),
+    'aqueduct': (300006165, 'aqueducts'),
+    'temple': (300007595, 'temples (buildings)'),
+    'dam': (300006084, 'dams (hydraulic structures)'),
+    'villa': (300005517, 'villas'),
+    'military-installation-or-camp-temporary': (300164060, 'military installations'),
 }
 
 

@@ -11,8 +11,8 @@
       "aat_mapping": {
         "aat_id": 300008795,
         "aat_term": "mountains (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -23,8 +23,8 @@
       "aat_mapping": {
         "aat_id": 300008247,
         "aat_term": "streets",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -35,8 +35,8 @@
       "aat_mapping": {
         "aat_id": 300008347,
         "aat_term": "inhabited places",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -47,8 +47,8 @@
       "aat_mapping": {
         "aat_id": 300008707,
         "aat_term": "rivers",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -59,8 +59,8 @@
       "aat_mapping": {
         "aat_id": 300008777,
         "aat_term": "hills (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -71,8 +71,8 @@
       "aat_mapping": {
         "aat_id": 300266755,
         "aat_term": "cemeteries",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -83,8 +83,8 @@
       "aat_mapping": {
         "aat_id": 300008680,
         "aat_term": "lakes (bodies of water)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -95,8 +95,8 @@
       "aat_mapping": {
         "aat_id": 300004792,
         "aat_term": "buildings (structures)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -119,8 +119,8 @@
       "aat_mapping": {
         "aat_id": 300005433,
         "aat_term": "houses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -129,10 +129,10 @@
       "description": "human-designed and -made structure",
       "count": 204985,
       "aat_mapping": {
-        "aat_id": 300265418,
-        "aat_term": "built works",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300448911,
+        "aat_term": "architectural ensembles",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -143,8 +143,8 @@
       "aat_mapping": {
         "aat_id": 300008372,
         "aat_term": "villages",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -155,8 +155,8 @@
       "aat_mapping": {
         "aat_id": 300008699,
         "aat_term": "streams",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -167,8 +167,8 @@
       "aat_mapping": {
         "aat_id": 300387091,
         "aat_term": "watercourses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -179,8 +179,8 @@
       "aat_mapping": {
         "aat_id": 300008791,
         "aat_term": "islands (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -203,8 +203,8 @@
       "aat_mapping": {
         "aat_id": 300008369,
         "aat_term": "hamlets",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -213,10 +213,10 @@
       "description": "type of school funded in whole or in part by general taxation",
       "count": 128699,
       "aat_mapping": {
-        "aat_id": 300343441,
-        "aat_term": "public schools (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006584,
+        "aat_term": "public schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -227,8 +227,8 @@
       "aat_mapping": {
         "aat_id": 300007166,
         "aat_term": "hotels (built public accommodations)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -237,10 +237,10 @@
       "description": "school in which children receive primary or elementary education from the age of about five to twelve",
       "count": 125045,
       "aat_mapping": {
-        "aat_id": 300006597,
-        "aat_term": "elementary schools (buildings)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006495,
+        "aat_term": "schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -251,8 +251,8 @@
       "aat_mapping": {
         "aat_id": 300007783,
         "aat_term": "railroad stations",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -263,8 +263,8 @@
       "aat_mapping": {
         "aat_id": 300008761,
         "aat_term": "valleys (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -273,17 +273,23 @@
       "description": "permanently dedicated recreation area, often open to the public and generally characterized by natural, historic, or landscape features",
       "count": 92822,
       "aat_mapping": {
-        "aat_id": 300008187,
-        "aat_term": "parks (public recreation areas)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300417706,
+        "aat_term": "public parks",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q97042318",
       "label": "sekolah dasar",
       "description": "Indonesian elementary school",
-      "count": 78114
+      "count": 78114,
+      "aat_mapping": {
+        "aat_id": 300006597,
+        "aat_term": "elementary schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q12323",
@@ -293,8 +299,8 @@
       "aat_mapping": {
         "aat_id": 300006084,
         "aat_term": "dams (hydraulic structures)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -307,7 +313,13 @@
       "value": "Q56436498",
       "label": "village in India",
       "description": "administrative division below the subdistrict level in the South Asian country",
-      "count": 74940
+      "count": 74940,
+      "aat_mapping": {
+        "aat_id": 300008372,
+        "aat_term": "villages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q20202352",
@@ -341,8 +353,8 @@
       "aat_mapping": {
         "aat_id": 300004590,
         "aat_term": "chapels (rooms or structures)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -353,8 +365,8 @@
       "aat_mapping": {
         "aat_id": 300000330,
         "aat_term": "educational complexes",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -421,7 +433,13 @@
       "value": "Q3558970",
       "label": "village of Poland",
       "description": "type of populated place",
-      "count": 55836
+      "count": 55836,
+      "aat_mapping": {
+        "aat_id": 300008372,
+        "aat_term": "villages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q187971",
@@ -431,8 +449,8 @@
       "aat_mapping": {
         "aat_id": 300379998,
         "aat_term": "wadis",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -443,8 +461,8 @@
       "aat_mapping": {
         "aat_id": 300132316,
         "aat_term": "bays (bodies of water)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -473,8 +491,8 @@
       "aat_mapping": {
         "aat_id": 300006075,
         "aat_term": "canals (waterways)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -485,8 +503,8 @@
       "aat_mapping": {
         "aat_id": 300391495,
         "aat_term": "tumuli",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -497,21 +515,15 @@
       "aat_mapping": {
         "aat_id": 300000810,
         "aat_term": "archaeological sites",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q13226383",
       "label": "facility",
       "description": "place, equipment, or service to support a specific function",
-      "count": 44495,
-      "aat_mapping": {
-        "aat_id": 300443764,
-        "aat_term": "facility centers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 44495
     },
     {
       "value": "Q820477",
@@ -521,8 +533,8 @@
       "aat_mapping": {
         "aat_id": 300000390,
         "aat_term": "mines (extracting complexes)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -535,7 +547,13 @@
       "value": "Q484170",
       "label": "commune of France",
       "description": "France territorial subdivision for municipalities",
-      "count": 42899
+      "count": 42899,
+      "aat_mapping": {
+        "aat_id": 300387330,
+        "aat_term": "communes (administrative)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q26703203",
@@ -557,15 +575,21 @@
       "aat_mapping": {
         "aat_id": 300005574,
         "aat_term": "farmhouses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q17343829",
       "label": "unincorporated community",
       "description": "settlement in the United States without its own local government, generally governed at county (or borough, parish) level, or as part of a municipal corporation",
-      "count": 39740
+      "count": 39740,
+      "aat_mapping": {
+        "aat_id": 300008549,
+        "aat_term": "unincorporated areas",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q3257686",
@@ -573,10 +597,10 @@
       "description": "place of human settlement",
       "count": 39453,
       "aat_mapping": {
-        "aat_id": 300387200,
-        "aat_term": "locales (settlements)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300387205,
+        "aat_term": "localities",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -587,8 +611,8 @@
       "aat_mapping": {
         "aat_id": 300386846,
         "aat_term": "points (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -597,10 +621,10 @@
       "description": "institution that holds artifacts and other objects of scientific, artistic, cultural, historical, or other importance",
       "count": 38238,
       "aat_mapping": {
-        "aat_id": 300312281,
-        "aat_term": "museums (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300005768,
+        "aat_term": "museums (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -611,8 +635,8 @@
       "aat_mapping": {
         "aat_id": 300386975,
         "aat_term": "protected areas",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -621,10 +645,10 @@
       "description": "free community resource offering access to books, media, and information, promoting literacy and education for all ages",
       "count": 37646,
       "aat_mapping": {
-        "aat_id": 300343389,
-        "aat_term": "public libraries (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006877,
+        "aat_term": "public libraries (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -647,15 +671,21 @@
       "aat_mapping": {
         "aat_id": 300000745,
         "aat_term": "neighborhoods",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q2309609",
       "label": "wayside cross",
       "description": "cross by a footpath, track or road",
-      "count": 32765
+      "count": 32765,
+      "aat_mapping": {
+        "aat_id": 300006969,
+        "aat_term": "wayside crosses",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q5783996",
@@ -665,15 +695,21 @@
       "aat_mapping": {
         "aat_id": 300005500,
         "aat_term": "cottages",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q104093746",
       "label": "lake or pond",
       "description": "place type in the Finnish National Land Survey Place Names Register",
-      "count": 31231
+      "count": 31231,
+      "aat_mapping": {
+        "aat_id": 300008680,
+        "aat_term": "lakes (bodies of water)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q190107",
@@ -693,10 +729,10 @@
       "description": "remains of a ship that has wrecked",
       "count": 30614,
       "aat_mapping": {
-        "aat_id": 300188746,
-        "aat_term": "shipwrecks",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300387535,
+        "aat_term": "underwater archaeological sites",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -707,8 +743,8 @@
       "aat_mapping": {
         "aat_id": 300006958,
         "aat_term": "monuments",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -719,8 +755,8 @@
       "aat_mapping": {
         "aat_id": 300007836,
         "aat_term": "bridges (built works)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -729,10 +765,10 @@
       "description": "institution for the education of students by teachers",
       "count": 29737,
       "aat_mapping": {
-        "aat_id": 300266108,
-        "aat_term": "schools (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006495,
+        "aat_term": "schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -743,8 +779,8 @@
       "aat_mapping": {
         "aat_id": 300008804,
         "aat_term": "peninsulas",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -753,10 +789,10 @@
       "description": "watercourse which is totally dependent on rainfall",
       "count": 28736,
       "aat_mapping": {
-        "aat_id": 300266554,
-        "aat_term": "intermittent watercourses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300008707,
+        "aat_term": "rivers",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -765,10 +801,10 @@
       "description": "wetland that accumulates peat due to incomplete decomposition of plant leftovers",
       "count": 27918,
       "aat_mapping": {
-        "aat_id": 300422073,
-        "aat_term": "bog plow",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
+        "aat_id": 300008901,
+        "aat_term": "bogs",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -777,10 +813,10 @@
       "description": "health care facility",
       "count": 27608,
       "aat_mapping": {
-        "aat_id": 300343473,
-        "aat_term": "hospitals (institutions, health facility)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006676,
+        "aat_term": "hospitals (buildings for health facility)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -799,7 +835,13 @@
       "value": "Q21672098",
       "label": "village of Ukraine",
       "description": "type of Ukrainian administrative division",
-      "count": 26750
+      "count": 26750,
+      "aat_mapping": {
+        "aat_id": 300008372,
+        "aat_term": "villages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q131681",
@@ -807,10 +849,10 @@
       "description": "artificial lake impounded using a dam or lock to store water",
       "count": 26719,
       "aat_mapping": {
-        "aat_id": 300266522,
-        "aat_term": "reservoir pens",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
+        "aat_id": 300006191,
+        "aat_term": "reservoirs (water distribution structures)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -821,8 +863,8 @@
       "aat_mapping": {
         "aat_id": 300266640,
         "aat_term": "ridges (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -851,8 +893,8 @@
       "aat_mapping": {
         "aat_id": 300006957,
         "aat_term": "war memorials",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -861,10 +903,10 @@
       "description": "subjective characterization of an area with trees",
       "count": 24922,
       "aat_mapping": {
-        "aat_id": 300132451,
-        "aat_term": "woods (plant communities)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300008865,
+        "aat_term": "forest reserves",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -877,7 +919,13 @@
       "value": "Q1529096",
       "label": "village of Turkey",
       "description": "rural administrative division in Turkey",
-      "count": 24895
+      "count": 24895,
+      "aat_mapping": {
+        "aat_id": 300008372,
+        "aat_term": "villages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q19860854",
@@ -887,8 +935,8 @@
       "aat_mapping": {
         "aat_id": 300386958,
         "aat_term": "former structures",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -897,10 +945,10 @@
       "description": "institution which provides final part of secondary education",
       "count": 24502,
       "aat_mapping": {
-        "aat_id": 300343452,
-        "aat_term": "high schools (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006603,
+        "aat_term": "high schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -911,8 +959,8 @@
       "aat_mapping": {
         "aat_id": 300000681,
         "aat_term": "airports",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -923,8 +971,8 @@
       "aat_mapping": {
         "aat_id": 300008903,
         "aat_term": "marshes",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -933,10 +981,10 @@
       "description": "wide way leading from one place to another, especially one with a specially prepared surface which vehicles can use",
       "count": 23412,
       "aat_mapping": {
-        "aat_id": 300430039,
-        "aat_term": "road barriers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
+        "aat_id": 300008217,
+        "aat_term": "roads",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -947,8 +995,8 @@
       "aat_mapping": {
         "aat_id": 300006179,
         "aat_term": "fountains",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -959,15 +1007,21 @@
       "aat_mapping": {
         "aat_id": 300006891,
         "aat_term": "castles (fortifications)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q21573182",
       "label": "natural monument in Germany",
       "description": "category of protection within German Federal Conservation Law",
-      "count": 22503
+      "count": 22503,
+      "aat_mapping": {
+        "aat_id": 300006958,
+        "aat_term": "monuments",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q2065736",
@@ -985,13 +1039,25 @@
       "value": "Q735428",
       "label": "town of China",
       "description": "People's Republic of China township-level subdivision",
-      "count": 21834
+      "count": 21834,
+      "aat_mapping": {
+        "aat_id": 300008375,
+        "aat_term": "towns",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q133056",
       "label": "mountain pass",
       "description": "navigable route, typically through a saddle or its vicinity, to cross a mountain range or a ridge",
-      "count": 21643
+      "count": 21643,
+      "aat_mapping": {
+        "aat_id": 300259572,
+        "aat_term": "passes (landforms)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q46831",
@@ -1001,8 +1067,8 @@
       "aat_mapping": {
         "aat_id": 300386831,
         "aat_term": "mountain ranges",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1013,15 +1079,21 @@
       "aat_mapping": {
         "aat_id": 300005517,
         "aat_term": "villas",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q65661087",
       "label": "village in Belarus",
       "description": "type of rural settlement in Belarus",
-      "count": 21039
+      "count": 21039,
+      "aat_mapping": {
+        "aat_id": 300008372,
+        "aat_term": "villages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q179700",
@@ -1041,10 +1113,10 @@
       "description": "open public spaces in cities or towns, usually rectilinear, surrounded by buildings, and often located at the junction of two or more thoroughfares",
       "count": 20258,
       "aat_mapping": {
-        "aat_id": 300164841,
-        "aat_term": "piazzas (squares)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300008304,
+        "aat_term": "squares (open spaces)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1057,7 +1129,13 @@
       "value": "Q207524",
       "label": "islet",
       "description": "very small island",
-      "count": 20109
+      "count": 20109,
+      "aat_mapping": {
+        "aat_id": 300386852,
+        "aat_term": "islets",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q1303167",
@@ -1067,8 +1145,8 @@
       "aat_mapping": {
         "aat_id": 300004900,
         "aat_term": "barns",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1079,8 +1157,8 @@
       "aat_mapping": {
         "aat_id": 300008850,
         "aat_term": "capes (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1091,8 +1169,8 @@
       "aat_mapping": {
         "aat_id": 300008773,
         "aat_term": "ravines",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1127,8 +1205,8 @@
       "aat_mapping": {
         "aat_id": 300006960,
         "aat_term": "cairns",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1137,10 +1215,10 @@
       "description": "designated area for buses to pick up/drop passengers",
       "count": 19131,
       "aat_mapping": {
-        "aat_id": 300003837,
-        "aat_term": "bus stops",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300007805,
+        "aat_term": "bus stations",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1151,8 +1229,8 @@
       "aat_mapping": {
         "aat_id": 300005166,
         "aat_term": "pubs",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1173,10 +1251,10 @@
       "description": "organization where secondary education is provided",
       "count": 18698,
       "aat_mapping": {
-        "aat_id": 300343449,
-        "aat_term": "secondary schools (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300343448,
+        "aat_term": "secondary schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1187,15 +1265,21 @@
       "aat_mapping": {
         "aat_id": 300005738,
         "aat_term": "châteaux",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q2593777",
       "label": "grave field",
       "description": "prehistoric cemetery lacking above-ground structures, buildings, or grave markers",
-      "count": 18435
+      "count": 18435,
+      "aat_mapping": {
+        "aat_id": 300266755,
+        "aat_term": "cemeteries",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q62447",
@@ -1205,21 +1289,33 @@
       "aat_mapping": {
         "aat_id": 300000679,
         "aat_term": "airfields",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q5393308",
       "label": "Buddhist temple",
       "description": "place of worship for Buddhists",
-      "count": 18178
+      "count": 18178,
+      "aat_mapping": {
+        "aat_id": 300007595,
+        "aat_term": "temples (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q5358913",
       "label": "elementary school in Japan",
       "description": "the first education stage in Japan",
-      "count": 17868
+      "count": 17868,
+      "aat_mapping": {
+        "aat_id": 300006597,
+        "aat_term": "elementary schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q1081138",
@@ -1229,21 +1325,33 @@
       "aat_mapping": {
         "aat_id": 300000833,
         "aat_term": "historic sites",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q55659167",
       "label": "natural watercourse",
       "description": "river or stream of any size",
-      "count": 17355
+      "count": 17355,
+      "aat_mapping": {
+        "aat_id": 300387091,
+        "aat_term": "watercourses",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q537127",
       "label": "road bridge",
       "description": "bridge that carries road traffic",
-      "count": 17311
+      "count": 17311,
+      "aat_mapping": {
+        "aat_id": 300007891,
+        "aat_term": "road bridges",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q14350",
@@ -1253,8 +1361,8 @@
       "aat_mapping": {
         "aat_id": 300005402,
         "aat_term": "radio stations",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1263,10 +1371,10 @@
       "description": "plate or tablet, fixed to a surface or freestanding, commemorating an event, person, place, etc.",
       "count": 16946,
       "aat_mapping": {
-        "aat_id": 300380323,
-        "aat_term": "historical markers",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300423510,
+        "aat_term": "commemorative stones",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1283,15 +1391,21 @@
       "aat_mapping": {
         "aat_id": 300008816,
         "aat_term": "beaches",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q928830",
       "label": "metro station",
       "description": "railway station of a rapid transit system",
-      "count": 16646
+      "count": 16646,
+      "aat_mapping": {
+        "aat_id": 300007783,
+        "aat_term": "railroad stations",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q2231510",
@@ -1315,13 +1429,25 @@
       "value": "Q2175765",
       "label": "tram stop",
       "description": "place designated for a tram to stop so passengers can board or leave",
-      "count": 16350
+      "count": 16350,
+      "aat_mapping": {
+        "aat_id": 300411450,
+        "aat_term": "tram stations",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q192287",
       "label": "administrative divisions of Russia",
       "description": "common article for both administrative and municipal divisions, and also military, economic and federal districts",
-      "count": 16126
+      "count": 16126,
+      "aat_mapping": {
+        "aat_id": 300000707,
+        "aat_term": "administrative districts",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q845945",
@@ -1331,15 +1457,21 @@
       "aat_mapping": {
         "aat_id": 300007563,
         "aat_term": "jinjas",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q13360578",
       "label": "thatched cottage",
       "description": "cottage with thatch roof",
-      "count": 15879
+      "count": 15879,
+      "aat_mapping": {
+        "aat_id": 300005500,
+        "aat_term": "cottages",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q11446",
@@ -1359,10 +1491,10 @@
       "description": "higher-level learning institution",
       "count": 15755,
       "aat_mapping": {
-        "aat_id": 300343436,
-        "aat_term": "vocational schools (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006574,
+        "aat_term": "vocational schools (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1385,8 +1517,8 @@
       "aat_mapping": {
         "aat_id": 300006956,
         "aat_term": "memorials (monuments)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1397,8 +1529,8 @@
       "aat_mapping": {
         "aat_id": 300006495,
         "aat_term": "schools (buildings)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1409,15 +1541,21 @@
       "aat_mapping": {
         "aat_id": 300008375,
         "aat_term": "towns",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q1497375",
       "label": "architectural ensemble",
       "description": "group of multiple related objects, such as buildings",
-      "count": 15081
+      "count": 15081,
+      "aat_mapping": {
+        "aat_id": 300448911,
+        "aat_term": "architectural ensembles",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q166735",
@@ -1427,15 +1565,21 @@
       "aat_mapping": {
         "aat_id": 300008905,
         "aat_term": "swamps",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q15303838",
       "label": "municipality seat",
       "description": "location of the main elements of the government of a municipality",
-      "count": 14650
+      "count": 14650,
+      "aat_mapping": {
+        "aat_id": 300387218,
+        "aat_term": "capitals (seats of government)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q97598588",
@@ -1449,10 +1593,10 @@
       "description": "protected area for flora, fauna or features of geological interest",
       "count": 13977,
       "aat_mapping": {
-        "aat_id": 300000557,
-        "aat_term": "preserves",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300008178,
+        "aat_term": "nature reserves",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1461,17 +1605,23 @@
       "description": "place where water flows over a steep or vertical drop",
       "count": 13677,
       "aat_mapping": {
-        "aat_id": 300006792,
-        "aat_term": "cascades (water features)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300008736,
+        "aat_term": "waterfalls (natural bodies of water)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q12317349",
       "label": "main library",
       "description": "most important public library in a municipality and/or library system that has several libraries or library campuses",
-      "count": 13581
+      "count": 13581,
+      "aat_mapping": {
+        "aat_id": 300006824,
+        "aat_term": "libraries (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q173387",
@@ -1481,15 +1631,21 @@
       "aat_mapping": {
         "aat_id": 300005907,
         "aat_term": "graves",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q18663566",
       "label": "dissolved municipality of Japan",
       "description": "former municipality in Japan",
-      "count": 13223
+      "count": 13223,
+      "aat_mapping": {
+        "aat_id": 300265612,
+        "aat_term": "municipalities",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q20871353",
@@ -1507,7 +1663,13 @@
       "value": "Q634099",
       "label": "rural settlement in Russia",
       "description": "type of a municipal formation in Russia",
-      "count": 12982
+      "count": 12982,
+      "aat_mapping": {
+        "aat_id": 300387210,
+        "aat_term": "rural communities",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q607241",
@@ -1517,8 +1679,8 @@
       "aat_mapping": {
         "aat_id": 300005639,
         "aat_term": "clergy houses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1527,10 +1689,10 @@
       "description": "grand residence, especially a royal or episcopal residence",
       "count": 12897,
       "aat_mapping": {
-        "aat_id": 300005743,
-        "aat_term": "royal palaces",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300005734,
+        "aat_term": "palaces (official residences)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1539,29 +1701,47 @@
       "description": "complex of buildings comprising the domestic quarters and workplace(s) of monks or nuns",
       "count": 12794,
       "aat_mapping": {
-        "aat_id": 300000650,
-        "aat_term": "charterhouses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300000641,
+        "aat_term": "monasteries (built complexes)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q1115575",
       "label": "civil parish",
       "description": "territorial designation and lowest tier of local government in England, UK",
-      "count": 12753
+      "count": 12753,
+      "aat_mapping": {
+        "aat_id": 300239060,
+        "aat_term": "civil districts",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q317557",
       "label": "parish church",
       "description": "church which acts as the religious centre of a parish",
-      "count": 12438
+      "count": 12438,
+      "aat_mapping": {
+        "aat_id": 300108377,
+        "aat_term": "parish churches (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q55678",
       "label": "railway stop",
       "description": "railway facility where passengers can hop on and off",
-      "count": 12095
+      "count": 12095,
+      "aat_mapping": {
+        "aat_id": 300007783,
+        "aat_term": "railroad stations",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q11183787",
@@ -1591,13 +1771,25 @@
       "value": "Q498162",
       "label": "census-designated place in the United States",
       "description": "statistical concentration of population defined by the United States Census Bureau",
-      "count": 11533
+      "count": 11533,
+      "aat_mapping": {
+        "aat_id": 300450681,
+        "aat_term": "census-designated places",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q61089180",
       "label": "municipal part of the Czech Republic",
       "description": "type of territorial administrative unit in Czechia",
-      "count": 11525
+      "count": 11525,
+      "aat_mapping": {
+        "aat_id": 300265612,
+        "aat_term": "municipalities",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q7075",
@@ -1605,10 +1797,10 @@
       "description": "institution charged with the care of a collection of literary, musical, artistic, or reference materials, such as books, manuscripts, recordings, or films",
       "count": 11417,
       "aat_mapping": {
-        "aat_id": 300312241,
-        "aat_term": "libraries (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006824,
+        "aat_term": "libraries (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1643,8 +1835,8 @@
       "aat_mapping": {
         "aat_id": 300000737,
         "aat_term": "historic districts",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1655,8 +1847,8 @@
       "aat_mapping": {
         "aat_id": 300008805,
         "aat_term": "plains (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1675,19 +1867,19 @@
       "value": "Q814254",
       "label": "feature",
       "description": "archaeological term to describe a collection of one or more contexts representing some human non-portable activity",
-      "count": 11207,
-      "aat_mapping": {
-        "aat_id": 300457769,
-        "aat_term": "feature phones",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11207
     },
     {
       "value": "Q61278455",
       "label": "health sub-centre",
       "description": "lowest level in public health system in India",
-      "count": 11184
+      "count": 11184,
+      "aat_mapping": {
+        "aat_id": 300006653,
+        "aat_term": "health facilities",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q28337",
@@ -1697,8 +1889,8 @@
       "aat_mapping": {
         "aat_id": 300387036,
         "aat_term": "shoals (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1727,8 +1919,8 @@
       "aat_mapping": {
         "aat_id": 300008746,
         "aat_term": "caves",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1739,8 +1931,8 @@
       "aat_mapping": {
         "aat_id": 300000206,
         "aat_term": "farms",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1751,8 +1943,8 @@
       "aat_mapping": {
         "aat_id": 300006973,
         "aat_term": "milestones",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1761,10 +1953,10 @@
       "description": "place of worship for followers of Islam",
       "count": 10608,
       "aat_mapping": {
-        "aat_id": 300312246,
-        "aat_term": "mosques (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300007544,
+        "aat_term": "mosques (buildings)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1793,8 +1985,8 @@
       "aat_mapping": {
         "aat_id": 300008808,
         "aat_term": "reefs",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1805,8 +1997,8 @@
       "aat_mapping": {
         "aat_id": 300122210,
         "aat_term": "city halls",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1847,8 +2039,8 @@
       "aat_mapping": {
         "aat_id": 300008688,
         "aat_term": "ponds (water)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1859,15 +2051,21 @@
       "aat_mapping": {
         "aat_id": 300007162,
         "aat_term": "hostels",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
       "value": "Q1093829",
       "label": "city in the United States",
       "description": "administrative division at the local government level in the United States",
-      "count": 9643
+      "count": 9643,
+      "aat_mapping": {
+        "aat_id": 300008389,
+        "aat_term": "cities",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q42948",
@@ -1875,10 +2073,10 @@
       "description": "vertical structure, usually solid, that defines and sometimes protects an area",
       "count": 9630,
       "aat_mapping": {
-        "aat_id": 300002469,
-        "aat_term": "walls",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006888,
+        "aat_term": "fortifications (built environment)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1889,8 +2087,8 @@
       "aat_mapping": {
         "aat_id": 300008688,
         "aat_term": "ponds (water)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1907,8 +2105,8 @@
       "aat_mapping": {
         "aat_id": 300008749,
         "aat_term": "cliffs (landforms)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1925,8 +2123,8 @@
       "aat_mapping": {
         "aat_id": 300007741,
         "aat_term": "lighthouses",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1941,10 +2139,10 @@
       "description": "an institution of tertiary education and research which awards academic degrees in several academic disciplines",
       "count": 9411,
       "aat_mapping": {
-        "aat_id": 300312240,
-        "aat_term": "universities (institutions)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "aat_id": 300006617,
+        "aat_term": "universities (building complexes)",
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -1957,13 +2155,7 @@
       "value": "Q102496",
       "label": "parish",
       "description": "type of ecclesiastical subdivision of a diocese",
-      "count": 9305,
-      "aat_mapping": {
-        "aat_id": 300007397,
-        "aat_term": "parish houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 9305
     },
     {
       "value": "Q116457956",
@@ -1975,13 +2167,25 @@
       "value": "Q3395121",
       "label": "wayside shrine",
       "description": "religious image, usually in some sort of small shelter, placed by a road or pathway",
-      "count": 9167
+      "count": 9167,
+      "aat_mapping": {
+        "aat_id": 300395577,
+        "aat_term": "wayside shrines",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q2389082",
       "label": "commune of Vietnam",
       "description": "type of subdivision of Vietnam",
-      "count": 9144
+      "count": 9144,
+      "aat_mapping": {
+        "aat_id": 300387330,
+        "aat_term": "communes (administrative)",
+        "confidence": "curated",
+        "source": "types_index"
+      }
     },
     {
       "value": "Q718966",
@@ -1997,8 +2201,8 @@
       "aat_mapping": {
         "aat_id": 300008835,
         "aat_term": "glaciers (bodies of water)",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
+        "confidence": "curated",
+        "source": "types_index"
       }
     },
     {
@@ -2047,13 +2251,7 @@
       "value": "Q18389975",
       "label": "flat",
       "description": "relatively level surface of land within a region of greater relief",
-      "count": 8544,
-      "aat_mapping": {
-        "aat_id": 300182753,
-        "aat_term": "flat wash",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 8544
     },
     {
       "value": "Q3055118",
@@ -2569,13 +2767,7 @@
       "value": "Q5327369",
       "label": "chōchō",
       "description": "subdivision of a city in Japan",
-      "count": 5823,
-      "aat_mapping": {
-        "aat_id": 300017802,
-        "aat_term": "Chocho",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 5823
     },
     {
       "value": "Q2983893",
@@ -2899,13 +3091,7 @@
       "value": "Q813672",
       "label": "basin",
       "description": "geologic depression",
-      "count": 4972,
-      "aat_mapping": {
-        "aat_id": 300018810,
-        "aat_term": "Kuznetsk Basin",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 4972
     },
     {
       "value": "Q4312270",
@@ -3031,13 +3217,7 @@
       "value": "Q51049922",
       "label": "village",
       "description": "type of settlement in Estonia",
-      "count": 4493,
-      "aat_mapping": {
-        "aat_id": 300016696,
-        "aat_term": "Plains Village",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 4493
     },
     {
       "value": "Q3240227",
@@ -3181,13 +3361,7 @@
       "value": "Q44782",
       "label": "port",
       "description": "maritime facility where ships may dock to load and discharge passengers and cargo",
-      "count": 4280,
-      "aat_mapping": {
-        "aat_id": 300386588,
-        "aat_term": "port glasses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 4280
     },
     {
       "value": "Q381885",
@@ -3337,13 +3511,7 @@
       "value": "Q1400565",
       "label": "spur",
       "description": "a lateral ridge or tongue of land that projects from a hill, mountain, or the main crest of a ridge down into a valley or lower area",
-      "count": 3995,
-      "aat_mapping": {
-        "aat_id": 300433684,
-        "aat_term": "spur straps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 3995
     },
     {
       "value": "Q1484611",
@@ -3403,13 +3571,7 @@
       "value": "Q20950067",
       "label": "elementary school",
       "description": "school for students at the ages of 3–12 to receive primary education",
-      "count": 3945,
-      "aat_mapping": {
-        "aat_id": 300419413,
-        "aat_term": "elementary school students",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 3945
     },
     {
       "value": "Q2376564",
@@ -3559,13 +3721,7 @@
       "value": "Q1307347",
       "label": "boundary",
       "description": "obstacle marking a delimitation of land",
-      "count": 3677,
-      "aat_mapping": {
-        "aat_id": 300100558,
-        "aat_term": "boundary walls",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 3677
     },
     {
       "value": "Q134917287",
@@ -4075,13 +4231,7 @@
       "value": "Q1076052",
       "label": "preschool",
       "description": "educational establishment offering early childhood education to children",
-      "count": 2968,
-      "aat_mapping": {
-        "aat_id": 300138794,
-        "aat_term": "preschool education",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2968
     },
     {
       "value": "Q7940971",
@@ -4687,13 +4837,7 @@
       "value": "Q98929991",
       "label": "place",
       "description": "small area known by a geographical name",
-      "count": 2407,
-      "aat_mapping": {
-        "aat_id": 300207613,
-        "aat_term": "place forks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2407
     },
     {
       "value": "Q398141",
@@ -4777,13 +4921,7 @@
       "value": "Q6881511",
       "label": "enterprise",
       "description": "organizational unit producing goods or services, which benefits from a certain degree of autonomy in decision-making, especially for the allocation of its current resources",
-      "count": 2292,
-      "aat_mapping": {
-        "aat_id": 300404824,
-        "aat_term": "joint enterprise (legal concept)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2292
     },
     {
       "value": "Q106492558",
@@ -4867,13 +5005,7 @@
       "value": "Q180958",
       "label": "faculty",
       "description": "a principal division of a higher education institution, usually by discipline but sometimes also by level; typically called faculty in Europe and school or college in North America",
-      "count": 2229,
-      "aat_mapping": {
-        "aat_id": 300178868,
-        "aat_term": "faculty housing",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2229
     },
     {
       "value": "Q106259",
@@ -4891,13 +5023,7 @@
       "value": "Q12292478",
       "label": "estate",
       "description": "comprises the buildings and supporting farmland and woods of a very large property",
-      "count": 2220,
-      "aat_mapping": {
-        "aat_id": 300055608,
-        "aat_term": "real estate",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2220
     },
     {
       "value": "Q38723",
@@ -4987,13 +5113,7 @@
       "value": "Q1251403",
       "label": "alley",
       "description": "narrow street",
-      "count": 2152,
-      "aat_mapping": {
-        "aat_id": 300222769,
-        "aat_term": "bowling alley sports",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2152
     },
     {
       "value": "Q494829",
@@ -5035,13 +5155,7 @@
       "value": "Q111816862",
       "label": "basin",
       "description": "depression (landform)",
-      "count": 2139,
-      "aat_mapping": {
-        "aat_id": 300018810,
-        "aat_term": "Kuznetsk Basin",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2139
     },
     {
       "value": "Q135022904",
@@ -5077,25 +5191,13 @@
       "value": "Q83620",
       "label": "thoroughfare",
       "description": "navigable transportation route connecting one location to another",
-      "count": 2109,
-      "aat_mapping": {
-        "aat_id": 300419273,
-        "aat_term": "thoroughfare names",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2109
     },
     {
       "value": "Q57831",
       "label": "fortress",
       "description": "large fort",
-      "count": 2105,
-      "aat_mapping": {
-        "aat_id": 300435175,
-        "aat_term": "fortress architects",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 2105
     },
     {
       "value": "Q131263",
@@ -5857,13 +5959,7 @@
       "value": "Q132510",
       "label": "market",
       "description": "regular gathering of people for the purchase and sale of goods",
-      "count": 1638,
-      "aat_mapping": {
-        "aat_id": 300008423,
-        "aat_term": "market towns",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1638
     },
     {
       "value": "Q2293362",
@@ -6265,13 +6361,7 @@
       "value": "Q2434238",
       "label": "heritage",
       "description": "property, custom, or other material, immaterial or natural object inherited from previous generations, and conserved for its importance for future generations",
-      "count": 1470,
-      "aat_mapping": {
-        "aat_id": 300000627,
-        "aat_term": "heritage trails",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1470
     },
     {
       "value": "Q12763914",
@@ -7057,13 +7147,7 @@
       "value": "Q2066754",
       "label": "manor",
       "description": "historical manor estate in the Baltic area",
-      "count": 1229,
-      "aat_mapping": {
-        "aat_id": 300005579,
-        "aat_term": "manor houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1229
     },
     {
       "value": "Q684740",
@@ -7375,13 +7459,7 @@
       "value": "Q3558430",
       "label": "villa",
       "description": "residential street or cul-de-sac with residential buildings, mainly in France",
-      "count": 1144,
-      "aat_mapping": {
-        "aat_id": 300018205,
-        "aat_term": "Italian Villa Style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1144
     },
     {
       "value": "Q65948724",
@@ -7735,13 +7813,7 @@
       "value": "Q1141225",
       "label": "kofun",
       "description": "megalithic tombs in Northeast Asia",
-      "count": 1063,
-      "aat_mapping": {
-        "aat_id": 300018533,
-        "aat_term": "Kofun",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1063
     },
     {
       "value": "Q1546788",
@@ -7855,13 +7927,7 @@
       "value": "Q41487",
       "label": "court",
       "description": "judicial institution with the authority to resolve legal disputes",
-      "count": 1035,
-      "aat_mapping": {
-        "aat_id": 300211872,
-        "aat_term": "court swords",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 1035
     },
     {
       "value": "Q91203",
@@ -8023,13 +8089,7 @@
       "value": "Q158218",
       "label": "truss bridge",
       "description": "bridge whose load-bearing superstructure is composed of a truss",
-      "count": 988,
-      "aat_mapping": {
-        "aat_id": 300007870,
-        "aat_term": "aat:300007870",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
-      }
+      "count": 988
     },
     {
       "value": "Q7243073",
@@ -8239,13 +8299,7 @@
       "value": "Q12015918",
       "label": "colony",
       "description": "administrative unit of Poland",
-      "count": 942,
-      "aat_mapping": {
-        "aat_id": 300019659,
-        "aat_term": "Assyrian Colony period",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 942
     },
     {
       "value": "Q7963015",
@@ -8401,13 +8455,7 @@
       "value": "Q149086",
       "label": "homicide",
       "description": "killing of a human being by another human being",
-      "count": 917,
-      "aat_mapping": {
-        "aat_id": 300435573,
-        "aat_term": "homicide (social issue)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 917
     },
     {
       "value": "Q3301455",
@@ -8437,13 +8485,7 @@
       "value": "Q2630741",
       "label": "community",
       "description": "civil parish type low tier of local government in Wales",
-      "count": 908,
-      "aat_mapping": {
-        "aat_id": 300151282,
-        "aat_term": "community parks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 908
     },
     {
       "value": "Q2190251",
@@ -8803,13 +8845,7 @@
       "value": "Q13107184",
       "label": "pharmacy",
       "description": "health facility where medicines are sold and medical advice is given",
-      "count": 829,
-      "aat_mapping": {
-        "aat_id": 300054520,
-        "aat_term": "pharmacy (discipline)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 829
     },
     {
       "value": "Q3677932",
@@ -8863,13 +8899,7 @@
       "value": "Q170477",
       "label": "chimney",
       "description": "structure that provides ventilation for exhausting the hot or toxic flue gases, aerosols and smokes produced by a boiler, stove, furnace or fireplace inside a building to the outside atmosphere",
-      "count": 819,
-      "aat_mapping": {
-        "aat_id": 300003944,
-        "aat_term": "chimney components",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 819
     },
     {
       "value": "Q702081",
@@ -9181,13 +9211,7 @@
       "value": "Q2022036",
       "label": "golf club",
       "description": "club organized to play golf",
-      "count": 758,
-      "aat_mapping": {
-        "aat_id": 300424994,
-        "aat_term": "golf club head covers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 758
     },
     {
       "value": "Q5774403",
@@ -9241,13 +9265,7 @@
       "value": "Q148571",
       "label": "fence",
       "description": "freestanding structure preventing movement across a boundary",
-      "count": 754,
-      "aat_mapping": {
-        "aat_id": 300425345,
-        "aat_term": "fence posts",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 754
     },
     {
       "value": "Q494721",
@@ -9319,13 +9337,7 @@
       "value": "Q863454",
       "label": "pier",
       "description": "raised structure in a body of water, typically supported by well-spaced piles or pillars",
-      "count": 742,
-      "aat_mapping": {
-        "aat_id": 300000969,
-        "aat_term": "pier components",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 742
     },
     {
       "value": "Q12570",
@@ -9607,13 +9619,7 @@
       "value": "Q4478339",
       "label": "bench",
       "description": "area of flat land on a slope",
-      "count": 697,
-      "aat_mapping": {
-        "aat_id": 300023285,
-        "aat_term": "bench shears",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 697
     },
     {
       "value": "Q17501774",
@@ -10429,13 +10435,7 @@
       "value": "Q1437299",
       "label": "creek",
       "description": "intermittently dry stream",
-      "count": 591,
-      "aat_mapping": {
-        "aat_id": 300016857,
-        "aat_term": "Candy Creek",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 591
     },
     {
       "value": "Q6617741",
@@ -10891,13 +10891,7 @@
       "value": "Q157031",
       "label": "foundation",
       "description": "type of nonprofit organization",
-      "count": 552,
-      "aat_mapping": {
-        "aat_id": 300400607,
-        "aat_term": "foundation deposits",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 552
     },
     {
       "value": "Q1345747",
@@ -10933,13 +10927,7 @@
       "value": "Q1092993",
       "label": "bark",
       "description": "boat type",
-      "count": 547,
-      "aat_mapping": {
-        "aat_id": 300011861,
-        "aat_term": "bark strip",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 547
     },
     {
       "value": "Q47481352",
@@ -11551,13 +11539,7 @@
       "value": "Q29553",
       "label": "sanctuary",
       "description": "Sacred or safe place, often revered, protected and/or preserved. Includes buildings, places of refuge, reservations, and other areas often associated with worship, protection, and/or safety.",
-      "count": 482,
-      "aat_mapping": {
-        "aat_id": 300180810,
-        "aat_term": "sanctuary lamps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 482
     },
     {
       "value": "Q11590310",
@@ -12067,13 +12049,7 @@
       "value": "Q240854",
       "label": "hall",
       "description": "large enclosed room",
-      "count": 446,
-      "aat_mapping": {
-        "aat_id": 300247461,
-        "aat_term": "hall houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 446
     },
     {
       "value": "Q604435",
@@ -12115,13 +12091,7 @@
       "value": "Q5191724",
       "label": "steeple",
       "description": "tall tower, usually on a church or public building",
-      "count": 444,
-      "aat_mapping": {
-        "aat_id": 300104300,
-        "aat_term": "steeple components",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 444
     },
     {
       "value": "Q117531692",
@@ -12361,13 +12331,7 @@
       "value": "Q80446812",
       "label": "motte",
       "description": "steep-sided mound, setting for a defensive structure such as a castle",
-      "count": 428,
-      "aat_mapping": {
-        "aat_id": 300400701,
-        "aat_term": "motte-and-bailey castles",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 428
     },
     {
       "value": "Q1497483",
@@ -13267,13 +13231,7 @@
       "value": "Q170584",
       "label": "project",
       "description": "collaborative enterprise, frequently involving research or design, that is carefully planned to achieve a particular aim",
-      "count": 374,
-      "aat_mapping": {
-        "aat_id": 300026982,
-        "aat_term": "project files",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 374
     },
     {
       "value": "Q7140603",
@@ -13423,13 +13381,7 @@
       "value": "Q93352",
       "label": "coast",
       "description": "area where land meets the sea or ocean",
-      "count": 364,
-      "aat_mapping": {
-        "aat_id": 300312135,
-        "aat_term": "Gold Coast",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 364
     },
     {
       "value": "Q3397411",
@@ -14017,13 +13969,7 @@
       "value": "Q134574",
       "label": "pump",
       "description": "device that moves fluids (liquids or gases) by mechanical action",
-      "count": 332,
-      "aat_mapping": {
-        "aat_id": 300065035,
-        "aat_term": "pump rooms",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 332
     },
     {
       "value": "Q63241909",
@@ -14041,13 +13987,7 @@
       "value": "Q1202618",
       "label": "sports field",
       "description": "outdoor sports facility",
-      "count": 331,
-      "aat_mapping": {
-        "aat_id": 300222759,
-        "aat_term": "field sports",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 331
     },
     {
       "value": "Q3390872",
@@ -14197,13 +14137,7 @@
       "value": "Q62059383",
       "label": "passage",
       "description": "comparatively deep and narrow waterway affording passage for vessels",
-      "count": 326,
-      "aat_mapping": {
-        "aat_id": 300120810,
-        "aat_term": "passage graves",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 326
     },
     {
       "value": "Q7830262",
@@ -14659,13 +14593,7 @@
       "value": "Q7540126",
       "label": "headquarters",
       "description": "primary location of leadership and coordination of an organization",
-      "count": 307,
-      "aat_mapping": {
-        "aat_id": 300443773,
-        "aat_term": "park headquarters",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 307
     },
     {
       "value": "Q831219",
@@ -14803,13 +14731,7 @@
       "value": "Q1341387",
       "label": "spa",
       "description": "location where mineral-rich spring water is used to give medicinal baths",
-      "count": 301,
-      "aat_mapping": {
-        "aat_id": 300387294,
-        "aat_term": "spa centers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 301
     },
     {
       "value": "Q168983",
@@ -15103,13 +15025,7 @@
       "value": "Q4792460",
       "label": "arm",
       "description": "narrow extension flowing out from a larger body of water",
-      "count": 293,
-      "aat_mapping": {
-        "aat_id": 300040262,
-        "aat_term": "arm pads",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 293
     },
     {
       "value": "Q2649726",
@@ -15397,13 +15313,7 @@
       "value": "Q11666766",
       "label": "restaurant",
       "description": "type of business under Japan's Food Sanitation Law",
-      "count": 281,
-      "aat_mapping": {
-        "aat_id": 300429935,
-        "aat_term": "restaurant booths",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 281
     },
     {
       "value": "Q1550680",
@@ -15535,13 +15445,7 @@
       "value": "Q16938673",
       "label": "landing",
       "description": "terminal for water transport",
-      "count": 275,
-      "aat_mapping": {
-        "aat_id": 300181670,
-        "aat_term": "landing lights",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 275
     },
     {
       "value": "Q5300041",
@@ -15583,13 +15487,7 @@
       "value": "Q988108",
       "label": "club",
       "description": "association of people united by a common interest or goal",
-      "count": 275,
-      "aat_mapping": {
-        "aat_id": 300203159,
-        "aat_term": "club complexes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 275
     },
     {
       "value": "Q35922124",
@@ -15901,13 +15799,7 @@
       "value": "Q1326028",
       "label": "camp",
       "description": "place where several people are mostly temporarily housed",
-      "count": 262,
-      "aat_mapping": {
-        "aat_id": 300375103,
-        "aat_term": "camp followers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 262
     },
     {
       "value": "Q1365560",
@@ -16063,13 +15955,7 @@
       "value": "Q867143",
       "label": "Roman temple",
       "description": "ancient roman religious building",
-      "count": 258,
-      "aat_mapping": {
-        "aat_id": 300065197,
-        "aat_term": "<Greek and Roman temple substructure components>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 258
     },
     {
       "value": "Q10564300",
@@ -16195,13 +16081,7 @@
       "value": "Q11331347",
       "label": "calvary",
       "description": "monumental stations of the cross built on the slopes of a hill",
-      "count": 253,
-      "aat_mapping": {
-        "aat_id": 300449036,
-        "aat_term": "Calvary groups",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 253
     },
     {
       "value": "Q19757",
@@ -16513,13 +16393,7 @@
       "value": "Q2120173",
       "label": "school of education",
       "description": "institution devoted to scholarship in the field of education and for training teachers, usually an academic subunit of a university",
-      "count": 242,
-      "aat_mapping": {
-        "aat_id": 300006585,
-        "aat_term": "<school buildings by level of education>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 242
     },
     {
       "value": "Q221722",
@@ -16699,13 +16573,7 @@
       "value": "Q1414991",
       "label": "area",
       "description": "country subdivision",
-      "count": 239,
-      "aat_mapping": {
-        "aat_id": 300055248,
-        "aat_term": "parking (area)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 239
     },
     {
       "value": "Q2122214",
@@ -17005,13 +16873,7 @@
       "value": "Q3284858",
       "label": "shed",
       "description": "large closed building used for storage, depot",
-      "count": 231,
-      "aat_mapping": {
-        "aat_id": 300024958,
-        "aat_term": "shed sticks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 231
     },
     {
       "value": "Q58148376",
@@ -17143,13 +17005,7 @@
       "value": "Q488094",
       "label": "leadlight",
       "description": "type of windows",
-      "count": 229,
-      "aat_mapping": {
-        "aat_id": 300438713,
-        "aat_term": "leadlight cement",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 229
     },
     {
       "value": "Q498002",
@@ -18001,13 +17857,7 @@
       "value": "Q104829843",
       "label": "decorative wall",
       "description": "form of wall art",
-      "count": 207,
-      "aat_mapping": {
-        "aat_id": 300165509,
-        "aat_term": "decorative wall components",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 207
     },
     {
       "value": "Q106817398",
@@ -18361,13 +18211,7 @@
       "value": "Q4164871",
       "label": "position",
       "description": "social role with a set of powers and responsibilities within an organization",
-      "count": 200,
-      "aat_mapping": {
-        "aat_id": 300404639,
-        "aat_term": "body position",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 200
     },
     {
       "value": "Q4530848",
@@ -18499,13 +18343,7 @@
       "value": "Q5503",
       "label": "rapid transit",
       "description": "high-capacity public transport generally used in urban areas",
-      "count": 198,
-      "aat_mapping": {
-        "aat_id": 300155852,
-        "aat_term": "personal rapid transit",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 198
     },
     {
       "value": "Q723748",
@@ -18739,13 +18577,7 @@
       "value": "Q2142152",
       "label": "temple",
       "description": "place of worship of the Latter Day Saint movement",
-      "count": 192,
-      "aat_mapping": {
-        "aat_id": 300444137,
-        "aat_term": "temple complexes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 192
     },
     {
       "value": "Q57659484",
@@ -19009,13 +18841,7 @@
       "value": "Q26678366",
       "label": "hundred",
       "description": "geographic division of counties used in England, Wales",
-      "count": 187,
-      "aat_mapping": {
-        "aat_id": 300265731,
-        "aat_term": "hundred and twenty-eightmo",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 187
     },
     {
       "value": "Q566749",
@@ -19339,13 +19165,7 @@
       "value": "Q18632459",
       "label": "ulus",
       "description": "populated place in Buryatia",
-      "count": 181,
-      "aat_mapping": {
-        "aat_id": 300022916,
-        "aat_term": "ulus (knives)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 181
     },
     {
       "value": "Q41710",
@@ -19765,13 +19585,7 @@
       "value": "Q124757",
       "label": "riot",
       "description": "violent public disturbance against authority, property or people",
-      "count": 172,
-      "aat_mapping": {
-        "aat_id": 300391012,
-        "aat_term": "riot helmets",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 172
     },
     {
       "value": "Q135009132",
@@ -20011,13 +19825,7 @@
       "value": "Q88556",
       "label": "garrison",
       "description": "military base; collective term for a body of troops stationed in a particular location",
-      "count": 169,
-      "aat_mapping": {
-        "aat_id": 300005453,
-        "aat_term": "garrison houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 169
     },
     {
       "value": "Q102854139",
@@ -20269,13 +20077,7 @@
       "value": "Q830373",
       "label": "stand",
       "description": "forest area of distinct characteristics (e.g. species composition, habitat type, age, height)",
-      "count": 165,
-      "aat_mapping": {
-        "aat_id": 300014278,
-        "aat_term": "stand oil",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 165
     },
     {
       "value": "Q1434401",
@@ -20311,13 +20113,7 @@
       "value": "Q37654",
       "label": "market",
       "description": "mechanisms whereby supply and demand confront each other and deals are made, involving places, processes and institutions in which exchanges occur (for physical venues, use Q132510 or Q330284)",
-      "count": 164,
-      "aat_mapping": {
-        "aat_id": 300008423,
-        "aat_term": "market towns",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 164
     },
     {
       "value": "Q5916199",
@@ -20563,13 +20359,7 @@
       "value": "Q16817",
       "label": "karst",
       "description": "topography formed from the dissolution of soluble rocks",
-      "count": 160,
-      "aat_mapping": {
-        "aat_id": 300387344,
-        "aat_term": "karst areas",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 160
     },
     {
       "value": "Q50379845",
@@ -20761,13 +20551,7 @@
       "value": "Q41955438",
       "label": "brick building",
       "description": "building made out of bricks",
-      "count": 158,
-      "aat_mapping": {
-        "aat_id": 300010534,
-        "aat_term": "building brick (clay products)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 158
     },
     {
       "value": "Q5421955",
@@ -20977,13 +20761,7 @@
       "value": "Q944588",
       "label": "slope",
       "description": "term in geomorphology. Inclined surface or face of a hill, mountain, or other landform feature that connects the pass to the ridge",
-      "count": 156,
-      "aat_mapping": {
-        "aat_id": 300387467,
-        "aat_term": "slope stability",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 156
     },
     {
       "value": "Q945507",
@@ -21043,13 +20821,7 @@
       "value": "Q719456",
       "label": "station",
       "description": "intermediate stopping places along transportation routes",
-      "count": 155,
-      "aat_mapping": {
-        "aat_id": 300444144,
-        "aat_term": "station houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 155
     },
     {
       "value": "Q1006876",
@@ -21097,13 +20869,7 @@
       "value": "Q2341939",
       "label": "basketball court",
       "description": "rectangular playing surface, with baskets at each end",
-      "count": 154,
-      "aat_mapping": {
-        "aat_id": 300222729,
-        "aat_term": "basketball (court ball games)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 154
     },
     {
       "value": "Q33101426",
@@ -21679,13 +21445,7 @@
       "value": "Q21850178",
       "label": "sanctuary",
       "description": "shrine of the Catholic Church",
-      "count": 145,
-      "aat_mapping": {
-        "aat_id": 300180810,
-        "aat_term": "sanctuary lamps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 145
     },
     {
       "value": "Q2342385",
@@ -22507,13 +22267,7 @@
       "value": "Q9584479",
       "label": "junior high school",
       "description": "junior high schools in Taiwan",
-      "count": 136,
-      "aat_mapping": {
-        "aat_id": 300419412,
-        "aat_term": "junior high school students",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 136
     },
     {
       "value": "Q1244860",
@@ -22717,13 +22471,7 @@
       "value": "Q106589819",
       "label": "elevation",
       "description": "piece of land or area located higher than its surroundings; superordinate term for mountain, hill etc.; NLS place type",
-      "count": 133,
-      "aat_mapping": {
-        "aat_id": 300449133,
-        "aat_term": "elevation dimensioning",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 133
     },
     {
       "value": "Q1324355",
@@ -22903,13 +22651,7 @@
       "value": "Q5533935",
       "label": "geo",
       "description": "inlet, a gully or a narrow and deep cleft in the face of a cliff",
-      "count": 132,
-      "aat_mapping": {
-        "aat_id": 300265635,
-        "aat_term": "Neo-Geo",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 132
     },
     {
       "value": "Q8068",
@@ -23197,13 +22939,7 @@
       "value": "Q3240003",
       "label": "bus route",
       "description": "fixed route for transit buses",
-      "count": 128,
-      "aat_mapping": {
-        "aat_id": 300080112,
-        "aat_term": "bus route maps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 128
     },
     {
       "value": "Q376",
@@ -23245,13 +22981,7 @@
       "value": "Q724060",
       "label": "grooves",
       "description": "grooves carved into rock",
-      "count": 128,
-      "aat_mapping": {
-        "aat_id": 300265572,
-        "aat_term": "assay grooves",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 128
     },
     {
       "value": "Q99516640",
@@ -23605,13 +23335,7 @@
       "value": "Q4895393",
       "label": "landmark",
       "description": "recognizable natural or artificial feature used for navigation. For architectural landmarks use Q2319498",
-      "count": 124,
-      "aat_mapping": {
-        "aat_id": 300008065,
-        "aat_term": "landmark buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 124
     },
     {
       "value": "Q561431",
@@ -23653,13 +23377,7 @@
       "value": "Q98116669",
       "label": "religious complex",
       "description": "grouping of several religious buildings, if there are also other public buildings, use Q19691007. group of many religious buildings",
-      "count": 124,
-      "aat_mapping": {
-        "aat_id": 300000666,
-        "aat_term": "viharas (religious complex)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 124
     },
     {
       "value": "Q11912920",
@@ -23743,13 +23461,7 @@
       "value": "Q167903",
       "label": "landslide",
       "description": "type of natural disasters involving ground movements, often caused by slope instability triggered by specific event",
-      "count": 122,
-      "aat_mapping": {
-        "aat_id": 300007971,
-        "aat_term": "landslide protection",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 122
     },
     {
       "value": "Q183366",
@@ -24067,13 +23779,7 @@
       "value": "Q180684",
       "label": "conflict",
       "description": "a situation in which unacceptable differences in interests, expectations, values, or opinions occur between individuals, or between or in groups",
-      "count": 119,
-      "aat_mapping": {
-        "aat_id": 300419984,
-        "aat_term": "conflict zones",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 119
     },
     {
       "value": "Q18272436",
@@ -24187,13 +23893,7 @@
       "value": "Q1484064",
       "label": "stocks",
       "description": "a punishment device in the form of a wooden block, primarily intended to restrain feet (ankles)",
-      "count": 118,
-      "aat_mapping": {
-        "aat_id": 300451633,
-        "aat_term": "bump stocks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 118
     },
     {
       "value": "Q15915771",
@@ -24709,13 +24409,7 @@
       "value": "Q133503733",
       "label": "development",
       "description": "housing or mixed development",
-      "count": 113,
-      "aat_mapping": {
-        "aat_id": 300000765,
-        "aat_term": "development areas",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 113
     },
     {
       "value": "Q15089",
@@ -24841,13 +24535,7 @@
       "value": "Q23090513",
       "label": "pit",
       "description": "hole or cavity in the ground, either natural or the result of excavation",
-      "count": 112,
-      "aat_mapping": {
-        "aat_id": 300137644,
-        "aat_term": "pit dwellings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 112
     },
     {
       "value": "Q332784",
@@ -25825,13 +25513,7 @@
       "value": "Q11587674",
       "label": "sulphur spring",
       "description": "",
-      "count": 102,
-      "aat_mapping": {
-        "aat_id": 300016924,
-        "aat_term": "Sulphur Spring Cochise",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 102
     },
     {
       "value": "Q11812346",
@@ -25981,13 +25663,7 @@
       "value": "Q177634",
       "label": "community",
       "description": "social unit of human organisms who share common values",
-      "count": 101,
-      "aat_mapping": {
-        "aat_id": 300151282,
-        "aat_term": "community parks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 101
     },
     {
       "value": "Q1788582",
@@ -26377,13 +26053,7 @@
       "value": "Q45417383",
       "label": "Tilia",
       "description": "genus of plants",
-      "count": 98,
-      "aat_mapping": {
-        "aat_id": 300343929,
-        "aat_term": "Tilia (genus)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 98
     },
     {
       "value": "Q513984",
@@ -26815,13 +26485,7 @@
       "value": "Q828581",
       "label": "terrace",
       "description": "step-like landform",
-      "count": 95,
-      "aat_mapping": {
-        "aat_id": 300404778,
-        "aat_term": "terrace gardens",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 95
     },
     {
       "value": "Q893745",
@@ -26971,13 +26635,7 @@
       "value": "Q22978151",
       "label": "depression",
       "description": "landform sunken or depressed below the surrounding area",
-      "count": 94,
-      "aat_mapping": {
-        "aat_id": 300211734,
-        "aat_term": "depression glass",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 94
     },
     {
       "value": "Q265662",
@@ -27523,13 +27181,7 @@
       "value": "Q64627814",
       "label": "estate",
       "description": "historical settlement complex in Russia",
-      "count": 90,
-      "aat_mapping": {
-        "aat_id": 300055608,
-        "aat_term": "real estate",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 90
     },
     {
       "value": "Q6807904",
@@ -27577,13 +27229,7 @@
       "value": "Q1507736",
       "label": "cottage",
       "description": "small house and area rented for agriculture from a larger farm",
-      "count": 89,
-      "aat_mapping": {
-        "aat_id": 300006678,
-        "aat_term": "cottage hospitals",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 89
     },
     {
       "value": "Q15501937",
@@ -27601,13 +27247,7 @@
       "value": "Q193071",
       "label": "lowland",
       "description": "plain",
-      "count": 89,
-      "aat_mapping": {
-        "aat_id": 300042425,
-        "aat_term": "Lowland pipes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 89
     },
     {
       "value": "Q2007498",
@@ -27751,13 +27391,7 @@
       "value": "Q115570126",
       "label": "sgraffito",
       "description": "artwork created using the sgraffito technique",
-      "count": 88,
-      "aat_mapping": {
-        "aat_id": 300053575,
-        "aat_term": "dry sgraffito",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 88
     },
     {
       "value": "Q115740682",
@@ -27883,13 +27517,7 @@
       "value": "Q852231",
       "label": "county",
       "description": "historic administration unit in Hungary (1000–1950)",
-      "count": 88,
-      "aat_mapping": {
-        "aat_id": 300008416,
-        "aat_term": "county seats",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 88
     },
     {
       "value": "Q897403",
@@ -27919,13 +27547,7 @@
       "value": "Q1070912",
       "label": "zhou",
       "description": "historical administrative and political division of China",
-      "count": 87,
-      "aat_mapping": {
-        "aat_id": 300018374,
-        "aat_term": "Eastern Zhou",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 87
     },
     {
       "value": "Q10854310",
@@ -28135,13 +27757,7 @@
       "value": "Q107196827",
       "label": "landmark",
       "description": "kind of monument",
-      "count": 86,
-      "aat_mapping": {
-        "aat_id": 300008065,
-        "aat_term": "landmark buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 86
     },
     {
       "value": "Q11083119",
@@ -28597,13 +28213,7 @@
       "value": "Q747957",
       "label": "stack",
       "description": "geological landform consisting of a steep and often vertical column or columns of rock",
-      "count": 84,
-      "aat_mapping": {
-        "aat_id": 300444169,
-        "aat_term": "dry stack",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 84
     },
     {
       "value": "Q953822",
@@ -28783,13 +28393,7 @@
       "value": "Q1410110",
       "label": "branch",
       "description": "local establishment of a company, not independent legal entity",
-      "count": 82,
-      "aat_mapping": {
-        "aat_id": 300005217,
-        "aat_term": "branch banks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 82
     },
     {
       "value": "Q1514471",
@@ -28999,13 +28603,7 @@
       "value": "Q14524493",
       "label": "terrain",
       "description": "Earth's surface with its elevations and accidents",
-      "count": 81,
-      "aat_mapping": {
-        "aat_id": 300124098,
-        "aat_term": "terrain analysis",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 81
     },
     {
       "value": "Q191826",
@@ -29299,13 +28897,7 @@
       "value": "Q1123245",
       "label": "stage",
       "description": "unit in chronostratigraphy",
-      "count": 79,
-      "aat_mapping": {
-        "aat_id": 300387017,
-        "aat_term": "stage stations",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 79
     },
     {
       "value": "Q115140070",
@@ -29581,13 +29173,7 @@
       "value": "Q334453",
       "label": "division",
       "description": "distinct and large part of an organization",
-      "count": 78,
-      "aat_mapping": {
-        "aat_id": 300265698,
-        "aat_term": "Bryophyta (division)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 78
     },
     {
       "value": "Q3710488",
@@ -30523,13 +30109,7 @@
       "value": "Q470540",
       "label": "seat",
       "description": "location of a corporation organisation or local goverment's headquarters for legal purposes",
-      "count": 73,
-      "aat_mapping": {
-        "aat_id": 300041163,
-        "aat_term": "seat components",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 73
     },
     {
       "value": "Q48085397",
@@ -30721,13 +30301,7 @@
       "value": "Q2072285",
       "label": "atelier",
       "description": "workshop of artist",
-      "count": 72,
-      "aat_mapping": {
-        "aat_id": 300404277,
-        "aat_term": "atelier of (attribution qualifier)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 72
     },
     {
       "value": "Q29045252",
@@ -30763,13 +30337,7 @@
       "value": "Q4168239",
       "label": "drifter",
       "description": "type of fishing boat",
-      "count": 72,
-      "aat_mapping": {
-        "aat_id": 300423769,
-        "aat_term": "drifter drills",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 72
     },
     {
       "value": "Q446828",
@@ -30919,13 +30487,7 @@
       "value": "Q1779930",
       "label": "bypass",
       "description": "road taking a new route which avoids a previously passed location",
-      "count": 71,
-      "aat_mapping": {
-        "aat_id": 300008233,
-        "aat_term": "bypass roads",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 71
     },
     {
       "value": "Q1891817",
@@ -30955,13 +30517,7 @@
       "value": "Q36161",
       "label": "set",
       "description": "well-defined mathematical collection of distinct objects",
-      "count": 71,
-      "aat_mapping": {
-        "aat_id": 300438671,
-        "aat_term": "set dressers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 71
     },
     {
       "value": "Q505774",
@@ -31123,13 +30679,7 @@
       "value": "Q1623285",
       "label": "yard",
       "description": "area of land immediately adjacent to a building or a group of buildings",
-      "count": 70,
-      "aat_mapping": {
-        "aat_id": 300433374,
-        "aat_term": "yard signs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 70
     },
     {
       "value": "Q17028020",
@@ -31531,13 +31081,7 @@
       "value": "Q2197893",
       "label": "chine",
       "description": "steep-sided coastal gorge where a river flows to the sea",
-      "count": 68,
-      "aat_mapping": {
-        "aat_id": 300053051,
-        "aat_term": "chiné technique",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 68
     },
     {
       "value": "Q25412758",
@@ -31819,13 +31363,7 @@
       "value": "Q562166",
       "label": "housing cooperative",
       "description": "cooperative with the aim of providing its members with affordable housing",
-      "count": 67,
-      "aat_mapping": {
-        "aat_id": 300000321,
-        "aat_term": "cooperative housing",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 67
     },
     {
       "value": "Q61906224",
@@ -31939,13 +31477,7 @@
       "value": "Q24017852",
       "label": "pottery style",
       "description": "metaclass",
-      "count": 66,
-      "aat_mapping": {
-        "aat_id": 300107787,
-        "aat_term": "Buff (pottery style)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 66
     },
     {
       "value": "Q25701968",
@@ -32365,13 +31897,7 @@
       "value": "Q182547",
       "label": "Roman province",
       "description": "Roman administrative territorial entity",
-      "count": 64,
-      "aat_mapping": {
-        "aat_id": 300375715,
-        "aat_term": "African (Roman province)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 64
     },
     {
       "value": "Q19890860",
@@ -32671,13 +32197,7 @@
       "value": "Q5195043",
       "label": "borough",
       "description": "administrative division in various countries",
-      "count": 63,
-      "aat_mapping": {
-        "aat_id": 300252599,
-        "aat_term": "borough councils",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 63
     },
     {
       "value": "Q5244910",
@@ -32755,13 +32275,7 @@
       "value": "Q11668898",
       "label": "highland",
       "description": "natural geographic object",
-      "count": 62,
-      "aat_mapping": {
-        "aat_id": 300018103,
-        "aat_term": "Provincial Highland",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 62
     },
     {
       "value": "Q12050410",
@@ -34051,13 +33565,7 @@
       "value": "Q15407956",
       "label": "university college",
       "description": "higher education institution that compared to a university is more limited in issuing degrees and conducting research",
-      "count": 57,
-      "aat_mapping": {
-        "aat_id": 300122164,
-        "aat_term": "<buildings for university or college>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 57
     },
     {
       "value": "Q15411644",
@@ -34213,13 +33721,7 @@
       "value": "Q47505416",
       "label": "confectionery",
       "description": "food manufacturer specializing in confections",
-      "count": 57,
-      "aat_mapping": {
-        "aat_id": 300422248,
-        "aat_term": "confectionery jars",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 57
     },
     {
       "value": "Q491916",
@@ -34303,13 +33805,7 @@
       "value": "Q9592",
       "label": "Catholic Church",
       "description": "largest Christian Church, made up of 24 autonomous Churches in communion with the Pope, part of the Latin Church aka Latin Christianity a.k.a. western Christianity",
-      "count": 57,
-      "aat_mapping": {
-        "aat_id": 300404244,
-        "aat_term": "council altars (Roman Catholic church)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 57
     },
     {
       "value": "Q1022469",
@@ -34513,13 +34009,7 @@
       "value": "Q41298",
       "label": "magazine",
       "description": "publication that is typically distributed at a regular interval",
-      "count": 56,
-      "aat_mapping": {
-        "aat_id": 300428444,
-        "aat_term": "magazine film",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 56
     },
     {
       "value": "Q4232315",
@@ -34561,13 +34051,7 @@
       "value": "Q824979",
       "label": "group",
       "description": "in geology, a stratigraphic unit, smaller than a supergroup and larger than a subgroup",
-      "count": 56,
-      "aat_mapping": {
-        "aat_id": 300129542,
-        "aat_term": "group dwellings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 56
     },
     {
       "value": "Q9209474",
@@ -34807,13 +34291,7 @@
       "value": "Q2366457",
       "label": "department",
       "description": "office within an organization",
-      "count": 55,
-      "aat_mapping": {
-        "aat_id": 300387225,
-        "aat_term": "department capitals",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 55
     },
     {
       "value": "Q2393184",
@@ -35017,13 +34495,7 @@
       "value": "Q1137365",
       "label": "entrance",
       "description": "place of entering, as a gate or doorway",
-      "count": 54,
-      "aat_mapping": {
-        "aat_id": 300445044,
-        "aat_term": "entrance structures",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 54
     },
     {
       "value": "Q115662966",
@@ -35137,13 +34609,7 @@
       "value": "Q2111088",
       "label": "private bank",
       "description": "non-incorporated banking institution",
-      "count": 54,
-      "aat_mapping": {
-        "aat_id": 300430843,
-        "aat_term": "private bank notes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 54
     },
     {
       "value": "Q22022298",
@@ -35305,13 +34771,7 @@
       "value": "Q112860910",
       "label": "playground",
       "description": "outdoor play space for children",
-      "count": 53,
-      "aat_mapping": {
-        "aat_id": 300430478,
-        "aat_term": "playground trapeze",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 53
     },
     {
       "value": "Q11396408",
@@ -35431,13 +34891,7 @@
       "value": "Q26678376",
       "label": "hundred",
       "description": "geographic division formerly used in Denmark",
-      "count": 53,
-      "aat_mapping": {
-        "aat_id": 300265731,
-        "aat_term": "hundred and twenty-eightmo",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 53
     },
     {
       "value": "Q27106471",
@@ -36067,13 +35521,7 @@
       "value": "Q12759805",
       "label": "sultanate",
       "description": "realm ruled by a sultan",
-      "count": 51,
-      "aat_mapping": {
-        "aat_id": 300117346,
-        "aat_term": "Sultanate (style)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 51
     },
     {
       "value": "Q1280061",
@@ -36433,13 +35881,7 @@
       "value": "Q108060568",
       "label": "national park",
       "description": "national designation of Turkey for protected areas",
-      "count": 50,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 50
     },
     {
       "value": "Q10861387",
@@ -36631,13 +36073,7 @@
       "value": "Q35657",
       "label": "U.S. state",
       "description": "constituent political entity of the United States of America",
-      "count": 50,
-      "aat_mapping": {
-        "aat_id": 300411794,
-        "aat_term": "Georgian (of modern U.S. state)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 50
     },
     {
       "value": "Q4005760",
@@ -36979,13 +36415,7 @@
       "value": "Q806869",
       "label": "banner",
       "description": "People's Republic of China county-level subdivision used in Inner Mongolia",
-      "count": 49,
-      "aat_mapping": {
-        "aat_id": 300438662,
-        "aat_term": "banner makers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 49
     },
     {
       "value": "Q8081",
@@ -37087,13 +36517,7 @@
       "value": "Q11881845",
       "label": "city",
       "description": "type of settlement in Estonia",
-      "count": 48,
-      "aat_mapping": {
-        "aat_id": 300234611,
-        "aat_term": "city-states",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 48
     },
     {
       "value": "Q1188480",
@@ -37291,13 +36715,7 @@
       "value": "Q46970",
       "label": "airline",
       "description": "company that provides air transport services for traveling passengers and freight",
-      "count": 48,
-      "aat_mapping": {
-        "aat_id": 300028321,
-        "aat_term": "airline maps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 48
     },
     {
       "value": "Q48694540",
@@ -37501,13 +36919,7 @@
       "value": "Q132911",
       "label": "elevator",
       "description": "vertical transport device",
-      "count": 47,
-      "aat_mapping": {
-        "aat_id": 300424084,
-        "aat_term": "crop elevator",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 47
     },
     {
       "value": "Q134917280",
@@ -37711,13 +37123,7 @@
       "value": "Q48349",
       "label": "empire",
       "description": "geographically extensive group of states and peoples united and ruled either by a central authority or a central figure",
-      "count": 47,
-      "aat_mapping": {
-        "aat_id": 300021269,
-        "aat_term": "Empire (style)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 47
     },
     {
       "value": "Q5780443",
@@ -37951,13 +37357,7 @@
       "value": "Q19368272",
       "label": "platform",
       "description": "landform (geology)",
-      "count": 46,
-      "aat_mapping": {
-        "aat_id": 300393219,
-        "aat_term": "platform mounds",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 46
     },
     {
       "value": "Q19710423",
@@ -38269,13 +37669,7 @@
       "value": "Q1971570",
       "label": "flagpole",
       "description": "a pole used to display a flag",
-      "count": 45,
-      "aat_mapping": {
-        "aat_id": 300425617,
-        "aat_term": "flagpole holders",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 45
     },
     {
       "value": "Q19838114",
@@ -38743,13 +38137,7 @@
       "value": "Q35535",
       "label": "police",
       "description": "law enforcement body",
-      "count": 44,
-      "aat_mapping": {
-        "aat_id": 300006049,
-        "aat_term": "police stations",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 44
     },
     {
       "value": "Q3556889",
@@ -39523,13 +38911,7 @@
       "value": "Q19841484",
       "label": "sack",
       "description": "violent wartime looting of a foreign city",
-      "count": 42,
-      "aat_mapping": {
-        "aat_id": 300209857,
-        "aat_term": "sack coats",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 42
     },
     {
       "value": "Q2043393",
@@ -39841,13 +39223,7 @@
       "value": "Q14215551",
       "label": "national park",
       "description": "national designation of Finland for protected areas",
-      "count": 41,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 41
     },
     {
       "value": "Q1454477",
@@ -39859,13 +39235,7 @@
       "value": "Q16831714",
       "label": "government building",
       "description": "building built for and by the government, such as a town hall",
-      "count": 41,
-      "aat_mapping": {
-        "aat_id": 300006004,
-        "aat_term": "ministries (government building)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 41
     },
     {
       "value": "Q17633526",
@@ -40435,13 +39805,7 @@
       "value": "Q468756",
       "label": "shore",
       "description": "fringe of land at the edge of a large body of water",
-      "count": 40,
-      "aat_mapping": {
-        "aat_id": 300411431,
-        "aat_term": "shore lights",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 40
     },
     {
       "value": "Q5436782",
@@ -40567,13 +39931,7 @@
       "value": "Q9252000",
       "label": "exhibit",
       "description": "object displayed to demonstrate a concept or show an example, e.g. in a museum",
-      "count": 40,
-      "aat_mapping": {
-        "aat_id": 300077356,
-        "aat_term": "exhibit cases",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 40
     },
     {
       "value": "Q97457675",
@@ -40807,13 +40165,7 @@
       "value": "Q1777515",
       "label": "junction",
       "description": "location where traffic can change between different routes, directions, or sometimes modes, of travel",
-      "count": 39,
-      "aat_mapping": {
-        "aat_id": 300427707,
-        "aat_term": "junction boxes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 39
     },
     {
       "value": "Q1886911",
@@ -41005,13 +40357,7 @@
       "value": "Q7275",
       "label": "state",
       "description": "organised community living under a system of government; either a sovereign state, constituent state, or federated state",
-      "count": 39,
-      "aat_mapping": {
-        "aat_id": 300387221,
-        "aat_term": "state capitals",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 39
     },
     {
       "value": "Q766277",
@@ -41341,13 +40687,7 @@
       "value": "Q500834",
       "label": "tournament",
       "description": "competition involving a relatively large number of competitors",
-      "count": 38,
-      "aat_mapping": {
-        "aat_id": 300210831,
-        "aat_term": "tournament armors",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 38
     },
     {
       "value": "Q509424",
@@ -41359,13 +40699,7 @@
       "value": "Q51330213",
       "label": "deep",
       "description": "particularly deep area within the oceanic trench or elsewhere at the sea floor",
-      "count": 38,
-      "aat_mapping": {
-        "aat_id": 300053250,
-        "aat_term": "deep etching",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 38
     },
     {
       "value": "Q57733436",
@@ -41377,13 +40711,7 @@
       "value": "Q580889",
       "label": "table",
       "description": "raised landform with a flat top",
-      "count": 38,
-      "aat_mapping": {
-        "aat_id": 300438675,
-        "aat_term": "table boards",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 38
     },
     {
       "value": "Q63342446",
@@ -41437,13 +40765,7 @@
       "value": "Q838625",
       "label": "terrace",
       "description": "agricultural formation consisting of a slope cut into a series of receding flat surfaces or platforms",
-      "count": 38,
-      "aat_mapping": {
-        "aat_id": 300404778,
-        "aat_term": "terrace gardens",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 38
     },
     {
       "value": "Q84343482",
@@ -41779,13 +41101,7 @@
       "value": "Q7894996",
       "label": "university college",
       "description": "independent institution in Sweden, Norway, Finland or Denmark that provides tertiary education",
-      "count": 37,
-      "aat_mapping": {
-        "aat_id": 300122164,
-        "aat_term": "<buildings for university or college>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 37
     },
     {
       "value": "Q80877",
@@ -41827,13 +41143,7 @@
       "value": "Q1071482",
       "label": "national park",
       "description": "nature park of Japan designated by Minister of the Environment under Natural Parks Law",
-      "count": 36,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 36
     },
     {
       "value": "Q11111030",
@@ -41995,13 +41305,7 @@
       "value": "Q1589116",
       "label": "canopy",
       "description": "structure providing shade or shelter",
-      "count": 36,
-      "aat_mapping": {
-        "aat_id": 300422588,
-        "aat_term": "canopy tents",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 36
     },
     {
       "value": "Q15895974",
@@ -42181,13 +41485,7 @@
       "value": "Q313354",
       "label": "hundred",
       "description": "geographic division formerly used in certain countries",
-      "count": 36,
-      "aat_mapping": {
-        "aat_id": 300265731,
-        "aat_term": "hundred and twenty-eightmo",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 36
     },
     {
       "value": "Q39658032",
@@ -42337,13 +41635,7 @@
       "value": "Q7743",
       "label": "home",
       "description": "dwelling-place used as a permanent or semi-permanent residence",
-      "count": 36,
-      "aat_mapping": {
-        "aat_id": 300239112,
-        "aat_term": "home (concept)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 36
     },
     {
       "value": "Q90717531",
@@ -42619,13 +41911,7 @@
       "value": "Q29382748",
       "label": "metal sculpture",
       "description": "sculpture made of metal",
-      "count": 35,
-      "aat_mapping": {
-        "aat_id": 300184735,
-        "aat_term": "direct metal sculpture",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 35
     },
     {
       "value": "Q30893679",
@@ -42973,13 +42259,7 @@
       "value": "Q1361229",
       "label": "conquest",
       "description": "military subjugation of an enemy by force of arms",
-      "count": 34,
-      "aat_mapping": {
-        "aat_id": 300263862,
-        "aat_term": "Pre-Conquest (British)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 34
     },
     {
       "value": "Q1401281",
@@ -43099,13 +42379,7 @@
       "value": "Q2008856",
       "label": "command",
       "description": "major and largest military organisational formation of a service branch, such as army, navy, or air force",
-      "count": 34,
-      "aat_mapping": {
-        "aat_id": 300423500,
-        "aat_term": "command modules",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 34
     },
     {
       "value": "Q202435",
@@ -43651,13 +42925,7 @@
       "value": "Q1814183",
       "label": "national park",
       "description": "type of protected area in Israel",
-      "count": 33,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 33
     },
     {
       "value": "Q1864226",
@@ -43939,13 +43207,7 @@
       "value": "Q6671777",
       "label": "structure",
       "description": "arrangement and organization of interrelated elements in an object or system, or the object or system so organized",
-      "count": 33,
-      "aat_mapping": {
-        "aat_id": 300055473,
-        "aat_term": "social structure",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 33
     },
     {
       "value": "Q67164479",
@@ -44527,13 +43789,7 @@
       "value": "Q4846867",
       "label": "basilica",
       "description": "church building of the Catholic Church specially designated by the pope",
-      "count": 32,
-      "aat_mapping": {
-        "aat_id": 300449134,
-        "aat_term": "forum-basilica complexes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 32
     },
     {
       "value": "Q50192007",
@@ -44713,13 +43969,7 @@
       "value": "Q1174599",
       "label": "attack",
       "description": "action to injure another organism",
-      "count": 31,
-      "aat_mapping": {
-        "aat_id": 300420454,
-        "aat_term": "attack submarines",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 31
     },
     {
       "value": "Q117599782",
@@ -44737,13 +43987,7 @@
       "value": "Q12029384",
       "label": "cliff",
       "description": "landform (geomorphology)",
-      "count": 31,
-      "aat_mapping": {
-        "aat_id": 300451609,
-        "aat_term": "cliff tombs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 31
     },
     {
       "value": "Q121302278",
@@ -44761,13 +44005,7 @@
       "value": "Q123615496",
       "label": "U.S. region",
       "description": "geographic region within the United States encompassing more than one state or territory",
-      "count": 31,
-      "aat_mapping": {
-        "aat_id": 300411785,
-        "aat_term": "American Samoan (of modern U.S. region)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 31
     },
     {
       "value": "Q1266087",
@@ -44845,13 +44083,7 @@
       "value": "Q1621967",
       "label": "pottery kiln",
       "description": "kiln for firing ceramics",
-      "count": 31,
-      "aat_mapping": {
-        "aat_id": 300387412,
-        "aat_term": "pottery by kiln, location, or style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 31
     },
     {
       "value": "Q1623243",
@@ -45547,13 +44779,7 @@
       "value": "Q13358519",
       "label": "parish",
       "description": "district, where a priest preaches and exercises ecclesiastical duties",
-      "count": 30,
-      "aat_mapping": {
-        "aat_id": 300007397,
-        "aat_term": "parish houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 30
     },
     {
       "value": "Q13418847",
@@ -45769,13 +44995,7 @@
       "value": "Q272937",
       "label": "treasure",
       "description": "concentration of riches",
-      "count": 30,
-      "aat_mapping": {
-        "aat_id": 300451437,
-        "aat_term": "treasure houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 30
     },
     {
       "value": "Q27532818",
@@ -46159,13 +45379,7 @@
       "value": "Q110543721",
       "label": "trees",
       "description": "",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300132413,
-        "aat_term": "deciduous trees",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q11075207",
@@ -46213,13 +45427,7 @@
       "value": "Q1202146",
       "label": "kōban",
       "description": "small neighborhood police station found in Japan",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300041289,
-        "aat_term": "koban (prints)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q12193401",
@@ -46489,13 +45697,7 @@
       "value": "Q257391",
       "label": "federal capital",
       "description": "national capital city in a federal state",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300387124,
-        "aat_term": "federal capital territories",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q27968043",
@@ -46633,13 +45835,7 @@
       "value": "Q597897",
       "label": "nation",
       "description": "student organisation",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300457777,
-        "aat_term": "Songhees Nation",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q60168923",
@@ -46705,13 +45901,7 @@
       "value": "Q810524",
       "label": "basin",
       "description": "element of a fountain where water is poured into",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300018810,
-        "aat_term": "Kuznetsk Basin",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q81283049",
@@ -46741,13 +45931,7 @@
       "value": "Q89778",
       "label": "lunette",
       "description": "outwork fortification",
-      "count": 29,
-      "aat_mapping": {
-        "aat_id": 300037976,
-        "aat_term": "lunette-back chairs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 29
     },
     {
       "value": "Q9337566",
@@ -46795,13 +45979,7 @@
       "value": "Q101965",
       "label": "experiment",
       "description": "scientific procedure carried out to support, refute, or validate a hypothesis",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300000671,
-        "aat_term": "experiment stations",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q102104752",
@@ -47101,13 +46279,7 @@
       "value": "Q19905455",
       "label": "borough",
       "description": "submunicipal division of particular cities of Quebec, Canada",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300252599,
-        "aat_term": "borough councils",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q20060955",
@@ -47233,13 +46405,7 @@
       "value": "Q3220096",
       "label": "national park",
       "description": "national designation of the Netherlands for protected areas",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q331367",
@@ -47311,25 +46477,13 @@
       "value": "Q5154611",
       "label": "community",
       "description": "administrative division found in Belgium, Canada, Iceland, Wales...",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300151282,
-        "aat_term": "community parks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q5156823",
       "label": "compound",
       "description": "cluster of buildings in an enclosure",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300375412,
-        "aat_term": "compound fruits",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q5221946",
@@ -47371,13 +46525,7 @@
       "value": "Q64418",
       "label": "artillery",
       "description": "weapon intended primarily to launch long-range projectiles",
-      "count": 28,
-      "aat_mapping": {
-        "aat_id": 300410458,
-        "aat_term": "artillery ranges",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 28
     },
     {
       "value": "Q678405",
@@ -47467,13 +46615,7 @@
       "value": "Q1004435",
       "label": "athletics track",
       "description": "running tracks found in track and field stadia",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300264589,
-        "aat_term": "track athletics (sport)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q101246533",
@@ -47605,13 +46747,7 @@
       "value": "Q131214",
       "label": "antenna",
       "description": "electrical device which converts electric power into radio waves, and vice versa",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300420226,
-        "aat_term": "antenna insulators",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q134513350",
@@ -47653,13 +46789,7 @@
       "value": "Q15177651",
       "label": "association",
       "description": "type of corporation in Swiss law",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300389850,
-        "aat_term": "<styles, periods, and cultures by association>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q15195840",
@@ -47677,13 +46807,7 @@
       "value": "Q1556887",
       "label": "Gut",
       "description": "human settlement in Germany",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300193289,
-        "aat_term": "gut (animal material)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q15630906",
@@ -47881,13 +47005,7 @@
       "value": "Q30754717",
       "label": "grotto",
       "description": "European garden feature",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300139992,
-        "aat_term": "grotto tables",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q33093130",
@@ -47971,13 +47089,7 @@
       "value": "Q47272186",
       "label": "headquarters",
       "description": "military unit type designation",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300443773,
-        "aat_term": "park headquarters",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q47520309",
@@ -48037,13 +47149,7 @@
       "value": "Q5215430",
       "label": "danchi",
       "description": "a large cluster of apartment buildings or houses of a particular style and design in Japan",
-      "count": 27,
-      "aat_mapping": {
-        "aat_id": 300448889,
-        "aat_term": "dānchí",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 27
     },
     {
       "value": "Q54643580",
@@ -48781,13 +47887,7 @@
       "value": "Q4382010",
       "label": "profile",
       "description": "orientation to the side, in a two-dimensional depiction",
-      "count": 26,
-      "aat_mapping": {
-        "aat_id": 300417962,
-        "aat_term": "profile (motion picture genre)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 26
     },
     {
       "value": "Q4672689",
@@ -48799,13 +47899,7 @@
       "value": "Q47487415",
       "label": "ditching",
       "description": "landing on water of an aircraft not designed for water landing or under emergency conditions",
-      "count": 26,
-      "aat_mapping": {
-        "aat_id": 300024336,
-        "aat_term": "ditching spades",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 26
     },
     {
       "value": "Q4922460",
@@ -48853,13 +47947,7 @@
       "value": "Q532998",
       "label": "manhole",
       "description": "top opening to an underground utility vault",
-      "count": 26,
-      "aat_mapping": {
-        "aat_id": 300082040,
-        "aat_term": "<manholes and manhole components>",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
-      }
+      "count": 26
     },
     {
       "value": "Q5358885",
@@ -49939,13 +49027,7 @@
       "value": "Q11438310",
       "label": "taisha",
       "description": "type of Shinto Shrine",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300114513,
-        "aat_term": "Izumo Taisha",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q11455614",
@@ -49969,13 +49051,7 @@
       "value": "Q11635",
       "label": "theatre",
       "description": "art of creating stories and performing them live in front of public",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300213184,
-        "aat_term": "pressbooks (theatre manuals)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q11665557",
@@ -50203,13 +49279,7 @@
       "value": "Q1852785",
       "label": "trench",
       "description": "excavated channel in ground",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300201608,
-        "aat_term": "trench knives",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q1954948",
@@ -50269,13 +49339,7 @@
       "value": "Q22667",
       "label": "railway",
       "description": "interconnected network of infrastructure used for train rail transport",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300108395,
-        "aat_term": "railway hotels",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q22668995",
@@ -50563,13 +49627,7 @@
       "value": "Q6266",
       "label": "nation",
       "description": "community of people who share a common language, culture, ethnicity, descent, or history",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300457777,
-        "aat_term": "Songhees Nation",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q6350957",
@@ -50701,13 +49759,7 @@
       "value": "Q854550",
       "label": "hoodoo",
       "description": "tall, thin spire of rock that protrudes from the bottom of an arid drainage basin or badland",
-      "count": 24,
-      "aat_mapping": {
-        "aat_id": 300451771,
-        "aat_term": "Hoodoo (religion)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 24
     },
     {
       "value": "Q85635630",
@@ -51055,13 +50107,7 @@
       "value": "Q1520848",
       "label": "splay",
       "description": "opening of a door or window, made larger at one face of the wall than at the other",
-      "count": 23,
-      "aat_mapping": {
-        "aat_id": 300010514,
-        "aat_term": "splay brick",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 23
     },
     {
       "value": "Q15238777",
@@ -51109,25 +50155,13 @@
       "value": "Q16670127",
       "label": "pile",
       "description": "Gallo-Roman funeral monument",
-      "count": 23,
-      "aat_mapping": {
-        "aat_id": 300007866,
-        "aat_term": "pile bridges",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 23
     },
     {
       "value": "Q16960965",
       "label": "chair",
       "description": "academic department in Poland, Russia and the Czech Republic",
-      "count": 23,
-      "aat_mapping": {
-        "aat_id": 300422943,
-        "aat_term": "chair pads",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 23
     },
     {
       "value": "Q174945",
@@ -51595,13 +50629,7 @@
       "value": "Q7673025",
       "label": "tabernacle",
       "description": "multipurpose religious building in the Church of Jesus Christ of Latter-day Saints",
-      "count": 23,
-      "aat_mapping": {
-        "aat_id": 300204880,
-        "aat_term": "tabernacle veils",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 23
     },
     {
       "value": "Q7708397",
@@ -51823,13 +50851,7 @@
       "value": "Q1139659",
       "label": "crescent",
       "description": "architectural structure; multiple terraced houses arranged in a curve",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300424051,
-        "aat_term": "crescent wrenches",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q11424389",
@@ -51955,13 +50977,7 @@
       "value": "Q13196193",
       "label": "part",
       "description": "separate element of a larger entity. For integral parts, see Q1310239.",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300386277,
-        "aat_term": "part makers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q1320847",
@@ -52087,13 +51103,7 @@
       "value": "Q15911581",
       "label": "administrative area",
       "description": "administrative territorial entity of the People's Republic of China",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300387116,
-        "aat_term": "special areas (administrative area)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q15979307",
@@ -52159,13 +51169,7 @@
       "value": "Q18088463",
       "label": "urnfield",
       "description": "prehistoric cemetery of the Urnfield culture",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300019362,
-        "aat_term": "Urnfield (Bronze Age culture or period)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q1847458",
@@ -52315,13 +51319,7 @@
       "value": "Q2682988",
       "label": "side chapel",
       "description": "part of church",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 1013651,
-        "aat_term": "aat:1013651",
-        "confidence": "wikidata_P1014",
-        "source": "wikidata_bridge"
-      }
+      "count": 22
     },
     {
       "value": "Q26944989",
@@ -52627,13 +51625,7 @@
       "value": "Q502102",
       "label": "borehole",
       "description": "narrow shaft bored in the ground",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300420948,
-        "aat_term": "borehole compasses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q50418581",
@@ -52777,13 +51769,7 @@
       "value": "Q68773434",
       "label": "center",
       "description": "organization dedicated to a particular activity or service",
-      "count": 22,
-      "aat_mapping": {
-        "aat_id": 300422896,
-        "aat_term": "center gauges",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 22
     },
     {
       "value": "Q69391739",
@@ -52963,13 +51949,7 @@
       "value": "Q104216506",
       "label": "sawmill",
       "description": "facility where logs are cut into lumber",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300431454,
-        "aat_term": "sawmill buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q106072002",
@@ -53149,13 +52129,7 @@
       "value": "Q125392015",
       "label": "seepage",
       "description": "type of natural water upwelling",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300052650,
-        "aat_term": "seepage pits",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q12797",
@@ -53185,13 +52159,7 @@
       "value": "Q13231467",
       "label": "croft",
       "description": "fenced or enclosed area of land",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300262530,
-        "aat_term": "croft houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q132775036",
@@ -53437,13 +52405,7 @@
       "value": "Q2097233",
       "label": "station",
       "description": "large landholding used for livestock production in Australia",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300444144,
-        "aat_term": "station houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q21177212",
@@ -53461,13 +52423,7 @@
       "value": "Q219858",
       "label": "zone",
       "description": "part of a larger area or volume with some distinguishing characteristic",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300264999,
-        "aat_term": "zone cups",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q2296568",
@@ -53503,13 +52459,7 @@
       "value": "Q2490191",
       "label": "river valley",
       "description": "plain along a river",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300456586,
-        "aat_term": "voodoo (Mississippi River Valley)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q261398",
@@ -53677,13 +52627,7 @@
       "value": "Q3754526",
       "label": "government administration",
       "description": "government or political organization",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300161880,
-        "aat_term": "registrars (government and administration)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q37993903",
@@ -53725,13 +52669,7 @@
       "value": "Q464643",
       "label": "stabbing",
       "description": "penetration of a victim with a sharp or pointed object at close range",
-      "count": 21,
-      "aat_mapping": {
-        "aat_id": 300433705,
-        "aat_term": "stabbing awl",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 21
     },
     {
       "value": "Q47508913",
@@ -54127,13 +53065,7 @@
       "value": "Q1183543",
       "label": "device",
       "description": "artificial object with which something can be worked on, manufactured or effected",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300430476,
-        "aat_term": "playground device",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q11877099",
@@ -54667,13 +53599,7 @@
       "value": "Q2883346",
       "label": "liberty",
       "description": "former administrative region in England",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300255786,
-        "aat_term": "liberty bodices",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q2920604",
@@ -54697,13 +53623,7 @@
       "value": "Q2983016",
       "label": "colles",
       "description": "small hill or knob on a celestial body",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300266187,
-        "aat_term": "papiers collés",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q3068953",
@@ -54895,13 +53815,7 @@
       "value": "Q5195029",
       "label": "current",
       "description": "flow of water influenced by gravity as the water moves downhill to reduce its potential energy",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300449150,
-        "aat_term": "current terms",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q52048109",
@@ -55003,13 +53917,7 @@
       "value": "Q670985",
       "label": "millstone",
       "description": "stones used in gristmills, for grinding wheat or other grains",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300438811,
-        "aat_term": "buhrstones (millstone)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q67179750",
@@ -55087,13 +53995,7 @@
       "value": "Q7893898",
       "label": "mon",
       "description": "Japanese term for gate",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300388899,
-        "aat_term": "Mon-Khmer (language)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q79867180",
@@ -55141,13 +54043,7 @@
       "value": "Q841985",
       "label": "han",
       "description": "estate of a warrior (after the 12th century) or a feudal lord called daimyo (after 1603 onwards) in Japanese history",
-      "count": 20,
-      "aat_mapping": {
-        "aat_id": 300018386,
-        "aat_term": "Eastern Han",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 20
     },
     {
       "value": "Q8434",
@@ -55561,13 +54457,7 @@
       "value": "Q1276556",
       "label": "plantation",
       "description": "type of minor civil division in Maine, United States",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300005582,
-        "aat_term": "plantation houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q12769662",
@@ -55633,13 +54523,7 @@
       "value": "Q13473501",
       "label": "collective",
       "description": "egalitarian organization with common goal",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300008523,
-        "aat_term": "collective settlements",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q135009899",
@@ -55669,13 +54553,7 @@
       "value": "Q1424609",
       "label": "kettle",
       "description": "shallow depression formed by a retreating glacier",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300261564,
-        "aat_term": "kettle stitches",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q1431210",
@@ -55729,13 +54607,7 @@
       "value": "Q1591334",
       "label": "front door",
       "description": "access door of a house",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300033422,
-        "aat_term": "front-door locks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q1597339",
@@ -55771,13 +54643,7 @@
       "value": "Q1627767",
       "label": "gallery",
       "description": "upper level space in a building",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300411568,
-        "aat_term": "gallery mills",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q1641457",
@@ -56029,13 +54895,7 @@
       "value": "Q3323149",
       "label": "slope",
       "description": "",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300387467,
-        "aat_term": "slope stability",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q3343298",
@@ -56377,13 +55237,7 @@
       "value": "Q681188",
       "label": "paifang",
       "description": "traditional style of Chinese architectural arched gateway",
-      "count": 19,
-      "aat_mapping": {
-        "aat_id": 300456808,
-        "aat_term": "páifāng",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 19
     },
     {
       "value": "Q70013597",
@@ -56539,25 +55393,13 @@
       "value": "Q102444912",
       "label": "mandi",
       "description": "building used for Mandaean worship and rituals",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300019015,
-        "aat_term": "Mandi",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q10551516",
       "label": "church council",
       "description": "large religious conference",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300404244,
-        "aat_term": "council altars (Roman Catholic church)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q105910864",
@@ -56617,13 +55459,7 @@
       "value": "Q113307036",
       "label": "passage",
       "description": "kind of street",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300120810,
-        "aat_term": "passage graves",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q113580979",
@@ -56665,13 +55501,7 @@
       "value": "Q11500",
       "label": "area",
       "description": "measure of the extent of a two-dimensional region on a curved surface or flat plane",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300055248,
-        "aat_term": "parking (area)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q116505222",
@@ -56887,13 +55717,7 @@
       "value": "Q1366722",
       "label": "final",
       "description": "last round of a competition to decide the winner",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300018528,
-        "aat_term": "Final Jōmon",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q1381335",
@@ -57073,13 +55897,7 @@
       "value": "Q1752346",
       "label": "assembly",
       "description": "organization that uses parliamentary procedure to make decisions",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300005103,
-        "aat_term": "assembly halls",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q1761679",
@@ -57175,13 +55993,7 @@
       "value": "Q2495862",
       "label": "congress",
       "description": "formal meeting of representatives of different countries, states, organizations, etc.",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300136445,
-        "aat_term": "members of Congress",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q25212275",
@@ -57427,13 +56239,7 @@
       "value": "Q48767773",
       "label": "engagement",
       "description": "combat between two forces, neither larger than a division and not smaller than a company",
-      "count": 18,
-      "aat_mapping": {
-        "aat_id": 300312101,
-        "aat_term": "engagement rings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 18
     },
     {
       "value": "Q49389",
@@ -58069,13 +56875,7 @@
       "value": "Q11915432",
       "label": "spur",
       "description": "a lateral ridge or tongue of land that projects from a hill, mountain, or the main crest of a ridge down into a valley or lower area",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300433684,
-        "aat_term": "spur straps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q119156350",
@@ -58111,13 +56911,7 @@
       "value": "Q12116124",
       "label": "kutan",
       "description": "type of human settlement in mountainous regions of Russia",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300112940,
-        "aat_term": "Aman-Kutan",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q123924129",
@@ -58357,13 +57151,7 @@
       "value": "Q170156",
       "label": "confederation",
       "description": "union of sovereign states linked by treaties, whose common government does not directly exercise its sovereignty over their territory",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300435500,
-        "aat_term": "Wabanaki (confederation)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q17222820",
@@ -58483,13 +57271,7 @@
       "value": "Q21039427",
       "label": "boma",
       "description": "lowest-level administrative division, below payams, in South Sudan",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300388016,
-        "aat_term": "Boma (language)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q2105978",
@@ -58753,13 +57535,7 @@
       "value": "Q30559504",
       "label": "government office",
       "description": "central department under the control of a government",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300005993,
-        "aat_term": "government office buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q30880545",
@@ -58969,13 +57745,7 @@
       "value": "Q528892",
       "label": "occupation",
       "description": "form of protest",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300391436,
-        "aat_term": "occupation sites",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q5364576",
@@ -58993,13 +57763,7 @@
       "value": "Q54913539",
       "label": "closet",
       "description": "enclosed space, cabinet, or cupboard in a house or building used for general storage or hanging or storing clothes",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300423307,
-        "aat_term": "closet rods",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q5526883",
@@ -59119,13 +57883,7 @@
       "value": "Q63065035",
       "label": "abandoned",
       "description": "not in use nor planned to be used",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300386961,
-        "aat_term": "abandoned structures",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q6313528",
@@ -59155,13 +57913,7 @@
       "value": "Q656656",
       "label": "tap",
       "description": "valve controlling the release of a liquid or gas from a pipe",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300375716,
-        "aat_term": "tap water",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q66364404",
@@ -59239,13 +57991,7 @@
       "value": "Q7268308",
       "label": "quadrangle",
       "description": "large area in geology or geography",
-      "count": 17,
-      "aat_mapping": {
-        "aat_id": 300028454,
-        "aat_term": "quadrangle maps",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 17
     },
     {
       "value": "Q72950023",
@@ -59551,13 +58297,7 @@
       "value": "Q1061108",
       "label": "water supply",
       "description": "provision of water by public utilities, commercial organisations, community endeavors or by individuals",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300025074,
-        "aat_term": "water-supply engineers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q1066288",
@@ -59593,13 +58333,7 @@
       "value": "Q107565488",
       "label": "subdivision",
       "description": "divided piece of land",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300055451,
-        "aat_term": "land subdivision",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q107690900",
@@ -60061,13 +58795,7 @@
       "value": "Q1683601",
       "label": "boat",
       "description": "category of heraldic charges",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300007205,
-        "aat_term": "boat clubs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q16948701",
@@ -60157,13 +58885,7 @@
       "value": "Q18811582",
       "label": "fraternity",
       "description": "collegiate social organization for men",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300006645,
-        "aat_term": "fraternity houses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q19600600",
@@ -60403,13 +59125,7 @@
       "value": "Q3062125",
       "label": "agricultural holding",
       "description": "establishment that produces and sells agricultural products",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300387502,
-        "aat_term": "estates (commercial agricultural holding)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q3183365",
@@ -60505,13 +59221,7 @@
       "value": "Q365680",
       "label": "assault",
       "description": "physical attack of another person",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300224869,
-        "aat_term": "assault rifles",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q3678596",
@@ -60937,13 +59647,7 @@
       "value": "Q7223085",
       "label": "laundry",
       "description": "staffed facility where clothes are washed and dried",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300451033,
-        "aat_term": "laundry buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q7265965",
@@ -60997,13 +59701,7 @@
       "value": "Q7973769",
       "label": "water storage",
       "description": "every type of water storage, drinkable or not",
-      "count": 16,
-      "aat_mapping": {
-        "aat_id": 300055264,
-        "aat_term": "water storage systems",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 16
     },
     {
       "value": "Q7980",
@@ -61405,13 +60103,7 @@
       "value": "Q126793",
       "label": "retail",
       "description": "sale of goods and services from individuals or businesses to the end-user",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300253567,
-        "aat_term": "retail parks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q1269448",
@@ -61459,25 +60151,13 @@
       "value": "Q131149704",
       "label": "chancery",
       "description": "building which houses a diplomatic mission or embassy",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300210051,
-        "aat_term": "Merovingian chancery script",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q1316973",
       "label": "national park",
       "description": "legal form of protection of natural areas of Spain",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q1317637",
@@ -61639,13 +60319,7 @@
       "value": "Q1544071",
       "label": "narrows",
       "description": "route constricted by natural features",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300266563,
-        "aat_term": "narrows (watercourse)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q15633191",
@@ -61759,13 +60433,7 @@
       "value": "Q1742059",
       "label": "lake area",
       "description": "area with a larger number of lakes or ponds",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300016524,
-        "aat_term": "<Makonde region and Lake Nyasa area styles>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q17456916",
@@ -61825,13 +60493,7 @@
       "value": "Q18292693",
       "label": "burial mound",
       "description": "",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300016678,
-        "aat_term": "Burial Mound period",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q18325129",
@@ -62839,13 +61501,7 @@
       "value": "Q829300",
       "label": "palas",
       "description": "German medieval castle hall",
-      "count": 15,
-      "aat_mapping": {
-        "aat_id": 300264826,
-        "aat_term": "palas (altarpieces)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 15
     },
     {
       "value": "Q847667",
@@ -63043,13 +61699,7 @@
       "value": "Q107708674",
       "label": "shed",
       "description": "building with ample internal space for storing things",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300024958,
-        "aat_term": "shed sticks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q108428491",
@@ -63547,13 +62197,7 @@
       "value": "Q16744570",
       "label": "tablet",
       "description": "plane object, usually covered with some letters or pictures",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300232219,
-        "aat_term": "tablet weaving",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q16751551",
@@ -63607,13 +62251,7 @@
       "value": "Q17231010",
       "label": "ura",
       "description": "",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300389499,
-        "aat_term": "Ura (language)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q17277366",
@@ -63769,13 +62407,7 @@
       "value": "Q202785",
       "label": "average",
       "description": "the central tendency. middle or typical number of a list of numbers, including mean, median and mode",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300263214,
-        "aat_term": "general average",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q2055205",
@@ -64135,13 +62767,7 @@
       "value": "Q3242199",
       "label": "strike",
       "description": "directed physical attack",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300023855,
-        "aat_term": "strike blocks",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q3252931",
@@ -64219,13 +62845,7 @@
       "value": "Q3518514",
       "label": "terra",
       "description": "extensive land mass on a celestial body",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300400706,
-        "aat_term": "terra nigra",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q352842",
@@ -64453,13 +63073,7 @@
       "value": "Q482994",
       "label": "album",
       "description": "grouping of album releases by an artist usually released at the same time with the same title and tracks but in different formats for consumption (digital, CD, LP)",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300197995,
-        "aat_term": "album quilts",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q51647",
@@ -64543,13 +63157,7 @@
       "value": "Q56648173",
       "label": "archives",
       "description": "whole of the documents made and received by a juridical or physical person or organization in the conduct of affairs, and preserved",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300124822,
-        "aat_term": "archives (buildings)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q568041",
@@ -64567,13 +63175,7 @@
       "value": "Q579440",
       "label": "wye",
       "description": "triangular joining arrangement of three rail lines",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300433358,
-        "aat_term": "wye levels",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q58037548",
@@ -64639,13 +63241,7 @@
       "value": "Q6341928",
       "label": "rift lake",
       "description": "lake formed as a result of subsidence related to movement on faults within a rift zone",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300263167,
-        "aat_term": "<Lake Turkana and Upper Great Rift Valley styles>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q635801",
@@ -64789,13 +63385,7 @@
       "value": "Q7406919",
       "label": "service",
       "description": "economic product that directly satisfies wants without producing a lasting asset",
-      "count": 14,
-      "aat_mapping": {
-        "aat_id": 300008289,
-        "aat_term": "service roads",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 14
     },
     {
       "value": "Q741821",
@@ -65269,13 +63859,7 @@
       "value": "Q11871983",
       "label": "cliff",
       "description": "landform",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300451609,
-        "aat_term": "cliff tombs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q118868748",
@@ -65401,13 +63985,7 @@
       "value": "Q1328068",
       "label": "truss",
       "description": "rigid structure that consists of two-force members only",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300418009,
-        "aat_term": "truss bridges",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q133240803",
@@ -65545,13 +64123,7 @@
       "value": "Q16189205",
       "label": "surroundings",
       "description": "area around a given physical or geographical point or place",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300387699,
-        "aat_term": "setting (surroundings)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q1625378",
@@ -65701,13 +64273,7 @@
       "value": "Q18631232",
       "label": "foundation",
       "description": "type of business entity in Switzerland",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300400607,
-        "aat_term": "foundation deposits",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q188298",
@@ -65857,13 +64423,7 @@
       "value": "Q223557",
       "label": "physical object",
       "description": "singular aggregation of tangible substance(s) such as matter or radiation, with overall properties;thing subject to physical interactions",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300251153,
-        "aat_term": "<object genres by physical property>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q2239533",
@@ -65941,13 +64501,7 @@
       "value": "Q251749",
       "label": "pueblo",
       "description": "Native settlements of Southwestern United States",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300017762,
-        "aat_term": "Western Pueblo",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q25345660",
@@ -66091,13 +64645,7 @@
       "value": "Q309",
       "label": "history",
       "description": "past events and their documentation, studied through historiography, archaeology, and related disciplines",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300253811,
-        "aat_term": "history painters",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q30934637",
@@ -66187,13 +64735,7 @@
       "value": "Q354341",
       "label": "colony",
       "description": "term in biology",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300019659,
-        "aat_term": "Assyrian Colony period",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q355567",
@@ -66325,13 +64867,7 @@
       "value": "Q476300",
       "label": "competition",
       "description": "rivalry where multiple parties strive for a goal which cannot be shared",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300034381,
-        "aat_term": "competition drawings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q4850014",
@@ -66721,13 +65257,7 @@
       "value": "Q7695",
       "label": "march",
       "description": "administrative territorial entity",
-      "count": 13,
-      "aat_mapping": {
-        "aat_id": 300410292,
-        "aat_term": "March (month)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 13
     },
     {
       "value": "Q780287",
@@ -67243,13 +65773,7 @@
       "value": "Q12054316",
       "label": "sulphur spring",
       "description": "kind of spring from which sulfur gases emanate",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300016924,
-        "aat_term": "Sulphur Spring Cochise",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q1208212",
@@ -67543,13 +66067,7 @@
       "value": "Q15054664",
       "label": "undetermined",
       "description": "cause of death often used by medical examiners",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300389645,
-        "aat_term": "undetermined (language)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q15081030",
@@ -67615,13 +66133,7 @@
       "value": "Q15843493",
       "label": "basin",
       "description": "area of land artificially graded to hold water. Note that this definition includes also structures typically without water. Usually these features are made for man made water courses e.g. storm water, water treatment",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300018810,
-        "aat_term": "Kuznetsk Basin",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q15900616",
@@ -68131,25 +66643,13 @@
       "value": "Q2751242",
       "label": "medical emergency",
       "description": "injury or illness that is acute and poses an immediate risk to a person's life or long term health",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300006730,
-        "aat_term": "emergency medical centers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q27556165",
       "label": "workshop",
       "description": "classroom training courses, of short duration, for training on specific topics with a typical duration of 1 day",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300007733,
-        "aat_term": "workshop buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q27955379",
@@ -68335,13 +66835,7 @@
       "value": "Q3480697",
       "label": "sill",
       "description": "low pass or saddle between two basins or valleys",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300002646,
-        "aat_term": "sill courses",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q3522256",
@@ -68395,13 +66889,7 @@
       "value": "Q37813",
       "label": "ecosystem",
       "description": "community of living organisms together with the nonliving components of their environment, interacting as a system",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300457762,
-        "aat_term": "ecosystem health",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q3817498",
@@ -68449,13 +66937,7 @@
       "value": "Q4213",
       "label": "telescope",
       "description": "instrument that aids in the observation of remote objects",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300434502,
-        "aat_term": "telescope cases",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q426759",
@@ -69007,13 +67489,7 @@
       "value": "Q7813355",
       "label": "toilet",
       "description": "room generally used for personal hygiene and disposal of human waste",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300081126,
-        "aat_term": "toilet compartments",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q782614",
@@ -69061,13 +67537,7 @@
       "value": "Q835400",
       "label": "combine",
       "description": "industrial business group, conglomerate or trust in the former socialist countries",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300422366,
-        "aat_term": "corn combine",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q842420",
@@ -69175,13 +67645,7 @@
       "value": "Q89938",
       "label": "cavalier",
       "description": "type of elevated fortification built within an outer wall and designed to rain fire over it",
-      "count": 12,
-      "aat_mapping": {
-        "aat_id": 300034003,
-        "aat_term": "cavalier oblique drawings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 12
     },
     {
       "value": "Q9017117",
@@ -69565,25 +68029,13 @@
       "value": "Q1140140",
       "label": "mainland",
       "description": "continental part of any polity or the main island of an island nation or territory",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300107002,
-        "aat_term": "Mainland Greek pottery styles",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q11410",
       "label": "game",
       "description": "structured form of play",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300211101,
-        "aat_term": "game pieces (game elements)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q11412380",
@@ -70015,13 +68467,7 @@
       "value": "Q15116915",
       "label": "show",
       "description": "any of several types of events with entertainment",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300216655,
-        "aat_term": "show towels",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q1521187",
@@ -70495,13 +68941,7 @@
       "value": "Q217123",
       "label": "oracle",
       "description": "in classical antiquity, person or agency considered to provide wise and insightful counsel or prophetic predictions or precognition of the future",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300443460,
-        "aat_term": "oracle bones",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q217691",
@@ -71065,13 +69505,7 @@
       "value": "Q45364",
       "label": "wing",
       "description": "military unit size designation",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300006151,
-        "aat_term": "wing dams",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q456362",
@@ -71095,13 +69529,7 @@
       "value": "Q473935",
       "label": "rift",
       "description": "linear zone where the Earth's crust and lithosphere are being pulled apart",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300016502,
-        "aat_term": "<Kenyan and Great Rift Valley styles>",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q47461453",
@@ -71119,13 +69547,7 @@
       "value": "Q47928",
       "label": "circus",
       "description": "company of acrobats; place of artistic spectacle",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300226421,
-        "aat_term": "circus wagons",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q48022170",
@@ -71353,13 +69775,7 @@
       "value": "Q58148573",
       "label": "brick kiln",
       "description": "",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300427774,
-        "aat_term": "kiln brick",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q58683981",
@@ -71611,13 +70027,7 @@
       "value": "Q6313551",
       "label": "junior school",
       "description": "type of school which provides primary education to children",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300419412,
-        "aat_term": "junior high school students",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q641078",
@@ -71743,13 +70153,7 @@
       "value": "Q7361618",
       "label": "Roman Catholic",
       "description": "term sometimes used to differentiate members of the Catholic Church in full communion with the pope in Rome from other Christians who also self-identify as \"Catholic\"",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300404244,
-        "aat_term": "council altars (Roman Catholic church)",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q7366157",
@@ -71959,13 +70363,7 @@
       "value": "Q943017",
       "label": "national park",
       "description": "type of protected area in France",
-      "count": 11,
-      "aat_mapping": {
-        "aat_id": 300444348,
-        "aat_term": "National Park Service rustic style",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 11
     },
     {
       "value": "Q95723",
@@ -72385,13 +70783,7 @@
       "value": "Q11484275",
       "label": "government office",
       "description": "Japanese term and public authority",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300005993,
-        "aat_term": "government office buildings",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q11499626",
@@ -72853,13 +71245,7 @@
       "value": "Q1393765",
       "label": "factory",
       "description": "type of trading post",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300387303,
-        "aat_term": "factory centers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q1394113",
@@ -72991,13 +71377,7 @@
       "value": "Q1515062",
       "label": "cabinet",
       "description": "private room in the houses and palaces of early modern Europe serving as a study or retreat",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300033544,
-        "aat_term": "cabinet knobs",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q1520456",
@@ -73057,13 +71437,7 @@
       "value": "Q15812693",
       "label": "tomb",
       "description": "burial plot used multiple times",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300445671,
-        "aat_term": "complexes, tomb",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q15911903",
@@ -73459,13 +71833,7 @@
       "value": "Q1979154",
       "label": "model",
       "description": "representation of an entity, either physical or conceptual",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300008492,
-        "aat_term": "model cities",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q19886742",
@@ -73573,13 +71941,7 @@
       "value": "Q21583365",
       "label": "city",
       "description": "urban municipality of Estonia (may include rural settlements)",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300234611,
-        "aat_term": "city-states",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q216227",
@@ -73735,13 +72097,7 @@
       "value": "Q2481400",
       "label": "beacon",
       "description": "conspicuous device designed to attract attention to vessels",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300420917,
-        "aat_term": "beacon receivers",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q24868622",
@@ -73993,13 +72349,7 @@
       "value": "Q319608",
       "label": "address",
       "description": "collection of information that describes the location of a building, apartment, or other structure",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300026689,
-        "aat_term": "address books",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q329477",
@@ -74335,13 +72685,7 @@
       "value": "Q49845",
       "label": "mail",
       "description": "system for transporting documents and other small packages",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300428480,
-        "aat_term": "mail cranes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q5001935",
@@ -74449,13 +72793,7 @@
       "value": "Q5589178",
       "label": "regime",
       "description": "form of government",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300404074,
-        "aat_term": "regime changes",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q55990425",
@@ -74701,13 +73039,7 @@
       "value": "Q61861051",
       "label": "lagoon",
       "description": "Shallow body of water separated from a larger body of water by reefs, peninsulas etc.",
-      "count": 10,
-      "aat_mapping": {
-        "aat_id": 300262859,
-        "aat_term": "Lagoon people",
-        "confidence": "es_fuzzy",
-        "source": "aat_es"
-      }
+      "count": 10
     },
     {
       "value": "Q620615",
