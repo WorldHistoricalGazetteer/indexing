@@ -63,7 +63,8 @@ class TestFclassesCaseFolding(unittest.TestCase):
                                    fclasses=fclasses)
         nested = [f for f in _filters(body) if "types.label" in json.dumps(f)]
         self.assertEqual(len(nested), 1, "expected exactly one fclass clause")
-        return nested[0]["nested"]["query"]["terms"]["types.label"]
+        clause = nested[0]["bool"]["should"][0]  # the letter itself; place#286
+        return clause["nested"]["query"]["terms"]["types.label"]
 
     def test_documented_uppercase_form_is_lowercased(self):
         # The pre-fix build emitted ["P"] here, and ES matched zero documents.

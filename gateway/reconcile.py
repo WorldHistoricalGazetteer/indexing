@@ -319,8 +319,9 @@ class ReconcileRequest(BaseModel):
     ccodes: Optional[list[str]] = Field(None, description="ISO-3166 country code filter")
     fclasses: Optional[list[str]] = Field(
         None,
-        description="GeoNames feature-class letters (e.g. ['P', 'A']). "
-                    "Filters on the nested types.label field.",
+        description="Deprecated: use aat_types. GeoNames feature-class "
+                    "letters (e.g. ['P', 'A']); each also matches the "
+                    "corresponding AAT branches in every source.",
     )
     types: Optional[list[str]] = Field(
         None,

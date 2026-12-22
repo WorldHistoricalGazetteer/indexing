@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
+from .fclass_aat import aat_ids_for
 from .config import (
     ES_BACKEND,
     PLACES_INDEX,
@@ -1360,6 +1361,34 @@ def format_hit_links(raw, cap: int = MAX_HIT_LINKS) -> tuple[list[dict], int]:
     return ordered[:cap], len(ordered)
 
 
+def _aat_type_clause(ids: list[int]) -> dict:
+    """Places with a type on one of ``ids`` or on a descendant of one."""
+    # Match an AAT concept however the source happens to store it. The three
+    # forms are all live in the index today:
+    #   * types.aat_ids  — numeric; Getty TGN's 3M records (and only those)
+    #   * types.identifier — "aat:300008347" (WHG's own data) or the bare
+    #     number (TGN's identifier field)
+    #   * types.aat_paths — materialised ancestry, for concept-OR-descendant
+    #     matching. Currently EMPTY on every namespace, so on its own it
+    #     matched nothing: an AAT filter silently returned zero results even
+    #     for TGN, which is 100% AAT-typed. Kept so the hierarchy works the
+    #     moment the paths are populated. See WHG place#184.
+    return {
+        "nested": {
+            "path": "types",
+            "query": {"bool": {
+                "should": (
+                    [{"terms": {"types.aat_ids": ids}}]
+                    + [{"terms": {"types.identifier":
+                                  [f"aat:{i}" for i in ids] + [str(i) for i in ids]}}]
+                    + [{"wildcard": {"types.aat_paths": f"*{i}*"}} for i in ids]
+                ),
+                "minimum_should_match": 1,
+            }},
+        }
+    }
+
+
 def build_places_filter(
     place_ids: list[str] | None,
     ccodes: list[str] | None,
@@ -1451,14 +1480,21 @@ def build_places_filter(
     # whatever its case. Those exist only under ``whg`` (contributed LPF), and
     # the durable fix is a ``keyword`` sub-field — a mapping change plus a
     # backfill over 51.2M documents, deliberately NOT done here.
+    # Deprecated in favour of ``aat_types`` (place#286): the letter matches
+    # GeoNames records directly and, through FCLASS_AAT, every AAT-typed source.
     if fclasses:
-        filter_clauses.append({
+        letters = {
             "nested": {
                 "path": "types",
                 "query": {"terms": {
                     "types.label": [f.lower() for f in fclasses]}},
             }
-        })
+        }
+        ids = aat_ids_for(fclasses)
+        filter_clauses.append({"bool": {
+            "should": [letters] + ([_aat_type_clause(ids)] if ids else []),
+            "minimum_should_match": 1,
+        }})
 
     # Type identifier filter — nested on types.identifier
     if types:
@@ -1475,31 +1511,7 @@ def build_places_filter(
     # distinct 9-digit numbers and path segments are dot-delimited, so a substring
     # wildcard `*<id>*` matches only the exact segment — no false partial matches.
     if aat_types:
-        # Match an AAT concept however the source happens to store it. The three
-        # forms are all live in the index today:
-        #   * types.aat_ids  — numeric; Getty TGN's 3M records (and only those)
-        #   * types.identifier — "aat:300008347" (WHG's own data) or the bare
-        #     number (TGN's identifier field)
-        #   * types.aat_paths — materialised ancestry, for concept-OR-descendant
-        #     matching. Currently EMPTY on every namespace, so on its own it
-        #     matched nothing: an AAT filter silently returned zero results even
-        #     for TGN, which is 100% AAT-typed. Kept so the hierarchy works the
-        #     moment the paths are populated. See WHG place#184.
-        ids = [int(aid) for aid in aat_types]
-        filter_clauses.append({
-            "nested": {
-                "path": "types",
-                "query": {"bool": {
-                    "should": (
-                        [{"terms": {"types.aat_ids": ids}}]
-                        + [{"terms": {"types.identifier":
-                                      [f"aat:{i}" for i in ids] + [str(i) for i in ids]}}]
-                        + [{"wildcard": {"types.aat_paths": f"*{i}*"}} for i in ids]
-                    ),
-                    "minimum_should_match": 1,
-                }},
-            }
-        })
+        filter_clauses.append(_aat_type_clause([int(aid) for aid in aat_types]))
 
     if bounds and _has_geometries(bounds):
         # DEGENERATE FALLBACK ONLY. The PRIMARY `bounds` path resolves the raw
