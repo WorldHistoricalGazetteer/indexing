@@ -200,3 +200,11 @@ resumed."
   geom bin removed). If it OOMs again: pass `with_areas()` a filter that skips relation assembly
   (only from_way areas are used) rather than asking for more.
 - gn 12608349 and wd 12607042 running; ohm boundary finalize 12607770 waiting on its arrays.
+
+## ~15:30 UTC — osm: the 360G resubmission replaced
+
+- The memory fix already existed and had not been carried into the extractor: the way-polygon and
+  boundary passes keep node locations on scratch (`dense_file_array`; way pass did the planet in 96G).
+  Now `processing.helpers.node_location_storage()`, used by osm- and ohm-places (47dd14f).
+- 12609477 (360G, flex_mem) cancelled; **12610080** at 120G is the live osm extract.
+  Verify once areas start: log says `Node index: dense_file_array,...` and the .idx is on scratch.
