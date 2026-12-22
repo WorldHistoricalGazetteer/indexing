@@ -86,6 +86,7 @@ __all__ = [
     "coerce_year",
     "normalise_timespans",
     "precision_bounds",
+    "wikibase_bounds",
     "ENDPOINTS",
     "SUBFIELDS",
 ]
@@ -577,3 +578,32 @@ def precision_bounds(year: int | None, precision: int | None) -> tuple[int | Non
     # Truncate toward negative infinity so BCE dates bound correctly.
     base = (year // span) * span
     return base, base + span - 1
+
+
+def wikibase_bounds(year: "int | None", precision: "int | None") -> "tuple[int | None, int | None]":
+    """``(earliest, latest)`` of a Wikibase time value, in **historical** years.
+
+    Follows what Wikibase itself displays, which differs from
+    :func:`precision_bounds`' truncation: ``+1200`` at century precision reads
+    "12th century" (1101–1200), ``+2000`` at millennium precision "2nd
+    millennium" (1001–2000), and ``-0500`` at decade precision "500s BCE"
+    (509–500 BCE). Centuries and millennia count up from 1 on both sides of
+    the era; decades are named by their digits. ``(None, None)`` for an
+    unknown or geological precision.
+    """
+    if year is None or precision is None:
+        return None, None
+    if precision >= PRECISION_YEAR:
+        return year, year
+    span = _PRECISION_SPAN.get(precision)
+    if span is None:
+        return None, None
+    magnitude = abs(year)
+    if span == 10:
+        low = magnitude // 10 * 10
+        high = low + 9
+        low = max(low, 1)
+    else:
+        high = max(-(-magnitude // span), 1) * span
+        low = high - span + 1
+    return (low, high) if year >= 0 else (-high, -low)

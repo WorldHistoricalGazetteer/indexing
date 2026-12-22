@@ -8,21 +8,29 @@ naive parser.
 """
 
 import gzip
+import re
 import sys
 import os
+import traceback
 from urllib.parse import quote
 
 import orjson  # Much faster than json
 from processing.helpers import enrich_geometry, write_staged_place_doc
-from processing.settings import DATA_DIR, GEOSHAPE_REFS_FILE, WIKIDATA_P1014_FILE
+from processing.settings import (
+    GEOSHAPE_REFS_FILE,
+    WIKIDATA_DUMP_FILE,
+    WIKIDATA_P1014_FILE,
+    WIKIDATA_TGN_FILE,
+)
 from processing.titles import preferred_label
 from processing.temporal import (
     PRECISION_YEAR,
     attested_at,
+    to_astronomical,
     attested_window,
     bounded,
     lifespan,
-    precision_bounds,
+    wikibase_bounds,
 )
 from typesystem.extract_wikidata_p1014 import extract_p1014_ids
 
@@ -42,6 +50,85 @@ GEOGRAPHIC_TYPES = {
     b'"Q23442"', b'"Q8502"', b'"Q4022"', b'"Q23397"', b'"Q34763"', b'"Q33837"'
 }
 NON_GEOGRAPHIC_TYPES = {b'"Q5"', b'"Q35127"', b'"Q4167836"', b'"Q13442814"'}
+
+
+#: External-identifier statements turned into identity relations (place#270):
+#: (property, place_id prefix, label, accepted value shape).
+IDENTIFIER_RELATIONS = (
+    ('P1566', 'gn:', 'GeoNames', re.compile(r'\d+')),
+    ('P1584', 'pl:', 'Pleiades', re.compile(r'\d+')),
+    ('P1958', 'tm:', 'Trismegistos', re.compile(r'\d+')),
+    # Wikidata holds the bare number; CHGIS ids are ``hvd_<number>``.
+    ('P4711', 'chgis:hvd_', 'CHGIS', re.compile(r'\d+')),
+)
+
+# P4390 (mapping relation type), a qualifier that weakens an identifier claim.
+_EXACT_MATCH = 'Q39893449'
+_CLOSE_MATCH = 'Q39893184'
+
+
+def _mapping_type_qid(claim):
+    """QID of the claim's P4390 qualifier, or None."""
+    for snak in (claim.get('qualifiers') or {}).get('P4390') or ():
+        try:
+            return snak['datavalue']['value']['id']
+        except (KeyError, TypeError):
+            continue
+    return None
+
+
+def extract_identifier_relations(claims):
+    """``sameAs`` relations for every usable external identifier.
+
+    Every non-deprecated value of each property counts, not just the first. A
+    P4390 qualifier of "close match" downgrades the relation to ``closeMatch``;
+    broad, narrow and related matches are not identity and are skipped.
+    """
+    relations = []
+    seen = set()
+    for prop, prefix, label, shape in IDENTIFIER_RELATIONS:
+        for claim in claims.get(prop) or ():
+            if claim.get('rank') == 'deprecated':
+                continue
+            try:
+                value = claim['mainsnak']['datavalue']['value']
+            except (KeyError, TypeError):
+                continue
+            if not isinstance(value, str) or not shape.fullmatch(value):
+                continue
+            mapping = _mapping_type_qid(claim)
+            if mapping in (None, _EXACT_MATCH):
+                relation_type = 'sameAs'
+            elif mapping == _CLOSE_MATCH:
+                relation_type = 'closeMatch'
+            else:
+                continue
+            target = f"{prefix}{value}"
+            if target in seen:
+                continue
+            seen.add(target)
+            relations.append({
+                'relation_type': relation_type,
+                'related_place_id': target,
+                'label': label,
+            })
+    return relations
+
+
+def extract_tgn_rows(qid, claims):
+    """Side-output rows for P1667 (Getty TGN ID) — see WIKIDATA_TGN_FILE."""
+    rows = []
+    for claim in claims.get('P1667') or ():
+        if claim.get('rank') == 'deprecated':
+            continue
+        try:
+            value = claim['mainsnak']['datavalue']['value']
+        except (KeyError, TypeError):
+            continue
+        if isinstance(value, str) and re.fullmatch(r'\d+', value):
+            rows.append({'qid': qid, 'tgn_id': value,
+                         'mapping_type': _mapping_type_qid(claim)})
+    return rows
 
 
 def stream_wikidata_fast(file_path):
@@ -96,29 +183,47 @@ def is_geographic_entity_fast(entity, entity_bytes):
     return False
 
 
-def extract_coordinates_fast(claims):
-    """Extract coordinates - OPTIMIZED."""
-    p625 = claims.get('P625')
-    if not p625:
-        return None
+_EARTH = 'http://www.wikidata.org/entity/Q2'
 
-    for claim in p625:
+
+def _by_rank(claims, prop):
+    """Claims of ``prop``, preferred rank first, deprecated ones dropped."""
+    usable = [c for c in claims.get(prop) or () if c.get('rank') != 'deprecated']
+    return sorted(usable, key=lambda c: c.get('rank') != 'preferred')
+
+
+def extract_coordinates_fast(claims):
+    """``[lon, lat]`` of the best-ranked coordinate **on Earth**, else None.
+
+    P625 names the globe it is measured on. Ignoring it put lunar craters and
+    Martian volcanoes on the map of the Earth.
+    """
+    for claim in _by_rank(claims, 'P625'):
         try:
             coords = claim['mainsnak']['datavalue']['value']
+            if coords.get('globe') not in (None, _EARTH):
+                continue
             return [coords['longitude'], coords['latitude']]
-        except (KeyError, TypeError):
+        except (KeyError, TypeError, AttributeError):
             continue
 
     return None
 
 
-def extract_geoshape_ref_fast(claims):
-    """Extract geoshape reference - OPTIMIZED."""
-    p3896 = claims.get('P3896')
-    if not p3896:
-        return None
+def is_off_earth(claims):
+    """True when the entity's coordinates are all on another body."""
+    globes = []
+    for claim in _by_rank(claims, 'P625'):
+        try:
+            globes.append(claim['mainsnak']['datavalue']['value'].get('globe'))
+        except (KeyError, TypeError, AttributeError):
+            continue
+    return bool(globes) and all(g not in (None, _EARTH) for g in globes)
 
-    for claim in p3896:
+
+def extract_geoshape_ref_fast(claims):
+    """Extract the best-ranked geoshape reference."""
+    for claim in _by_rank(claims, 'P3896'):
         try:
             value = claim['mainsnak']['datavalue']['value']
             if isinstance(value, str) and value.startswith('Data:'):
@@ -127,18 +232,6 @@ def extract_geoshape_ref_fast(claims):
             continue
 
     return None
-
-
-def extract_simple_field(claims, prop):
-    """Generic extractor for simple string/number fields - OPTIMIZED."""
-    data = claims.get(prop)
-    if not data:
-        return None
-
-    try:
-        return data[0]['mainsnak']['datavalue']['value']
-    except (KeyError, TypeError, IndexError):
-        return None
 
 
 def extract_population_fast(claims):
@@ -180,34 +273,6 @@ def _year_from_wikidata_time(time_str):
     return -year if sign == "-" else year
 
 
-def _earliest_year(claims, prop):
-    years = []
-    for claim in claims.get(prop) or ():
-        try:
-            year = _year_from_wikidata_time(
-                claim["mainsnak"]["datavalue"]["value"]["time"]
-            )
-        except (KeyError, TypeError):
-            continue
-        if year is not None:
-            years.append(year)
-    return min(years) if years else None
-
-
-def _latest_year(claims, prop):
-    years = []
-    for claim in claims.get(prop) or ():
-        try:
-            year = _year_from_wikidata_time(
-                claim["mainsnak"]["datavalue"]["value"]["time"]
-            )
-        except (KeyError, TypeError):
-            continue
-        if year is not None:
-            years.append(year)
-    return max(years) if years else None
-
-
 def _claims_with_precision(claims, prop):
     """``[(year, precision)]`` for every usable claim of ``prop``.
 
@@ -221,6 +286,8 @@ def _claims_with_precision(claims, prop):
     """
     out = []
     for claim in claims.get(prop) or ():
+        if claim.get("rank") == "deprecated":
+            continue
         try:
             value = claim["mainsnak"]["datavalue"]["value"]
         except (KeyError, TypeError):
@@ -235,22 +302,23 @@ def _claims_with_precision(claims, prop):
 
 
 def _endpoint_from_claims(entries, pick):
-    """``(earliest, latest)`` for one endpoint, honouring precision.
+    """``(earliest, latest)`` for one endpoint, in astronomical years.
 
     ``pick`` is ``min`` for a start and ``max`` for an end. An exact
     (year-or-finer) value yields ``(Y, Y)``; a coarse one yields the containing
     decade / century / millennium. Geological precisions fall back to the raw
     year rather than inventing a 10-kyr span.
+
+    The JSON dump numbers years historically (``-0399`` is 399 BCE), so the
+    bounds are worked out in that numbering and converted last (place#369).
     """
     if not entries:
         return None, None
     year, precision = pick(entries, key=lambda e: e[0])
-    if precision is None or precision >= PRECISION_YEAR:
-        return year, year
-    lo, hi = precision_bounds(year, precision)
+    lo, hi = wikibase_bounds(year, precision)
     if lo is None:
-        return year, year
-    return lo, hi
+        lo = hi = year
+    return to_astronomical(lo), to_astronomical(hi)
 
 
 def build_wikidata_timespans(claims):
@@ -311,6 +379,10 @@ def create_place_doc_fast(entity, entity_bytes):
         return None, None
 
     claims = entity.get('claims', {})
+
+    # A Moon or Mars feature is not a place on this map, geoshape or not.
+    if is_off_earth(claims):
+        return None, None
 
     # Extract coordinates and geoshape
     coords = extract_coordinates_fast(claims)
@@ -428,14 +500,10 @@ def create_place_doc_fast(entity, entity_bytes):
     if types:
         doc['types'] = types
 
-    # Relations (GeoNames)
-    gn_id = extract_simple_field(claims, 'P1566')
-    if gn_id:
-        doc['relations'] = [{
-            'relation_type': 'sameAs',
-            'related_place_id': f"gn:{gn_id}",
-            'label': 'GeoNames'
-        }]
+    # Co-references to the other gazetteers we index (place#270).
+    relations = extract_identifier_relations(claims)
+    if relations:
+        doc['relations'] = relations
 
     # Wikipedia links from Wikidata sitelinks. `seeAlso` is the LPF/SKOS-neutral
     # choice for an article URL (NOT closeMatch/exactMatch — those are reserved
@@ -459,7 +527,13 @@ def create_place_doc_fast(entity, entity_bytes):
     return doc, geoshape_ref
 
 
-def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE):
+#: A record that raises is skipped; this many means the extractor is broken, and
+#: a 96 h run that stages a fraction of the dump must not report success.
+MAX_ENTITY_ERRORS = 1000
+
+
+def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE,
+                   tgn_file=WIKIDATA_TGN_FILE):
     """Process Wikidata dump and stage records to /vast/ishi/staged/wd/extract/.
 
     Emits two side-outputs during the single (expensive) dump scan:
@@ -467,12 +541,17 @@ def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE
       * ``p1014_file`` — the Wikidata→Getty AAT crosswalk (``{qid, aat_id}``),
         extracted independently of the geographic place filter (the P1014-bearing
         type-concept entities are not places). Consumed by ``aat_mapper wikidata``.
+      * ``tgn_file`` — ``{qid, tgn_id, mapping_type}`` for staged places with a
+        P1667 statement (place#270, place#259).
     """
     place_count = 0
     processed = 0
     skipped = 0
     geoshape_count = 0
     p1014_count = 0
+    tgn_count = 0
+    errors = 0
+    relation_counts = {}
 
     print("Starting Wikidata processing (OPTIMIZED with orjson)...")
     print(f"Saving geoshape references to: {geoshape_refs_file}")
@@ -481,7 +560,12 @@ def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE
     os.makedirs(os.path.dirname(geoshape_refs_file), exist_ok=True)
     os.makedirs(os.path.dirname(p1014_file), exist_ok=True)
 
-    with open(geoshape_refs_file, 'wb') as refs_f, open(p1014_file, 'wb') as p1014_f:
+    print(f"Saving P1667 (TGN) statements to: {tgn_file}")
+    os.makedirs(os.path.dirname(tgn_file), exist_ok=True)
+
+    with open(geoshape_refs_file, 'wb') as refs_f, \
+            open(p1014_file, 'wb') as p1014_f, \
+            open(tgn_file, 'wb') as tgn_f:
         for entity in stream_wikidata_fast(file_path):
             processed += 1
 
@@ -521,8 +605,23 @@ def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE
                 write_staged_place_doc("wd", place_doc)
                 place_count += 1
 
+                for row in extract_tgn_rows(qid, entity.get('claims', {})):
+                    tgn_f.write(orjson.dumps(row) + b'\n')
+                    tgn_count += 1
+                for rel in place_doc.get('relations', ()):
+                    ns = rel['related_place_id'].split(':', 1)[0]
+                    relation_counts[ns] = relation_counts.get(ns, 0) + 1
+
+            except OSError:
+                raise  # disk or filesystem trouble: stop, don't skip past it
             except Exception:
                 skipped += 1
+                errors += 1
+                if errors <= 5:
+                    traceback.print_exc()
+                if errors > MAX_ENTITY_ERRORS:
+                    raise RuntimeError(
+                        f"more than {MAX_ENTITY_ERRORS} entities raised; aborting")
                 continue
 
     print(f"\n\nStaging complete!")
@@ -530,11 +629,14 @@ def stage_wikidata(file_path, geoshape_refs_file, p1014_file=WIKIDATA_P1014_FILE
     print(f"Places staged: {place_count:,}")
     print(f"Geoshape references saved: {geoshape_count:,}")
     print(f"P1014 (AAT) crosswalk rows saved: {p1014_count:,}")
-    print(f"Skipped (non-geographic): {skipped:,}")
+    print(f"Identity relations by namespace: {relation_counts}")
+    print(f"P1667 (TGN) rows saved: {tgn_count:,}")
+    print(f"Skipped (non-geographic or unreadable): {skipped:,}")
+    print(f"  of which raised an error: {errors:,}")
 
 
 if __name__ == "__main__":
-    WIKIDATA_FILE = f"{DATA_DIR}/wikidata/latest-all/latest-all.json.gz"
+    WIKIDATA_FILE = WIKIDATA_DUMP_FILE
 
     print(f"Starting to stage Wikidata from {WIKIDATA_FILE}")
     print(f"Saving geoshape references to: {GEOSHAPE_REFS_FILE}")

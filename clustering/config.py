@@ -45,7 +45,7 @@ PG_DB_PASSWORD = os.getenv("PG_DB_PASSWORD")  # None → asyncpg falls back to ~
 # Known WHG namespaces — hard-link targets must resolve into one of these
 # for the assertion to be useful at query time.
 # ---------------------------------------------------------------------------
-KNOWN_ES_NAMESPACES = frozenset({"gn", "wd", "osm", "tgn", "gb", "pl", "iv", "nl", "dp", "un", "whg"})
+KNOWN_ES_NAMESPACES = frozenset({"gn", "wd", "osm", "tgn", "gb", "pl", "iv", "nl", "dp", "un", "whg", "tm", "chgis"})
 
 
 # ---------------------------------------------------------------------------
