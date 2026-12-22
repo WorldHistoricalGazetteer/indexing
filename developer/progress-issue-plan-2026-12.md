@@ -191,3 +191,12 @@ resumed."
 - Disk: rollback trees `staged/{wd,tgn,ohm,gn,osm}.prev-rebuild-*` are being MOVED (job 12608352,
   rsync + checksum, then symlink at the old path) to
   `/ix1/ishi/rollback/staged-rebuild-20261222T100000Z/<ns>`. Delete them only once the rebuild is verified.
+
+## ~14:00 UTC — osm extract OOM, resubmitted
+
+- Move job 12608352 COMPLETED (all five rollback trees on /ix1, checksum-verified); /vast 741G used, 73%.
+- osm 12608351 OUT_OF_MEMORY at 120G, 2.25M areas in: first full-planet run of the #256 area pass.
+  Memory raised to 360G (3c13f85); resubmitted from scratch as **12609477** (checkpoint and partial
+  geom bin removed). If it OOMs again: pass `with_areas()` a filter that skips relation assembly
+  (only from_way areas are used) rather than asking for more.
+- gn 12608349 and wd 12607042 running; ohm boundary finalize 12607770 waiting on its arrays.
