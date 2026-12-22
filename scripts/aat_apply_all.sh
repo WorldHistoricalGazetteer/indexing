@@ -14,7 +14,7 @@ stop() { echo "STOPPED: $*"; echo "$*" > "$STATE/STOPPED"; exit 1; }
 rm -f "$STATE/STOPPED" "$STATE/ALL_DONE"
 for ns in "$@"; do
     [ -f "$STATE/$ns.done" ] && continue
-    free=$(df -BG --output=avail /vast | tail -1 | tr -dc '0-9')
+    free=$(df -BG --output=avail /vast/ishi | tail -1 | tr -dc '0-9')
     [ "$free" -ge "$MIN_FREE_GB" ] || stop "$ns: only ${free}G free on /vast"
     health=$(curl -s -m 60 -u "elastic:$PASS" "http://localhost:9201/_cluster/health?filter_path=status")
     case "$health" in *green*|*yellow*) ;; *) stop "$ns: cluster health '$health'";; esac
