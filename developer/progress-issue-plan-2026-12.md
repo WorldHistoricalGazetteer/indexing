@@ -227,3 +227,9 @@ resumed."
 - Do NOT run `submit_h3_slurm` yet: it would include pl, whose polygons are still only in the private
   geom dir (8,518 has_geom docs). Merge that dir into the main store ONCE, after boundary finalize
   12607770 and the osm chain have stopped writing to it; then H3 for pl, ohm, osm, wd, gn.
+
+## tm, chgis, tgn: staged chain complete (ready to index)
+
+H3 12611494 → ccode 12611551 → aat_enrich + temporal_extent 12612100, all COMPLETED.
+`final/` AAT coverage: tm 59,310/64,196 (92.4%, as live), chgis 81,292/81,292, tgn 2,991,143/2,991,143.
+Indexing waits for the whole batch (one new places index). Still to stage: pl, ohm, osm, wd, gn.
