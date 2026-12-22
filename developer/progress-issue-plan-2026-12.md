@@ -159,3 +159,23 @@ resumed."
   never trust a stage status in this run without checking it is this run's event.
 - Next extracts (same run id): tgn, gn, osm (new run id clears checkpoint; do
   not resume), ohm, pl, tm, chgis. PUT of mappings already done.
+
+## ~11:30 UTC — extracts (run rebuild-20261222T100000Z)
+
+| ns | job | result | previous |
+|----|-----|--------|----------|
+| tm | 12607084 | 64,196 ✓ | 64,196 |
+| chgis | 12607085 | 81,292 ✓ | 81,292 |
+| tgn | 12607081 | 2,991,143 ✓ | 2,991,143 |
+| ohm | 12607082 | 947,387 (0 lost, 2,231 added) ✓ | 945,156 |
+| pl | 12607083 | 37,844 ✗ — read the July 2025 dump | 38,765 |
+| pl (redo) | 12607766 | running | |
+| wd | 12607042 | running (96 h wall) | |
+| gn, osm | — | **not yet submitted** (after the AAT run) | |
+
+- pl: extractor hardcoded `DATA_DIR/pleiades/`; fetcher writes `DATA_DIR/authorities/pl/`. Fixed (b78548e).
+- OHM relations are NOT in extract (geom_errors=106,977 there is expected). Boundary chain submitted:
+  planner 12607767, mega 12607768, regular 12607769, finalize+merge 12607770 (same private geom dir).
+  Required before ohm h3. **osm needs the same chain after its extract.**
+- AAT live run: wd ok=9,165,396 errors=0; gn ok=13,331,268 errors=0; osm started 11:07:50Z.
+- `--force` on a namespace with an existing `.prev-<run_id>` clears staged/<ns> and keeps the rollback.
