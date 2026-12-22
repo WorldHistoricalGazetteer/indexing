@@ -219,3 +219,11 @@ resumed."
 - ohm boundary: mega done; regular array 12607769 still running at 5h (1-day limit; August's longest
   comparable task took 16h); finalize 12607770 waits on it.
 - wd 12607042 and gn 12608349 running.
+
+## Stage chain started for the point-only namespaces
+
+- tm, chgis, tgn have no stored geometry → H3 submitted on its own: job **12611494**
+  (`staged/runs/rebuild-20261222T100000Z/h3_points.sbatch`). Next for them: ccode → ccode_merge → aat_enrich.
+- Do NOT run `submit_h3_slurm` yet: it would include pl, whose polygons are still only in the private
+  geom dir (8,518 has_geom docs). Merge that dir into the main store ONCE, after boundary finalize
+  12607770 and the osm chain have stopped writing to it; then H3 for pl, ohm, osm, wd, gn.
