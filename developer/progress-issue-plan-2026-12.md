@@ -112,3 +112,14 @@ resumed."
   `STOPPED`, `ALL_DONE`. To resume, rerun the script with the same list.
 - Pulling on pitt as stg135 needs `ssh -A pitt 'cd /vast/ishi/elastic && umask
   002 && git pull --ff-only origin main'`.
+- 2026-12-22 07:55 UTC: dataset-job AAT enrichment and #286 fclasses
+  translation committed and pushed (530c991; goes live at next gateway
+  restart, after the AAT run). `aat_enrich` namespaces in the run so far: 0
+  errors.
+- Rebuild code (step 3) delegated to three agents, local branches only:
+  `rebuild/wd-extract` (../indexing-wd), `rebuild/tgn-extract`
+  (../indexing-tgn), `rebuild/osm-gn-shared` (../indexing-shared). Review,
+  merge, push.
+- #285 NOT done: needs one real Map your Data reconciliation; the browser holds
+  Stephen's saved dataset, so left untouched. NEEDS STEPHEN: run one, then poll
+  `/api/health` client_vectors `accepted`.
