@@ -23,6 +23,7 @@ resumed."
    `final/` files → measure → clustering parity → fclasses translation and
    deprecation.
 2. [ ] **Small fixes:** ~~#291~~ done, #364 (install pipeline), #290 (merge
+   (2026-12-22: #285, #291 closed; #290 merged; #364 installed; #341 awaiting compaction check.)
    `origin/fix/wd-qid-titles`), #285 (browser check), #341 (overlay cleanup).
 3. [ ] **Batched rebuild:** settle #312, #305, #175 first. Land #290, #270,
    #259, #258, #389, #288, #369, #249, #246 → re-extract wd (~96 h), tgn, osm,
@@ -120,6 +121,12 @@ resumed."
   `rebuild/wd-extract` (../indexing-wd), `rebuild/tgn-extract`
   (../indexing-tgn), `rebuild/osm-gn-shared` (../indexing-shared). Review,
   merge, push.
-- #285 NOT done: needs one real Map your Data reconciliation; the browser holds
-  Stephen's saved dataset, so left untouched. NEEDS STEPHEN: run one, then poll
-  `/api/health` client_vectors `accepted`.
+- #285 DONE and closed (accepted=16, discarded=0, v8). Stephen OK'd dropping
+  the saved Map your Data dataset.
+- Branch `rebuild/osm-gn-shared` merged and pushed (77c2370); `types.scheme`,
+  `schemeVersion`, `uri`, `conceptLabel` added to the live mapping.
+  FOLLOW-UPS for the rebuild: re-extract `pl`, `tm`, `chgis`, `ohm` as well as
+  wd/tgn/osm/gn; run osm with a NEW run id and without resuming (SIGTERM
+  checkpoint does not flush the doc buffer, up to 2,000 docs lost); `kain_par`
+  `un` `nl` publish `source_year` (whg3 needs a registry field); search/app
+  years still historical vs astronomical pl/tm (website switch needed).
