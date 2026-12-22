@@ -88,7 +88,9 @@ ALL_NAMESPACES: list[str] = list(dict.fromkeys(ns for ns, *_ in INGESTION_ORDER)
 # priority. Calibrated against the 2026-04/05 rebuild plus the dump sizes
 # refreshed on 2026-07-30/31 (wd 144 GiB gz, osm 87.5 GiB pbf).
 _SIZING: dict[str, tuple[int, str, int]] = {
-    "osm": (8, "120G", 96),
+    # 120G was enough before the place#256 area pass; with it the job was
+    # OOM-killed a quarter of the way through pass 1 (22 Dec 2026).
+    "osm": (8, "360G", 96),
     "wd": (8, "96G", 96),
     "gn": (8, "64G", 36),
     "tgn": (8, "64G", 36),
