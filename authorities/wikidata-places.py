@@ -183,29 +183,47 @@ def is_geographic_entity_fast(entity, entity_bytes):
     return False
 
 
-def extract_coordinates_fast(claims):
-    """Extract coordinates - OPTIMIZED."""
-    p625 = claims.get('P625')
-    if not p625:
-        return None
+_EARTH = 'http://www.wikidata.org/entity/Q2'
 
-    for claim in p625:
+
+def _by_rank(claims, prop):
+    """Claims of ``prop``, preferred rank first, deprecated ones dropped."""
+    usable = [c for c in claims.get(prop) or () if c.get('rank') != 'deprecated']
+    return sorted(usable, key=lambda c: c.get('rank') != 'preferred')
+
+
+def extract_coordinates_fast(claims):
+    """``[lon, lat]`` of the best-ranked coordinate **on Earth**, else None.
+
+    P625 names the globe it is measured on. Ignoring it put lunar craters and
+    Martian volcanoes on the map of the Earth.
+    """
+    for claim in _by_rank(claims, 'P625'):
         try:
             coords = claim['mainsnak']['datavalue']['value']
+            if coords.get('globe') not in (None, _EARTH):
+                continue
             return [coords['longitude'], coords['latitude']]
-        except (KeyError, TypeError):
+        except (KeyError, TypeError, AttributeError):
             continue
 
     return None
 
 
-def extract_geoshape_ref_fast(claims):
-    """Extract geoshape reference - OPTIMIZED."""
-    p3896 = claims.get('P3896')
-    if not p3896:
-        return None
+def is_off_earth(claims):
+    """True when the entity's coordinates are all on another body."""
+    globes = []
+    for claim in _by_rank(claims, 'P625'):
+        try:
+            globes.append(claim['mainsnak']['datavalue']['value'].get('globe'))
+        except (KeyError, TypeError, AttributeError):
+            continue
+    return bool(globes) and all(g not in (None, _EARTH) for g in globes)
 
-    for claim in p3896:
+
+def extract_geoshape_ref_fast(claims):
+    """Extract the best-ranked geoshape reference."""
+    for claim in _by_rank(claims, 'P3896'):
         try:
             value = claim['mainsnak']['datavalue']['value']
             if isinstance(value, str) and value.startswith('Data:'):
@@ -361,6 +379,10 @@ def create_place_doc_fast(entity, entity_bytes):
         return None, None
 
     claims = entity.get('claims', {})
+
+    # A Moon or Mars feature is not a place on this map, geoshape or not.
+    if is_off_earth(claims):
+        return None, None
 
     # Extract coordinates and geoshape
     coords = extract_coordinates_fast(claims)

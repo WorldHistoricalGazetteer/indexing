@@ -147,6 +147,23 @@ class BceYears(unittest.TestCase):
         self.assertEqual(spans, [{"start": {"latest": -43}, "end": {"earliest": -43}}])
 
 
+class CoordinatesAndRank(unittest.TestCase):
+    MARS = "http://www.wikidata.org/entity/Q111"
+
+    def test_off_earth_places_are_not_staged(self):
+        entity = _entity(P625=[_coords(-133.8, 18.65, globe=self.MARS)])
+        self.assertIsNone(_doc(entity))
+
+    def test_the_best_ranked_earth_coordinate_wins(self):
+        entity = _entity(P625=[
+            _coords(1.0, 1.0, rank="deprecated"),
+            _coords(2.0, 2.0, globe=self.MARS),
+            _coords(3.0, 3.0),
+            _coords(4.0, 4.0, rank="preferred")])
+        point = _doc(entity)["geometries"][0]["repr_point"]
+        self.assertEqual((point["lon"], point["lat"]), (4.0, 4.0))
+
+
 class DumpPathAndRun(unittest.TestCase):
     def test_extractor_reads_the_file_the_fetcher_writes(self):
         from processing import fetch_authorities, settings
