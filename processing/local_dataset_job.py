@@ -463,6 +463,8 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
     from processing.h3_stage import _build_h3_patch
     from processing.index_namespace import _has_uncovered_geometry
     from processing.staged_parquet import atomic_staged_snapshot, normalize_for_parquet
+    from processing.type_schemes import add_type_schemes, load_concept_labels
+    from processing.aat_enrich import DEFAULT_DATA_DIR
 
     src = dataset_dir(dataset_id) / "extract" / "places.jsonl"
     if not src.is_file():
@@ -475,6 +477,7 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
     aat = _load_aat()
     if aat is None:
         stats["aat_unavailable"] = 1
+    concept_labels = load_concept_labels(DEFAULT_DATA_DIR)
 
     with atomic_staged_snapshot(final_dir / "places.jsonl", final_dir / "places.parquet",
                                 label=f"whg:{dataset_id} final") as out:
@@ -526,6 +529,7 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
             if aat is not None:
                 doc, _seen, augmented = augment_doc(doc, *aat, namespace="whg")
                 stats["types_aat_augmented"] += augmented
+            doc = add_type_schemes(doc, concept_labels, aat[1] if aat else None)
 
             if _has_uncovered_geometry(doc):
                 stats["uncovered"] += 1
