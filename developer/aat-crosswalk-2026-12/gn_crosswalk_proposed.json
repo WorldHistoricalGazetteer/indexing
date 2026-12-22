@@ -1,0 +1,2823 @@
+{
+ "P.PPL": {
+  "aat_id": 300008347,
+  "aat_term": "inhabited places",
+  "path": "300264550.300008346.300008347",
+  "src": "types-index",
+  "live_count": 4705809
+ },
+ "H.STM": {
+  "aat_id": 300008699,
+  "aat_term": "streams",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008699",
+  "src": "types-index",
+  "live_count": 991687
+ },
+ "T.HLL": {
+  "aat_id": 300008777,
+  "aat_term": "hills (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008777",
+  "src": "types-index",
+  "live_count": 503874
+ },
+ "T.MT": {
+  "aat_id": 300008795,
+  "aat_term": "mountains (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008795",
+  "src": "types-index",
+  "live_count": 423232
+ },
+ "S.FRM": {
+  "aat_id": 300000206,
+  "aat_term": "farms",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206",
+  "src": "types-index",
+  "live_count": 361339
+ },
+ "H.LK": {
+  "aat_id": 300008680,
+  "aat_term": "lakes (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680",
+  "src": "types-index",
+  "live_count": 310032
+ },
+ "S.SCH": {
+  "aat_id": 300006495,
+  "aat_term": "schools (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384.300444406.300006495",
+  "src": "types-index",
+  "live_count": 298735
+ },
+ "H.STMI": {
+  "aat_id": 300266554,
+  "aat_term": "intermittent watercourses",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387019.300266554",
+  "src": "types-index",
+  "live_count": 261315
+ },
+ "S.CH": {
+  "aat_id": 300007466,
+  "aat_term": "churches (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300120364.300007391.300007466",
+  "src": "types-index",
+  "live_count": 259895
+ },
+ "S.HTL": {
+  "aat_id": 300007166,
+  "aat_term": "hotels (built public accommodations)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300164125.300007166",
+  "src": "types-index",
+  "live_count": 241655
+ },
+ "A.ADM4": {
+  "aat_id": 300387199,
+  "aat_term": "fourth level subdivisions (political entities)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300387199",
+  "src": "override-A",
+  "live_count": 224686
+ },
+ "L.LCTY": {
+  "aat_id": 300387575,
+  "aat_term": "areas (geography)",
+  "path": "300264086.300055126.300239103.300055397.300387575",
+  "src": "override-B",
+  "live_count": 178448
+ },
+ "P.PPLL": {
+  "aat_id": 300008347,
+  "aat_term": "inhabited places",
+  "path": "300264550.300008346.300008347",
+  "src": "override-B",
+  "live_count": 177356
+ },
+ "P.PPLX": {
+  "aat_id": 300000745,
+  "aat_term": "neighborhoods",
+  "path": "300264550.300000201.300000705.300000706.300000724.300000742.300000745",
+  "src": "override-B",
+  "live_count": 170338
+ },
+ "A.ADM3": {
+  "aat_id": 300387198,
+  "aat_term": "third level subdivisions (political entities)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300387198",
+  "src": "override-A",
+  "live_count": 170115
+ },
+ "T.ISL": {
+  "aat_id": 300008791,
+  "aat_term": "islands (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300008791",
+  "src": "types-index",
+  "live_count": 166945
+ },
+ "S.CMTY": {
+  "aat_id": 300266755,
+  "aat_term": "cemeteries",
+  "path": "300264550.300000201.300000202.300000203.300266755",
+  "src": "types-index",
+  "live_count": 155591
+ },
+ "S.BLDG": {
+  "aat_id": 300004792,
+  "aat_term": "buildings (structures)",
+  "path": "300264550.300004789.300004790.300004791.300004794.300004792",
+  "src": "override-B",
+  "live_count": 153038
+ },
+ "T.VAL": {
+  "aat_id": 300008761,
+  "aat_term": "valleys (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008761",
+  "src": "types-index",
+  "live_count": 140920
+ },
+ "T.PT": {
+  "aat_id": 300386846,
+  "aat_term": "points (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386846",
+  "src": "types-index",
+  "live_count": 112547
+ },
+ "H.WLL": {
+  "aat_id": 300006207,
+  "aat_term": "wells (structures)",
+  "path": "300264550.300004789.300004790.300004795.300007999.300008018.300008020.300006207",
+  "src": "types-index",
+  "live_count": 111694
+ },
+ "H.PND": {
+  "aat_id": 300008688,
+  "aat_term": "ponds (water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008688",
+  "src": "types-index",
+  "live_count": 99430
+ },
+ "H.RSV": {
+  "aat_id": 300006191,
+  "aat_term": "reservoirs (water distribution structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006191",
+  "src": "types-index",
+  "live_count": 95196
+ },
+ "V.FRST": {
+  "aat_id": 300008863,
+  "aat_term": "forests (cultural landscapes)",
+  "path": "300264550.300008346.300008626.300008932.300132446.300132449.300008863",
+  "src": "types-index",
+  "live_count": 91807
+ },
+ "L.PRK": {
+  "aat_id": 300008187,
+  "aat_term": "parks (public recreation areas)",
+  "path": "300264550.300139081.300008072.300129929.300008187",
+  "src": "override-B",
+  "live_count": 90176
+ },
+ "L.AREA": {
+  "aat_id": 300387575,
+  "aat_term": "areas (geography)",
+  "path": "300264086.300055126.300239103.300055397.300387575",
+  "src": "override-B",
+  "live_count": 89311
+ },
+ "H.SPNG": {
+  "aat_id": 300008697,
+  "aat_term": "springs (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008697",
+  "src": "types-index",
+  "live_count": 84875
+ },
+ "H.WAD": {
+  "aat_id": 300379998,
+  "aat_term": "wadis",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300379998",
+  "src": "types-index",
+  "live_count": 76384
+ },
+ "H.MRSH": {
+  "aat_id": 300008903,
+  "aat_term": "marshes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300008903",
+  "src": "types-index",
+  "live_count": 73063
+ },
+ "S.DAM": {
+  "aat_id": 300006084,
+  "aat_term": "dams (hydraulic structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006084",
+  "src": "types-index",
+  "live_count": 70189
+ },
+ "S.RSTN": {
+  "aat_id": 300007783,
+  "aat_term": "railroad stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300411415.300007783",
+  "src": "types-index",
+  "live_count": 66814
+ },
+ "H.SWMP": {
+  "aat_id": 300008905,
+  "aat_term": "swamps",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300008905",
+  "src": "types-index",
+  "live_count": 61667
+ },
+ "P.PPLQ": {
+  "aat_id": 300443856,
+  "aat_term": "former inhabited places",
+  "path": "300264550.300008346.300008347.300008488.300443856",
+  "src": "types-index",
+  "live_count": 56100
+ },
+ "S.PO": {
+  "aat_id": 300006036,
+  "aat_term": "post offices",
+  "path": "300264550.300004789.300004790.300004795.300004894.300008059.300111916.300006036",
+  "src": "types-index",
+  "live_count": 53123
+ },
+ "H.BAY": {
+  "aat_id": 300132316,
+  "aat_term": "bays (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132316",
+  "src": "types-index",
+  "live_count": 52826
+ },
+ "T.PK": {
+  "aat_id": 300008798,
+  "aat_term": "peaks (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008798",
+  "src": "types-index",
+  "live_count": 52053
+ },
+ "L.FLD": {
+  "aat_id": 300343519,
+  "aat_term": "fields (land)",
+  "path": "300264550.300008346.300008626.300008932.300132454.300343519",
+  "src": "types-index",
+  "live_count": 51726
+ },
+ "H.CNL": {
+  "aat_id": 300006075,
+  "aat_term": "canals (waterways)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300006075",
+  "src": "types-index",
+  "live_count": 50679
+ },
+ "S.HMSD": {
+  "aat_id": 300000291,
+  "aat_term": "homesteads",
+  "path": "300264550.300000201.300000202.300000203.300259362.300259363.300000291",
+  "src": "types-index",
+  "live_count": 49458
+ },
+ "T.RDGE": {
+  "aat_id": 300266640,
+  "aat_term": "ridges (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300266640",
+  "src": "types-index",
+  "live_count": 48060
+ },
+ "A.ADM2": {
+  "aat_id": 300387145,
+  "aat_term": "second level subdivisions (political entities)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300387145",
+  "src": "override-A",
+  "live_count": 47549
+ },
+ "H.COVE": {
+  "aat_id": 300132317,
+  "aat_term": "coves (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132317",
+  "src": "types-index",
+  "live_count": 47133
+ },
+ "S.MN": {
+  "aat_id": 300000390,
+  "aat_term": "mines (extracting complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000388.300000390",
+  "src": "types-index",
+  "live_count": 45151
+ },
+ "T.PASS": {
+  "aat_id": 300259572,
+  "aat_term": "passes (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300259572",
+  "src": "types-index",
+  "live_count": 44260
+ },
+ "S.HSE": {
+  "aat_id": 300005433,
+  "aat_term": "houses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005433",
+  "src": "types-index",
+  "live_count": 42436
+ },
+ "S.MSTY": {
+  "aat_id": 300000641,
+  "aat_term": "monasteries (built complexes)",
+  "path": "300264550.300000201.300000202.300000203.300263741.300000632.300000641",
+  "src": "types-index",
+  "live_count": 41921
+ },
+ "S.BDG": {
+  "aat_id": 300007836,
+  "aat_term": "bridges (built works)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007835.300007836",
+  "src": "types-index",
+  "live_count": 41489
+ },
+ "S.CMP": {
+  "aat_id": 300000517,
+  "aat_term": "camps (recreation areas)",
+  "path": "300264550.300000201.300000202.300000203.300000510.300000517",
+  "src": "types-index",
+  "live_count": 36056
+ },
+ "A.ADM5H": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 36038
+ },
+ "A.ADMD": {
+  "aat_id": 300232418,
+  "aat_term": "divisions (political administrative bodies)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418",
+  "src": "override-A",
+  "live_count": 32544
+ },
+ "H.RVN": {
+  "aat_id": 300008773,
+  "aat_term": "ravines",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300008773",
+  "src": "types-index",
+  "live_count": 31704
+ },
+ "H.INLT": {
+  "aat_id": 300185707,
+  "aat_term": "inlets",
+  "path": "300264550.300008346.300008626.300132294.300266059.300185707",
+  "src": "types-index",
+  "live_count": 30775
+ },
+ "T.RK": {
+  "aat_id": 300404733,
+  "aat_term": "rocks (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300404733",
+  "src": "types-index",
+  "live_count": 30574
+ },
+ "P.PPLA3": {
+  "aat_id": 300387264,
+  "aat_term": "administrative centres",
+  "path": "300264550.300008346.300008347.300008407.300387264",
+  "src": "types-index",
+  "live_count": 30522
+ },
+ "S.TOWR": {
+  "aat_id": 300004847,
+  "aat_term": "towers (single built works)",
+  "path": "300264550.300004789.300004790.300004795.300004796.300004812.300004847",
+  "src": "types-index",
+  "live_count": 30378
+ },
+ "T.MTS": {
+  "aat_id": 300008795,
+  "aat_term": "mountains (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008795",
+  "src": "types-index",
+  "live_count": 29646
+ },
+ "T.CAPE": {
+  "aat_id": 300008850,
+  "aat_term": "capes (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008850",
+  "src": "types-index",
+  "live_count": 29083
+ },
+ "S.SHRN": {
+  "aat_id": 300007558,
+  "aat_term": "shrines (structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300120364.300007558",
+  "src": "types-index",
+  "live_count": 28377
+ },
+ "P.PPLA4": {
+  "aat_id": 300387264,
+  "aat_term": "administrative centres",
+  "path": "300264550.300008346.300008347.300008407.300387264",
+  "src": "types-index",
+  "live_count": 27339
+ },
+ "T.HLLS": {
+  "aat_id": 300008777,
+  "aat_term": "hills (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008777",
+  "src": "types-index",
+  "live_count": 24036
+ },
+ "S.AIRP": {
+  "aat_id": 300000681,
+  "aat_term": "airports",
+  "path": "300264550.300008346.300008347.300120583.300120599.300000681",
+  "src": "types-index",
+  "live_count": 23569
+ },
+ "P.PPLA2": {
+  "aat_id": 300387264,
+  "aat_term": "administrative centres",
+  "path": "300264550.300008346.300008347.300008407.300387264",
+  "src": "types-index",
+  "live_count": 23316
+ },
+ "T.PLN": {
+  "aat_id": 300008805,
+  "aat_term": "plains (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008805",
+  "src": "types-index",
+  "live_count": 22619
+ },
+ "S.HSP": {
+  "aat_id": 300006676,
+  "aat_term": "hospitals (buildings for health facility)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384.300006652.300006653.300006676",
+  "src": "types-index",
+  "live_count": 22534
+ },
+ "S.BUSTP": {
+  "aat_id": 300003837,
+  "aat_term": "bus stops",
+  "path": "300264092.300241490.300241583.300241584.300242031.300078072.300135024.300003832.300187775.300003837",
+  "src": "override-B",
+  "live_count": 22172
+ },
+ "H.RSVT": {
+  "aat_id": 300006203,
+  "aat_term": "water tanks",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006203",
+  "src": "types-index",
+  "live_count": 20386
+ },
+ "P.PPLF": {
+  "aat_id": 300404010,
+  "aat_term": "farm villages",
+  "path": "300264550.300008346.300008347.300120583.300387277.300404010",
+  "src": "types-index",
+  "live_count": 20335
+ },
+ "S.EST": {
+  "aat_id": 300387502,
+  "aat_term": "estates (commercial agricultural holding)",
+  "path": "300264550.300000201.300000202.300000203.300125766.300387502",
+  "src": "types-index",
+  "live_count": 18830
+ },
+ "S.RUIN": {
+  "aat_id": 300008057,
+  "aat_term": "ruins",
+  "path": "300264550.300004789.300004790.300004795.300008054.300008057",
+  "src": "types-index",
+  "live_count": 18827
+ },
+ "S.MALL": {
+  "aat_id": 300005270,
+  "aat_term": "shopping malls",
+  "path": "300264550.300000201.300000202.300000203.300132652.300005268.300005270",
+  "src": "types-index",
+  "live_count": 18141
+ },
+ "S.TRIG": {
+  "aat_id": 300387033,
+  "aat_term": "triangulation stations",
+  "path": "300264086.300055126.300056006.300065446.300387743.300387033",
+  "src": "override-A",
+  "live_count": 18067
+ },
+ "H.RSVI": {
+  "aat_id": 300006191,
+  "aat_term": "reservoirs (water distribution structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006191",
+  "src": "types-index",
+  "live_count": 17659
+ },
+ "S.RNCH": {
+  "aat_id": 300000241,
+  "aat_term": "ranches (agricultural complexes)",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000241",
+  "src": "types-index",
+  "live_count": 17357
+ },
+ "T.ISLET": {
+  "aat_id": 300386852,
+  "aat_term": "islets",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300008791.300386852",
+  "src": "types-index",
+  "live_count": 16834
+ },
+ "R.RDJCT": {
+  "aat_id": 300003871,
+  "aat_term": "intersections",
+  "path": "300264092.300241490.300241583.300241584.300242031.300078072.300135024.300003832.300003871",
+  "src": "override-B",
+  "live_count": 16559
+ },
+ "T.SLP": {
+  "aat_id": 300132356,
+  "aat_term": "slopes (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132356",
+  "src": "types-index",
+  "live_count": 16168
+ },
+ "T.BCH": {
+  "aat_id": 300008816,
+  "aat_term": "beaches",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008733.300008816",
+  "src": "types-index",
+  "live_count": 16164
+ },
+ "T.PEN": {
+  "aat_id": 300008804,
+  "aat_term": "peninsulas",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008804",
+  "src": "types-index",
+  "live_count": 15797
+ },
+ "L.RESF": {
+  "aat_id": 300008865,
+  "aat_term": "forest reserves",
+  "path": "300264550.300139081.300008072.300129929.300008178.300008865",
+  "src": "types-index",
+  "live_count": 15334
+ },
+ "A.ADM5": {
+  "aat_id": 300443857,
+  "aat_term": "fifth level subdivisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300443857",
+  "src": "override-A",
+  "live_count": 15221
+ },
+ "R.ST": {
+  "aat_id": 300008247,
+  "aat_term": "streets",
+  "path": "300264550.300139081.300008072.300129929.300122438.300008217.300008219.300008247",
+  "src": "types-index",
+  "live_count": 14729
+ },
+ "T.DPR": {
+  "aat_id": 300386860,
+  "aat_term": "depressions (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386860",
+  "src": "types-index",
+  "live_count": 14512
+ },
+ "L.GRAZ": {
+  "aat_id": 300386990,
+  "aat_term": "grazing areas",
+  "path": "300264550.300008346.300008626.300008932.300132441.300008631.300386990",
+  "src": "types-index",
+  "live_count": 14389
+ },
+ "T.SPUR": {
+  "aat_id": 300387002,
+  "aat_term": "spurs (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387002",
+  "src": "types-index",
+  "live_count": 14230
+ },
+ "S.AIRF": {
+  "aat_id": 300000679,
+  "aat_term": "airfields",
+  "path": "300264550.300139081.300008072.300129929.300122438.300125768.300000679",
+  "src": "types-index",
+  "live_count": 13467
+ },
+ "S.LIBR": {
+  "aat_id": 300006824,
+  "aat_term": "libraries (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300163807.300006824",
+  "src": "types-index",
+  "live_count": 13010
+ },
+ "S.HSPC": {
+  "aat_id": 300006665,
+  "aat_term": "clinics (buildings, medical)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384.300006652.300006653.300006665",
+  "src": "types-index",
+  "live_count": 12626
+ },
+ "R.TRL": {
+  "aat_id": 300000626,
+  "aat_term": "trails (recreation areas)",
+  "path": "300264550.300000201.300000202.300000203.300000510.300000626",
+  "src": "types-index",
+  "live_count": 12493
+ },
+ "H.RPDS": {
+  "aat_id": 300008739,
+  "aat_term": "rapids",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008739",
+  "src": "types-index",
+  "live_count": 11989
+ },
+ "S.MSQE": {
+  "aat_id": 300007544,
+  "aat_term": "mosques (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300120364.300007391.300007544",
+  "src": "types-index",
+  "live_count": 11723
+ },
+ "S.TMB": {
+  "aat_id": 300005926,
+  "aat_term": "tombs",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300122208.300005926",
+  "src": "types-index",
+  "live_count": 11488
+ },
+ "T.CLF": {
+  "aat_id": 300008749,
+  "aat_term": "cliffs (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008749",
+  "src": "types-index",
+  "live_count": 11217
+ },
+ "V.CULT": {
+  "aat_id": 300008631,
+  "aat_term": "agricultural land",
+  "path": "300264550.300008346.300008626.300008932.300132441.300008631",
+  "src": "types-index",
+  "live_count": 11176
+ },
+ "S.MUS": {
+  "aat_id": 300005768,
+  "aat_term": "museums (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005748.300005768",
+  "src": "types-index",
+  "live_count": 11147
+ },
+ "T.HDLD": {
+  "aat_id": 300387499,
+  "aat_term": "headlands",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387499",
+  "src": "types-index",
+  "live_count": 11075
+ },
+ "H.CHN": {
+  "aat_id": 300008713,
+  "aat_term": "channels (water bodies)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713",
+  "src": "types-index",
+  "live_count": 10857
+ },
+ "H.RF": {
+  "aat_id": 300008808,
+  "aat_term": "reefs",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008808",
+  "src": "types-index",
+  "live_count": 10695
+ },
+ "L.RES": {
+  "aat_id": 300403956,
+  "aat_term": "reserves",
+  "path": "300264550.300008346.300008626.300008932.300132441.300403956",
+  "src": "types-index",
+  "live_count": 10213
+ },
+ "S.FRMT": {
+  "aat_id": 300000206,
+  "aat_term": "farms",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206",
+  "src": "types-index",
+  "live_count": 10055
+ },
+ "S.RSTP": {
+  "aat_id": 300007783,
+  "aat_term": "railroad stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300411415.300007783",
+  "src": "types-index",
+  "live_count": 9830
+ },
+ "T.DUNE": {
+  "aat_id": 300008750,
+  "aat_term": "dunes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132331.300008750",
+  "src": "types-index",
+  "live_count": 9812
+ },
+ "H.SHOL": {
+  "aat_id": 300387036,
+  "aat_term": "shoals (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387036",
+  "src": "types-index",
+  "live_count": 9714
+ },
+ "R.RD": {
+  "aat_id": 300008217,
+  "aat_term": "roads",
+  "path": "300264550.300139081.300008072.300129929.300122438.300008217",
+  "src": "types-index",
+  "live_count": 9326
+ },
+ "S.RECG": {
+  "aat_id": 300000586,
+  "aat_term": "golf courses",
+  "path": "300264550.300139081.300008072.300129929.300122433.300000586",
+  "src": "types-index",
+  "live_count": 9232
+ },
+ "S.TMPL": {
+  "aat_id": 300007595,
+  "aat_term": "temples (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300120364.300007391.300007595",
+  "src": "types-index",
+  "live_count": 8925
+ },
+ "T.GAP": {
+  "aat_id": 300386834,
+  "aat_term": "gaps",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386834",
+  "src": "types-index",
+  "live_count": 8732
+ },
+ "H.WTRH": {
+  "aat_id": 300387029,
+  "aat_term": "waterholes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387029",
+  "src": "types-index",
+  "live_count": 8345
+ },
+ "H.GLCR": {
+  "aat_id": 300008835,
+  "aat_term": "glaciers (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008835",
+  "src": "types-index",
+  "live_count": 8291
+ },
+ "H.FLLS": {
+  "aat_id": 300008736,
+  "aat_term": "waterfalls (natural bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008736",
+  "src": "types-index",
+  "live_count": 8041
+ },
+ "H.LKI": {
+  "aat_id": 300387086,
+  "aat_term": "intermittent lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387019.300387086",
+  "src": "types-index",
+  "live_count": 7762
+ },
+ "T.ISLS": {
+  "aat_id": 300008791,
+  "aat_term": "islands (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300008791",
+  "src": "types-index",
+  "live_count": 7742
+ },
+ "S.HUT": {
+  "aat_id": 300004824,
+  "aat_term": "huts (houses)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005433.300122205.300004824",
+  "src": "types-index",
+  "live_count": 7730
+ },
+ "S.ADMF": {
+  "aat_id": 300435537,
+  "aat_term": "headquarters (administrative settlement)",
+  "path": "300264550.300008346.300008347.300008407.300120579.300435537",
+  "src": "types-index",
+  "live_count": 7597
+ },
+ "A.ADM4H": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 7412
+ },
+ "T.MESA": {
+  "aat_id": 300008811,
+  "aat_term": "mesas (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008811",
+  "src": "types-index",
+  "live_count": 7310
+ },
+ "T.RKS": {
+  "aat_id": 300404733,
+  "aat_term": "rocks (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300404733",
+  "src": "types-index",
+  "live_count": 7234
+ },
+ "U.SHSU": {
+  "aat_id": 300387036,
+  "aat_term": "shoals (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387036",
+  "src": "types-index",
+  "live_count": 7196
+ },
+ "H.STRT": {
+  "aat_id": 300266559,
+  "aat_term": "straits",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266559",
+  "src": "types-index",
+  "live_count": 6761
+ },
+ "H.STMC": {
+  "aat_id": 300008699,
+  "aat_term": "streams",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008699",
+  "src": "types-index",
+  "live_count": 6545
+ },
+ "H.LKS": {
+  "aat_id": 300008680,
+  "aat_term": "lakes (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680",
+  "src": "types-index",
+  "live_count": 6297
+ },
+ "S.HSTS": {
+  "aat_id": 300000809,
+  "aat_term": "sites (locations)",
+  "path": "300264550.300000201.300000202.300000203.300000809",
+  "src": "types-index",
+  "live_count": 6279
+ },
+ "H.HBR": {
+  "aat_id": 300008678,
+  "aat_term": "harbors",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008678",
+  "src": "types-index",
+  "live_count": 6211
+ },
+ "H.PNDI": {
+  "aat_id": 300387019,
+  "aat_term": "intermittent bodies of water",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387019",
+  "src": "types-index",
+  "live_count": 6160
+ },
+ "S.RSRT": {
+  "aat_id": 300000547,
+  "aat_term": "resorts",
+  "path": "300264550.300000201.300000202.300000203.300000510.300000547",
+  "src": "types-index",
+  "live_count": 6028
+ },
+ "S.ANS": {
+  "aat_id": 300000810,
+  "aat_term": "archaeological sites",
+  "path": "300264550.300000201.300000202.300000203.300000809.300000810",
+  "src": "types-index",
+  "live_count": 5938
+ },
+ "L.CLG": {
+  "aat_id": 300386890,
+  "aat_term": "clearings (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386890",
+  "src": "types-index",
+  "live_count": 5920
+ },
+ "V.GROVE": {
+  "aat_id": 300404741,
+  "aat_term": "woodland areas",
+  "path": "300264550.300008346.300008626.300008932.300132446.300404741",
+  "src": "types-index",
+  "live_count": 5894
+ },
+ "L.TRB": {
+  "aat_id": 300387323,
+  "aat_term": "tribal areas",
+  "path": "300264550.300008346.300008347.300008502.300387326.300387323",
+  "src": "types-index",
+  "live_count": 5782
+ },
+ "S.CSTL": {
+  "aat_id": 300006891,
+  "aat_term": "castles (fortifications)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006888.300006891",
+  "src": "types-index",
+  "live_count": 5675
+ },
+ "T.BAR": {
+  "aat_id": 300386885,
+  "aat_term": "bars (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386885",
+  "src": "types-index",
+  "live_count": 5616
+ },
+ "L.OILF": {
+  "aat_id": 300000401,
+  "aat_term": "oil fields",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000388.300000401",
+  "src": "types-index",
+  "live_count": 5575
+ },
+ "S.SQR": {
+  "aat_id": 300008304,
+  "aat_term": "squares (open spaces)",
+  "path": "300264550.300139081.300008072.300129930.300008304",
+  "src": "types-index",
+  "live_count": 5069
+ },
+ "S.AIRH": {
+  "aat_id": 300000686,
+  "aat_term": "heliports (airports)",
+  "path": "300264550.300008346.300008347.300120583.300120599.300000681.300000686",
+  "src": "types-index",
+  "live_count": 5003
+ },
+ "S.MFG": {
+  "aat_id": 300006232,
+  "aat_term": "factories (structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300121918.300006231.300006232",
+  "src": "types-index",
+  "live_count": 4878
+ },
+ "H.MOOR": {
+  "aat_id": 300386886,
+  "aat_term": "moors (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386886",
+  "src": "types-index",
+  "live_count": 4829
+ },
+ "H.CHNM": {
+  "aat_id": 300387026,
+  "aat_term": "marine channels",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713.300387026",
+  "src": "types-index",
+  "live_count": 4673
+ },
+ "H.STMX": {
+  "aat_id": 300387032,
+  "aat_term": "sections of watercourses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300387091.300387032",
+  "src": "types-index",
+  "live_count": 4618
+ },
+ "T.CNYN": {
+  "aat_id": 300008763,
+  "aat_term": "canyons",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300008763",
+  "src": "types-index",
+  "live_count": 4541
+ },
+ "S.AIRQ": {
+  "aat_id": 300404093,
+  "aat_term": "abandoned airfields",
+  "path": "300264550.300004789.300004790.300004795.300008054.300386961.300404093",
+  "src": "types-index",
+  "live_count": 4451
+ },
+ "S.FRMQ": {
+  "aat_id": 300008633,
+  "aat_term": "abandoned farms",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206.300008633",
+  "src": "types-index",
+  "live_count": 4436
+ },
+ "H.STMB": {
+  "aat_id": 300387050,
+  "aat_term": "bends (streams)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300387050",
+  "src": "types-index",
+  "live_count": 4404
+ },
+ "H.STMD": {
+  "aat_id": 300387055,
+  "aat_term": "distributaries (streams)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300387055",
+  "src": "types-index",
+  "live_count": 4367
+ },
+ "S.CTRR": {
+  "aat_id": 300387272,
+  "aat_term": "religious centers",
+  "path": "300264550.300008346.300008347.300008407.300387272",
+  "src": "types-index",
+  "live_count": 4352
+ },
+ "S.RSD": {
+  "aat_id": 300000690,
+  "aat_term": "railroad yards",
+  "path": "300264550.300000201.300000202.300000203.300000677.300000690",
+  "src": "types-index",
+  "live_count": 4299
+ },
+ "L.INDS": {
+  "aat_id": 300000739,
+  "aat_term": "industrial districts",
+  "path": "300264550.300000201.300000705.300000706.300000724.300000739",
+  "src": "types-index",
+  "live_count": 4180
+ },
+ "H.DTCH": {
+  "aat_id": 300006178,
+  "aat_term": "ditches",
+  "path": "300264550.300004789.300004790.300004795.300007999.300008018.300008020.300008021.300006178",
+  "src": "types-index",
+  "live_count": 4136
+ },
+ "S.MNMT": {
+  "aat_id": 300006958,
+  "aat_term": "monuments",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006958",
+  "src": "types-index",
+  "live_count": 4119
+ },
+ "S.CAVE": {
+  "aat_id": 300008746,
+  "aat_term": "caves",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008746",
+  "src": "types-index",
+  "live_count": 4047
+ },
+ "H.LGN": {
+  "aat_id": 300008679,
+  "aat_term": "lagoons (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008679",
+  "src": "types-index",
+  "live_count": 4036
+ },
+ "H.OVF": {
+  "aat_id": 300266059,
+  "aat_term": "bodies of water (natural)",
+  "path": "300264550.300008346.300008626.300132294.300266059",
+  "src": "types-index",
+  "live_count": 4001
+ },
+ "S.PS": {
+  "aat_id": 300000414,
+  "aat_term": "power plants (complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000414",
+  "src": "types-index",
+  "live_count": 3897
+ },
+ "S.LTHSE": {
+  "aat_id": 300007741,
+  "aat_term": "lighthouses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300007759.300007741",
+  "src": "types-index",
+  "live_count": 3885
+ },
+ "A.ADM1": {
+  "aat_id": 300387064,
+  "aat_term": "first level subdivisions (political entities)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300387064",
+  "src": "override-A",
+  "live_count": 3865
+ },
+ "S.FT": {
+  "aat_id": 300006909,
+  "aat_term": "forts",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006888.300006909",
+  "src": "types-index",
+  "live_count": 3795
+ },
+ "T.GRGE": {
+  "aat_id": 300008767,
+  "aat_term": "gorges (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300008767",
+  "src": "types-index",
+  "live_count": 3711
+ },
+ "H.POOL": {
+  "aat_id": 300008692,
+  "aat_term": "pools (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008692",
+  "src": "types-index",
+  "live_count": 3668
+ },
+ "L.PRT": {
+  "aat_id": 300120599,
+  "aat_term": "ports (settlements)",
+  "path": "300264550.300008346.300008347.300120583.300120599",
+  "src": "types-index",
+  "live_count": 3643
+ },
+ "S.SCHC": {
+  "aat_id": 300006610,
+  "aat_term": "colleges (building complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000330.300006610",
+  "src": "types-index",
+  "live_count": 3633
+ },
+ "S.HSEC": {
+  "aat_id": 300005567,
+  "aat_term": "country houses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005433.300005560.300005564.300169324.300005567",
+  "src": "types-index",
+  "live_count": 3627
+ },
+ "V.MDW": {
+  "aat_id": 300008876,
+  "aat_term": "meadows",
+  "path": "300264092.300264550.300008346.300008626.300132294.300266061.300132439.300008874.300008876",
+  "src": "override-B",
+  "live_count": 3597
+ },
+ "A.ADM3H": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 3544
+ },
+ "P.PPLA": {
+  "aat_id": 300387264,
+  "aat_term": "administrative centres",
+  "path": "300264550.300008346.300008347.300008407.300387264",
+  "src": "types-index",
+  "live_count": 3462
+ },
+ "S.LDNG": {
+  "aat_id": 300007928,
+  "aat_term": "landings (marine structures)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007913.300007926.300007928",
+  "src": "types-index",
+  "live_count": 3382
+ },
+ "S.STDM": {
+  "aat_id": 300007271,
+  "aat_term": "stadiums",
+  "path": "300264550.300004789.300004790.300004795.300004894.300122263.300007193.300007250.300007254.300007271",
+  "src": "types-index",
+  "live_count": 3325
+ },
+ "V.VIN": {
+  "aat_id": 300000248,
+  "aat_term": "vineyards",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206.300000213.300000248",
+  "src": "types-index",
+  "live_count": 3244
+ },
+ "T.UPLD": {
+  "aat_id": 300386856,
+  "aat_term": "uplands",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386856",
+  "src": "types-index",
+  "live_count": 3241
+ },
+ "S.INSM": {
+  "aat_id": 300164060,
+  "aat_term": "military installations",
+  "path": "300264550.300000201.300000202.300000203.300164060",
+  "src": "types-index",
+  "live_count": 3207
+ },
+ "H.CRKT": {
+  "aat_id": 300387084,
+  "aat_term": "tidal watercourses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300387091.300387084",
+  "src": "types-index",
+  "live_count": 3185
+ },
+ "P.PPLW": {
+  "aat_id": 300008542,
+  "aat_term": "ruined settlements",
+  "path": "300264550.300008346.300008347.300008488.300008542",
+  "src": "types-index",
+  "live_count": 3121
+ },
+ "S.SWT": {
+  "aat_id": 300006218,
+  "aat_term": "sewage treatment plants",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006225.300006218",
+  "src": "types-index",
+  "live_count": 3042
+ },
+ "L.RESV": {
+  "aat_id": 300387326,
+  "aat_term": "native peoples reservations",
+  "path": "300264550.300008346.300008347.300008502.300387326",
+  "src": "types-index",
+  "live_count": 3034
+ },
+ "S.MSSN": {
+  "aat_id": 300008486,
+  "aat_term": "missions (settlements)",
+  "path": "300264550.300008346.300008347.300008407.300120579.300008486",
+  "src": "types-index",
+  "live_count": 3031
+ },
+ "L.RESN": {
+  "aat_id": 300008178,
+  "aat_term": "nature reserves",
+  "path": "300264550.300139081.300008072.300129929.300008178",
+  "src": "types-index",
+  "live_count": 3016
+ },
+ "S.BLDA": {
+  "aat_id": 300005707,
+  "aat_term": "apartment houses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005703.300005707",
+  "src": "types-index",
+  "live_count": 2918
+ },
+ "H.BOG": {
+  "aat_id": 300008901,
+  "aat_term": "bogs",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300008901",
+  "src": "types-index",
+  "live_count": 2886
+ },
+ "S.CRRL": {
+  "aat_id": 300004983,
+  "aat_term": "corrals (animal housing)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300004895.300004963.300004983",
+  "src": "types-index",
+  "live_count": 2853
+ },
+ "S.FCL": {
+  "aat_id": 300132384,
+  "aat_term": "institutional buildings",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384",
+  "src": "types-index",
+  "live_count": 2850
+ },
+ "S.MKT": {
+  "aat_id": 300005238,
+  "aat_term": "markets (structures or spaces)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005147.300005230.300005238",
+  "src": "types-index",
+  "live_count": 2832
+ },
+ "H.WTLD": {
+  "aat_id": 300008899,
+  "aat_term": "wetlands",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899",
+  "src": "types-index",
+  "live_count": 2751
+ },
+ "T.MND": {
+  "aat_id": 300008024,
+  "aat_term": "mounds",
+  "path": "300264550.300004789.300004790.300004795.300007999.300008018.300008020.300008024",
+  "src": "types-index",
+  "live_count": 2671
+ },
+ "L.RGN": {
+  "aat_id": 300387346,
+  "aat_term": "general regions",
+  "path": "300264550.300000201.300000705.300000758.300387346",
+  "src": "types-index",
+  "live_count": 2581
+ },
+ "S.PP": {
+  "aat_id": 300404105,
+  "aat_term": "police posts",
+  "path": "300264550.300004789.300004790.300004795.300004894.300008059.300111916.300006043.300006049.300404105",
+  "src": "types-index",
+  "live_count": 2549
+ },
+ "S.GDN": {
+  "aat_id": 300008090,
+  "aat_term": "gardens (open spaces)",
+  "path": "300264550.300139081.300008072.300129930.300008090",
+  "src": "types-index",
+  "live_count": 2546
+ },
+ "H.LKO": {
+  "aat_id": 300008682,
+  "aat_term": "oxbow lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680.300008682",
+  "src": "types-index",
+  "live_count": 2370
+ },
+ "T.PAN": {
+  "aat_id": 300386883,
+  "aat_term": "pans (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386860.300386883",
+  "src": "types-index",
+  "live_count": 2336
+ },
+ "H.STMM": {
+  "aat_id": 300387057,
+  "aat_term": "river mouths",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387057",
+  "src": "types-index",
+  "live_count": 2210
+ },
+ "H.LKX": {
+  "aat_id": 300008680,
+  "aat_term": "lakes (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680",
+  "src": "types-index",
+  "live_count": 2169
+ },
+ "S.REST": {
+  "aat_id": 300005182,
+  "aat_term": "restaurants",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005147.300122175.300005182",
+  "src": "types-index",
+  "live_count": 2139
+ },
+ "S.STNF": {
+  "aat_id": 300387503,
+  "aat_term": "forest stations",
+  "path": "300264550.300004789.300004790.300004795.300007999.300387503",
+  "src": "types-index",
+  "live_count": 2128
+ },
+ "V.SCRB": {
+  "aat_id": 300386891,
+  "aat_term": "scrublands",
+  "path": "300264092.300264550.300008346.300008626.300132294.300266061.300132439.300386891",
+  "src": "override-B",
+  "live_count": 2124
+ },
+ "S.PAL": {
+  "aat_id": 300005734,
+  "aat_term": "palaces (official residences)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005433.300005615.300005630.300005734",
+  "src": "types-index",
+  "live_count": 2104
+ },
+ "S.MLWND": {
+  "aat_id": 300006273,
+  "aat_term": "windmills",
+  "path": "300264550.300004789.300004790.300004795.300004894.300264626.300006273",
+  "src": "types-index",
+  "live_count": 2087
+ },
+ "H.BNK": {
+  "aat_id": 300386970,
+  "aat_term": "banks (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386970",
+  "src": "types-index",
+  "live_count": 2083
+ },
+ "S.RSTNQ": {
+  "aat_id": 300007783,
+  "aat_term": "railroad stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300411415.300007783",
+  "src": "types-index",
+  "live_count": 2076
+ },
+ "T.SCRP": {
+  "aat_id": 300132353,
+  "aat_term": "escarpments (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132353",
+  "src": "types-index",
+  "live_count": 2024
+ },
+ "T.PLDR": {
+  "aat_id": 300006163,
+  "aat_term": "polders",
+  "path": "300264550.300008346.300008626.300008932.300132454.300006163",
+  "src": "types-index",
+  "live_count": 1980
+ },
+ "H.FJD": {
+  "aat_id": 300008676,
+  "aat_term": "fiords",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008676",
+  "src": "types-index",
+  "live_count": 1972
+ },
+ "V.OCH": {
+  "aat_id": 300008890,
+  "aat_term": "orchards",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206.300000213.300008890",
+  "src": "types-index",
+  "live_count": 1949
+ },
+ "H.SBKH": {
+  "aat_id": 300386999,
+  "aat_term": "sabkhas",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132350.300132351.300386999",
+  "src": "types-index",
+  "live_count": 1947
+ },
+ "T.SHOR": {
+  "aat_id": 300008733,
+  "aat_term": "shores (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008733",
+  "src": "types-index",
+  "live_count": 1933
+ },
+ "H.BGHT": {
+  "aat_id": 300266557,
+  "aat_term": "bights",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266557",
+  "src": "types-index",
+  "live_count": 1929
+ },
+ "S.GRVE": {
+  "aat_id": 300005907,
+  "aat_term": "graves",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300122208.300005907",
+  "src": "types-index",
+  "live_count": 1920
+ },
+ "S.MTRO": {
+  "aat_id": 300007783,
+  "aat_term": "railroad stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300411415.300007783",
+  "src": "types-index",
+  "live_count": 1898
+ },
+ "S.BCN": {
+  "aat_id": 300007741,
+  "aat_term": "lighthouses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300007759.300007741",
+  "src": "types-index",
+  "live_count": 1894
+ },
+ "V.HTH": {
+  "aat_id": 300386887,
+  "aat_term": "heaths (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386887",
+  "src": "types-index",
+  "live_count": 1893
+ },
+ "H.LKN": {
+  "aat_id": 300266556,
+  "aat_term": "salt lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266556",
+  "src": "types-index",
+  "live_count": 1862
+ },
+ "S.BANK": {
+  "aat_id": 300005214,
+  "aat_term": "banks (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005147.300005213.300005214",
+  "src": "types-index",
+  "live_count": 1836
+ },
+ "T.FORD": {
+  "aat_id": 300387042,
+  "aat_term": "fords",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387042",
+  "src": "types-index",
+  "live_count": 1797
+ },
+ "S.MAR": {
+  "aat_id": 300120824,
+  "aat_term": "marinas (water transportation complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000677.300120802.300120824",
+  "src": "types-index",
+  "live_count": 1789
+ },
+ "S.ESTX": {
+  "aat_id": 300387502,
+  "aat_term": "estates (commercial agricultural holding)",
+  "path": "300264550.300000201.300000202.300000203.300125766.300387502",
+  "src": "types-index",
+  "live_count": 1751
+ },
+ "L.AGRC": {
+  "aat_id": 300008420,
+  "aat_term": "agricultural settlements",
+  "path": "300264550.300008346.300008347.300120583.300387277.300008420",
+  "src": "types-index",
+  "live_count": 1738
+ },
+ "S.MNQR": {
+  "aat_id": 300000402,
+  "aat_term": "quarries (extracting complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000388.300000402",
+  "src": "types-index",
+  "live_count": 1713
+ },
+ "P.PPLH": {
+  "aat_id": 300443856,
+  "aat_term": "former inhabited places",
+  "path": "300264550.300008346.300008347.300008488.300443856",
+  "src": "types-index",
+  "live_count": 1661
+ },
+ "S.STNM": {
+  "aat_id": 300007677,
+  "aat_term": "meteorological stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120662.300007659.300007680.300007676.300007677",
+  "src": "types-index",
+  "live_count": 1644
+ },
+ "T.PLAT": {
+  "aat_id": 300132339,
+  "aat_term": "plateaus (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132339",
+  "src": "types-index",
+  "live_count": 1634
+ },
+ "U.SMU": {
+  "aat_id": 300386899,
+  "aat_term": "seamounts",
+  "path": "300264550.300008346.300008626.300132294.300387581.300386899",
+  "src": "types-index",
+  "live_count": 1619
+ },
+ "R.TNL": {
+  "aat_id": 300007899,
+  "aat_term": "tunnels",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007835.300007899",
+  "src": "types-index",
+  "live_count": 1592
+ },
+ "T.SAND": {
+  "aat_id": 300386870,
+  "aat_term": "sand areas",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386870",
+  "src": "types-index",
+  "live_count": 1588
+ },
+ "S.ATHF": {
+  "aat_id": 300170875,
+  "aat_term": "athletic fields",
+  "path": "300264550.300139081.300008072.300129929.300122433.300170875",
+  "src": "types-index",
+  "live_count": 1553
+ },
+ "H.ESTY": {
+  "aat_id": 300266571,
+  "aat_term": "estuaries",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387626.300387630.300266571",
+  "src": "types-index",
+  "live_count": 1533
+ },
+ "S.UNIV": {
+  "aat_id": 300006617,
+  "aat_term": "universities (building complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000330.300006617",
+  "src": "types-index",
+  "live_count": 1530
+ },
+ "S.THTR": {
+  "aat_id": 300007117,
+  "aat_term": "theaters (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300121919.300132484.300007117",
+  "src": "types-index",
+  "live_count": 1510
+ },
+ "L.DEVH": {
+  "aat_id": 300000498,
+  "aat_term": "housing developments",
+  "path": "300264550.300000201.300000202.300000203.300259362.300259365.300000498",
+  "src": "types-index",
+  "live_count": 1493
+ },
+ "S.CTRCM": {
+  "aat_id": 300005120,
+  "aat_term": "community centers",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005102.300005120",
+  "src": "types-index",
+  "live_count": 1491
+ },
+ "V.GRSLD": {
+  "aat_id": 300008874,
+  "aat_term": "grasslands",
+  "path": "300264092.300264550.300008346.300008626.300132294.300266061.300132439.300008874",
+  "src": "override-B",
+  "live_count": 1478
+ },
+ "S.ML": {
+  "aat_id": 300264626,
+  "aat_term": "mills (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300264626",
+  "src": "types-index",
+  "live_count": 1468
+ },
+ "A.ADM2H": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 1437
+ },
+ "H.STMA": {
+  "aat_id": 300266560,
+  "aat_term": "anabranches",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008699.300266560",
+  "src": "types-index",
+  "live_count": 1434
+ },
+ "S.RHSE": {
+  "aat_id": 300404109,
+  "aat_term": "resthouses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300164125.300404109",
+  "src": "types-index",
+  "live_count": 1375
+ },
+ "S.MNQ": {
+  "aat_id": 300000390,
+  "aat_term": "mines (extracting complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000388.300000390",
+  "src": "types-index",
+  "live_count": 1306
+ },
+ "H.CNLSB": {
+  "aat_id": 300404095,
+  "aat_term": "underground irrigation canals",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300404095",
+  "src": "types-index",
+  "live_count": 1288
+ },
+ "T.ISLX": {
+  "aat_id": 300008791,
+  "aat_term": "islands (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300008791",
+  "src": "types-index",
+  "live_count": 1278
+ },
+ "T.NTK": {
+  "aat_id": 300386858,
+  "aat_term": "nunataks",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008832.300386858",
+  "src": "types-index",
+  "live_count": 1221
+ },
+ "H.WTLDI": {
+  "aat_id": 300387011,
+  "aat_term": "intermittent wetlands",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300387011",
+  "src": "types-index",
+  "live_count": 1179
+ },
+ "T.SDL": {
+  "aat_id": 300386884,
+  "aat_term": "saddles (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386884",
+  "src": "types-index",
+  "live_count": 1178
+ },
+ "S.WHRF": {
+  "aat_id": 300120786,
+  "aat_term": "wharves",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007913.300007926.300007928.300120786",
+  "src": "types-index",
+  "live_count": 1146
+ },
+ "H.SD": {
+  "aat_id": 300266558,
+  "aat_term": "sounds (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266558",
+  "src": "types-index",
+  "live_count": 1146
+ },
+ "L.PEAT": {
+  "aat_id": 300443614,
+  "aat_term": "peat cutting areas",
+  "path": "300264550.300008346.300008626.300008932.300132441.300008631.300443614",
+  "src": "types-index",
+  "live_count": 1109
+ },
+ "S.RDCR": {
+  "aat_id": 300008217,
+  "aat_term": "roads",
+  "path": "300264550.300139081.300008072.300129929.300122438.300008217",
+  "src": "types-index",
+  "live_count": 1092
+ },
+ "S.CMPQ": {
+  "aat_id": 300386972,
+  "aat_term": "abandoned dwellings",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300005433.300005615.300386972",
+  "src": "types-index",
+  "live_count": 1092
+ },
+ "S.BP": {
+  "aat_id": 300420986,
+  "aat_term": "boundary markers",
+  "path": "300264550.300139081.300078073.300435631.300420986",
+  "src": "types-index",
+  "live_count": 1090
+ },
+ "T.TRGD": {
+  "aat_id": 300008750,
+  "aat_term": "dunes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132331.300008750",
+  "src": "types-index",
+  "live_count": 1087
+ },
+ "H.ANCH": {
+  "aat_id": 300386968,
+  "aat_term": "anchorages",
+  "path": "300264550.300008346.300008626.300132294.300266059.300386968",
+  "src": "types-index",
+  "live_count": 1079
+ },
+ "S.RET": {
+  "aat_id": 300005283,
+  "aat_term": "stores (built works)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300005147.300005230.300005283",
+  "src": "types-index",
+  "live_count": 1076
+ },
+ "T.PROM": {
+  "aat_id": 300008853,
+  "aat_term": "promontories",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008853",
+  "src": "types-index",
+  "live_count": 1058
+ },
+ "T.ISLT": {
+  "aat_id": 300386881,
+  "aat_term": "land-tied islands",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300008791.300386881",
+  "src": "types-index",
+  "live_count": 1048
+ },
+ "L.RGNE": {
+  "aat_id": 300387346,
+  "aat_term": "general regions",
+  "path": "300264550.300000201.300000705.300000758.300387346",
+  "src": "types-index",
+  "live_count": 1041
+ },
+ "T.SBED": {
+  "aat_id": 300387043,
+  "aat_term": "stream channels",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713.300387043",
+  "src": "types-index",
+  "live_count": 1038
+ },
+ "S.PSTP": {
+  "aat_id": 300404108,
+  "aat_term": "patrol posts",
+  "path": "300264550.300004789.300004790.300004795.300007999.300404108",
+  "src": "types-index",
+  "live_count": 1017
+ },
+ "T.LEV": {
+  "aat_id": 300006156,
+  "aat_term": "levees",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006161.300006156",
+  "src": "types-index",
+  "live_count": 1011
+ },
+ "S.ESTR": {
+  "aat_id": 300000240,
+  "aat_term": "plantations",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000240",
+  "src": "types-index",
+  "live_count": 1007
+ },
+ "S.PIER": {
+  "aat_id": 300120779,
+  "aat_term": "piers (marine landings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007913.300007926.300007928.300120779",
+  "src": "types-index",
+  "live_count": 927
+ },
+ "R.RR": {
+  "aat_id": 300008591,
+  "aat_term": "railroads (infrastructure)",
+  "path": "300264092.300241489.300008550.300242038.300155846.300008556.300008591",
+  "src": "override-B",
+  "live_count": 911
+ },
+ "S.PSTB": {
+  "aat_id": 300193871,
+  "aat_term": "border inspection stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300007800.300193871",
+  "src": "types-index",
+  "live_count": 900
+ },
+ "S.ARCH": {
+  "aat_id": 300386837,
+  "aat_term": "natural arches",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386837",
+  "src": "types-index",
+  "live_count": 881
+ },
+ "S.SHSE": {
+  "aat_id": 300265138,
+  "aat_term": "storehouses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300007700.300265138",
+  "src": "types-index",
+  "live_count": 852
+ },
+ "S.BLDO": {
+  "aat_id": 300007043,
+  "aat_term": "office buildings",
+  "path": "300264550.300004789.300004790.300004795.300004894.300007043",
+  "src": "types-index",
+  "live_count": 836
+ },
+ "T.VLC": {
+  "aat_id": 300132325,
+  "aat_term": "volcanoes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132325",
+  "src": "types-index",
+  "live_count": 793
+ },
+ "L.SALT": {
+  "aat_id": 300386871,
+  "aat_term": "salt areas",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386871",
+  "src": "types-index",
+  "live_count": 786
+ },
+ "H.LKNI": {
+  "aat_id": 300387086,
+  "aat_term": "intermittent lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387019.300387086",
+  "src": "types-index",
+  "live_count": 786
+ },
+ "S.RECR": {
+  "aat_id": 300000593,
+  "aat_term": "racetracks (complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000510.300000560.300000593",
+  "src": "types-index",
+  "live_count": 778
+ },
+ "S.OBPT": {
+  "aat_id": 300404103,
+  "aat_term": "observation points",
+  "path": "300264550.300008346.300008626.300132294.300266060.300404103",
+  "src": "types-index",
+  "live_count": 776
+ },
+ "T.BNCH": {
+  "aat_id": 300386861,
+  "aat_term": "benches (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386861",
+  "src": "types-index",
+  "live_count": 724
+ },
+ "U.CNYU": {
+  "aat_id": 300008763,
+  "aat_term": "canyons",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300008763",
+  "src": "types-index",
+  "live_count": 713
+ },
+ "H.WLLQ": {
+  "aat_id": 300006207,
+  "aat_term": "wells (structures)",
+  "path": "300264550.300004789.300004790.300004795.300007999.300008018.300008020.300006207",
+  "src": "types-index",
+  "live_count": 705
+ },
+ "H.FLTT": {
+  "aat_id": 300132351,
+  "aat_term": "salt flats",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132350.300132351",
+  "src": "types-index",
+  "live_count": 696
+ },
+ "L.RESW": {
+  "aat_id": 300008181,
+  "aat_term": "wildlife refuges",
+  "path": "300264550.300139081.300008072.300129929.300008178.300008181",
+  "src": "types-index",
+  "live_count": 687
+ },
+ "A.ADM1H": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 677
+ },
+ "S.SCHT": {
+  "aat_id": 300448933,
+  "aat_term": "professional schools",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384.300444406.300006495.300006525.300448933",
+  "src": "types-index",
+  "live_count": 677
+ },
+ "L.AMUS": {
+  "aat_id": 300000512,
+  "aat_term": "amusement parks",
+  "path": "300264550.300000201.300000202.300000203.300000510.300000512",
+  "src": "types-index",
+  "live_count": 669
+ },
+ "S.AIRB": {
+  "aat_id": 300000456,
+  "aat_term": "air bases",
+  "path": "300264550.300000201.300000202.300000203.300164060.300000455.300000456",
+  "src": "types-index",
+  "live_count": 654
+ },
+ "U.RFU": {
+  "aat_id": 300008808,
+  "aat_term": "reefs",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008808",
+  "src": "types-index",
+  "live_count": 642
+ },
+ "U.BSNU": {
+  "aat_id": 300386845,
+  "aat_term": "basins (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386845",
+  "src": "types-index",
+  "live_count": 642
+ },
+ "S.STBL": {
+  "aat_id": 300005015,
+  "aat_term": "stables (animal housing)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300004895.300004963.300005015",
+  "src": "types-index",
+  "live_count": 639
+ },
+ "S.PMPW": {
+  "aat_id": 300006187,
+  "aat_term": "pumping stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006187",
+  "src": "types-index",
+  "live_count": 638
+ },
+ "S.AGRF": {
+  "aat_id": 300125766,
+  "aat_term": "agricultural complexes",
+  "path": "300264550.300000201.300000202.300000203.300125766",
+  "src": "types-index",
+  "live_count": 633
+ },
+ "H.LBED": {
+  "aat_id": 300387087,
+  "aat_term": "dry lakes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387087",
+  "src": "types-index",
+  "live_count": 630
+ },
+ "T.BLOW": {
+  "aat_id": 300386841,
+  "aat_term": "blowouts",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386841",
+  "src": "types-index",
+  "live_count": 626
+ },
+ "L.RESA": {
+  "aat_id": 300403956,
+  "aat_term": "reserves",
+  "path": "300264550.300008346.300008626.300008932.300132441.300403956",
+  "src": "types-index",
+  "live_count": 625
+ },
+ "S.PSH": {
+  "aat_id": 300000422,
+  "aat_term": "hydroelectric power plants",
+  "path": "300264550.300000201.300000202.300000203.300000385.300000414.300000422",
+  "src": "types-index",
+  "live_count": 624
+ },
+ "R.PTGE": {
+  "aat_id": 300386981,
+  "aat_term": "portages (routes)",
+  "path": "300264550.300139081.300008072.300129929.300122438.300265365.300386981",
+  "src": "types-index",
+  "live_count": 623
+ },
+ "S.BRKS": {
+  "aat_id": 300005665,
+  "aat_term": "barracks",
+  "path": "300264550.300004789.300004790.300004795.300004894.300257729.300005425.300129542.300005665",
+  "src": "types-index",
+  "live_count": 618
+ },
+ "T.ISTH": {
+  "aat_id": 300008794,
+  "aat_term": "isthmuses",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008794",
+  "src": "types-index",
+  "live_count": 618
+ },
+ "H.DCK": {
+  "aat_id": 300120801,
+  "aat_term": "docks (waterfront spaces)",
+  "path": "300264550.300139081.300008072.300008337.300120789.300120792.300120801",
+  "src": "types-index",
+  "live_count": 613
+ },
+ "H.CHNL": {
+  "aat_id": 300387028,
+  "aat_term": "lake channels",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713.300387028",
+  "src": "types-index",
+  "live_count": 605
+ },
+ "L.CTRB": {
+  "aat_id": 300000725,
+  "aat_term": "business districts",
+  "path": "300264550.300000201.300000705.300000706.300000724.300000725",
+  "src": "types-index",
+  "live_count": 599
+ },
+ "R.TNLRD": {
+  "aat_id": 300007899,
+  "aat_term": "tunnels",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007835.300007899",
+  "src": "types-index",
+  "live_count": 596
+ },
+ "U.BNKU": {
+  "aat_id": 300386970,
+  "aat_term": "banks (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386970",
+  "src": "types-index",
+  "live_count": 594
+ },
+ "S.DIP": {
+  "aat_id": 300107996,
+  "aat_term": "diplomatic buildings",
+  "path": "300264550.300004789.300004790.300004795.300004894.300008059.300111916.300107996",
+  "src": "types-index",
+  "live_count": 588
+ },
+ "S.PGDA": {
+  "aat_id": 300004829,
+  "aat_term": "pagodas (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300120364.300007391.300004829",
+  "src": "types-index",
+  "live_count": 583
+ },
+ "T.KRST": {
+  "aat_id": 300387344,
+  "aat_term": "karst areas",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387344",
+  "src": "types-index",
+  "live_count": 583
+ },
+ "S.BUSTN": {
+  "aat_id": 300007805,
+  "aat_term": "bus stations",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007736.300007800.300007805",
+  "src": "types-index",
+  "live_count": 582
+ },
+ "S.COMC": {
+  "aat_id": 300404097,
+  "aat_term": "communication centers (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300443970.300404097",
+  "src": "types-index",
+  "live_count": 582
+ },
+ "H.WTRC": {
+  "aat_id": 300387091,
+  "aat_term": "watercourses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300387091",
+  "src": "types-index",
+  "live_count": 580
+ },
+ "T.CRTR": {
+  "aat_id": 300386991,
+  "aat_term": "craters (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386991",
+  "src": "types-index",
+  "live_count": 574
+ },
+ "T.BUTE": {
+  "aat_id": 300008744,
+  "aat_term": "buttes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008744",
+  "src": "types-index",
+  "live_count": 571
+ },
+ "H.MRSHN": {
+  "aat_id": 300387003,
+  "aat_term": "salt marshes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300008903.300387003",
+  "src": "types-index",
+  "live_count": 563
+ },
+ "H.CNLD": {
+  "aat_id": 300164058,
+  "aat_term": "drainage structures",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300164058",
+  "src": "types-index",
+  "live_count": 560
+ },
+ "S.ITTR": {
+  "aat_id": 300007675,
+  "aat_term": "research institutes (buildings)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120662.300007659.300007675",
+  "src": "types-index",
+  "live_count": 558
+ },
+ "S.CTRM": {
+  "aat_id": 300006726,
+  "aat_term": "medical centers",
+  "path": "300264550.300004789.300004790.300004795.300004894.300132384.300006652.300006653.300006726",
+  "src": "types-index",
+  "live_count": 549
+ },
+ "S.LNDF": {
+  "aat_id": 300000830,
+  "aat_term": "landfills",
+  "path": "300264550.300139081.300008072.300129929.300000824.300000830",
+  "src": "types-index",
+  "live_count": 543
+ },
+ "H.FLTM": {
+  "aat_id": 300132350,
+  "aat_term": "flats (landforms)",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132350",
+  "src": "types-index",
+  "live_count": 535
+ },
+ "S.MLSW": {
+  "aat_id": 300006306,
+  "aat_term": "sawmills (factories)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300121918.300006231.300006232.300006238.300164121.300006306",
+  "src": "types-index",
+  "live_count": 526
+ },
+ "U.LDGU": {
+  "aat_id": 300386918,
+  "aat_term": "undersea ledges",
+  "path": "300264550.300008346.300008626.300132294.300387581.300386918",
+  "src": "types-index",
+  "live_count": 519
+ },
+ "T.SINK": {
+  "aat_id": 300343547,
+  "aat_term": "sinkholes",
+  "path": "300264550.300008346.300008626.300132294.300266060.300343547",
+  "src": "types-index",
+  "live_count": 518
+ },
+ "S.FY": {
+  "aat_id": 300404009,
+  "aat_term": "ferry terminals",
+  "path": "300264550.300000201.300000202.300000203.300000677.300120802.300007752.300404009",
+  "src": "types-index",
+  "live_count": 517
+ },
+ "S.CARN": {
+  "aat_id": 300006960,
+  "aat_term": "cairns",
+  "path": "300264550.300004789.300004790.300004795.300004894.300263489.300122208.300005903.300006960",
+  "src": "types-index",
+  "live_count": 510
+ },
+ "T.ERG": {
+  "aat_id": 300387015,
+  "aat_term": "sandy deserts",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008916.300387015",
+  "src": "types-index",
+  "live_count": 501
+ },
+ "S.GATE": {
+  "aat_id": 300002916,
+  "aat_term": "gates (barriers)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300129523.300002916",
+  "src": "types-index",
+  "live_count": 499
+ },
+ "S.ZOO": {
+  "aat_id": 300000348,
+  "aat_term": "zoos (built complexes)",
+  "path": "300264550.300000201.300000202.300000203.300000348",
+  "src": "types-index",
+  "live_count": 488
+ },
+ "S.STNB": {
+  "aat_id": 300387031,
+  "aat_term": "scientific research bases (facilities)",
+  "path": "300264550.300000201.300000202.300000203.300387027.300387031",
+  "src": "types-index",
+  "live_count": 487
+ },
+ "T.LAVA": {
+  "aat_id": 300386992,
+  "aat_term": "volcanic landforms",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386992",
+  "src": "types-index",
+  "live_count": 485
+ },
+ "S.GHSE": {
+  "aat_id": 300007179,
+  "aat_term": "lodging houses",
+  "path": "300264550.300004789.300004790.300004795.300004894.300164125.300428334.300007179",
+  "src": "types-index",
+  "live_count": 472
+ },
+ "S.ESTO": {
+  "aat_id": 300000240,
+  "aat_term": "plantations",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000240",
+  "src": "types-index",
+  "live_count": 463
+ },
+ "S.TNKD": {
+  "aat_id": 300265626,
+  "aat_term": "cattle housing",
+  "path": "300264550.300004789.300004790.300004795.300004894.300004895.300004963.300265626",
+  "src": "types-index",
+  "live_count": 461
+ },
+ "S.ESTT": {
+  "aat_id": 300000240,
+  "aat_term": "plantations",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000240",
+  "src": "types-index",
+  "live_count": 457
+ },
+ "H.RDST": {
+  "aat_id": 300443611,
+  "aat_term": "roadsteads",
+  "path": "300264550.300008346.300008626.300132294.300266059.300386968.300443611",
+  "src": "types-index",
+  "live_count": 446
+ },
+ "U.RDGU": {
+  "aat_id": 300387581,
+  "aat_term": "undersea landforms",
+  "path": "300264550.300008346.300008626.300132294.300387581",
+  "src": "file-curated",
+  "live_count": 437
+ },
+ "S.PRN": {
+  "aat_id": 300006460,
+  "aat_term": "prisons (buildings)",
+  "path": "300264550.300000201.300000202.300000203.300122216.300006448.300006460",
+  "src": "override-B",
+  "live_count": 436
+ },
+ "L.OAS": {
+  "aat_id": 300008686,
+  "aat_term": "oases (landscapes)",
+  "path": "300264550.300008346.300008626.300008932.300132446.300008686",
+  "src": "types-index",
+  "live_count": 418
+ },
+ "H.GULF": {
+  "aat_id": 300132315,
+  "aat_term": "gulfs (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132315",
+  "src": "types-index",
+  "live_count": 395
+ },
+ "H.STMH": {
+  "aat_id": 300387035,
+  "aat_term": "headwaters",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387035",
+  "src": "file-es_exact",
+  "live_count": 363
+ },
+ "H.SPNT": {
+  "aat_id": 300312197,
+  "aat_term": "hot springs",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008697.300312197",
+  "src": "types-index",
+  "live_count": 354
+ },
+ "T.DSRT": {
+  "aat_id": 300008916,
+  "aat_term": "deserts",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008916",
+  "src": "file-curated",
+  "live_count": 346
+ },
+ "P.PPLS": {
+  "aat_id": 300008347,
+  "aat_term": "inhabited places",
+  "path": "300264550.300008346.300008347",
+  "src": "types-index",
+  "live_count": 342
+ },
+ "H.FISH": {
+  "aat_id": 300387593,
+  "aat_term": "fishing areas (hydrographic features)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387593",
+  "src": "types-index",
+  "live_count": 327
+ },
+ "S.FRMS": {
+  "aat_id": 300000206,
+  "aat_term": "farms",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206",
+  "src": "file-es_exact",
+  "live_count": 314
+ },
+ "H.DTCHI": {
+  "aat_id": 300404100,
+  "aat_term": "irrigation ditches",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300404100",
+  "src": "types-index",
+  "live_count": 304
+ },
+ "H.RCH": {
+  "aat_id": 300386862,
+  "aat_term": "reaches",
+  "path": "300264550.300008346.300008626.300132294.300266059.300386862",
+  "src": "types-index",
+  "live_count": 285
+ },
+ "P.PPLCH": {
+  "aat_id": 300387219,
+  "aat_term": "national capitals",
+  "path": "300264550.300008346.300008347.300008407.300120579.300387218.300387219",
+  "src": "types-index",
+  "live_count": 261
+ },
+ "S.WTRW": {
+  "aat_id": 300006215,
+  "aat_term": "waterworks",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006215",
+  "src": "file-es_exact",
+  "live_count": 245
+ },
+ "P.PPLC": {
+  "aat_id": 300387219,
+  "aat_term": "national capitals",
+  "path": "300264550.300008346.300008347.300008407.300120579.300387218.300387219",
+  "src": "types-index",
+  "live_count": 241
+ },
+ "H.SEA": {
+  "aat_id": 300008694,
+  "aat_term": "seas",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008694",
+  "src": "file-curated",
+  "live_count": 236
+ },
+ "T.NTKS": {
+  "aat_id": 300386858,
+  "aat_term": "nunataks",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008832.300386858",
+  "src": "file-es_exact",
+  "live_count": 233
+ },
+ "H.CNLQ": {
+  "aat_id": 300404094,
+  "aat_term": "abandoned canals",
+  "path": "300264550.300004789.300004790.300004795.300008054.300386961.300404094",
+  "src": "types-index",
+  "live_count": 225
+ },
+ "P.STLMT": {
+  "aat_id": 300008347,
+  "aat_term": "inhabited places",
+  "path": "300264550.300008346.300008347",
+  "src": "override-B",
+  "live_count": 225
+ },
+ "A.PRSH": {
+  "aat_id": 300000773,
+  "aat_term": "parishes (religious divisions)",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300236153.300000773",
+  "src": "override-A",
+  "live_count": 200
+ },
+ "A.ADMDH": {
+  "aat_id": 300387179,
+  "aat_term": "former administrative divisions",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300387179",
+  "src": "override-A",
+  "live_count": 193
+ },
+ "A.PCLI": {
+  "aat_id": 300387053,
+  "aat_term": "independent political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300387053",
+  "src": "override-B",
+  "live_count": 193
+ },
+ "H.STMSB": {
+  "aat_id": 300387022,
+  "aat_term": "underground rivers",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300387022",
+  "src": "types-index",
+  "live_count": 191
+ },
+ "H.CNLA": {
+  "aat_id": 300006165,
+  "aat_term": "aqueducts",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006112.300006164.300006165",
+  "src": "types-index",
+  "live_count": 173
+ },
+ "H.PNDSF": {
+  "aat_id": 300008689,
+  "aat_term": "fishponds",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008688.300008689",
+  "src": "file-es_exact",
+  "live_count": 167
+ },
+ "P.PPLR": {
+  "aat_id": 300387272,
+  "aat_term": "religious centers",
+  "path": "300264550.300008346.300008347.300008407.300387272",
+  "src": "types-index",
+  "live_count": 163
+ },
+ "H.LKC": {
+  "aat_id": 300266561,
+  "aat_term": "crater lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680.300266561",
+  "src": "types-index",
+  "live_count": 159
+ },
+ "H.STMQ": {
+  "aat_id": 300387088,
+  "aat_term": "abandoned watercourses (geographic features)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387088",
+  "src": "types-index",
+  "live_count": 159
+ },
+ "H.DCKB": {
+  "aat_id": 300120801,
+  "aat_term": "docks (waterfront spaces)",
+  "path": "300264550.300139081.300008072.300008337.300120789.300120792.300120801",
+  "src": "types-index",
+  "live_count": 151
+ },
+ "U.SMSU": {
+  "aat_id": 300386899,
+  "aat_term": "seamounts",
+  "path": "300264550.300008346.300008626.300132294.300387581.300386899",
+  "src": "file-es_exact",
+  "live_count": 147
+ },
+ "L.RGNH": {
+  "aat_id": 300387178,
+  "aat_term": "historical regions",
+  "path": "300182722.300387178",
+  "src": "types-index",
+  "live_count": 118
+ },
+ "H.MGV": {
+  "aat_id": 300008905,
+  "aat_term": "swamps",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300008899.300008905",
+  "src": "types-index",
+  "live_count": 110
+ },
+ "H.CNFL": {
+  "aat_id": 300387046,
+  "aat_term": "confluences",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300387046",
+  "src": "types-index",
+  "live_count": 104
+ },
+ "H.CNLX": {
+  "aat_id": 300404096,
+  "aat_term": "sections of canals",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300006075.300404096",
+  "src": "types-index",
+  "live_count": 104
+ },
+ "H.CNLI": {
+  "aat_id": 300404100,
+  "aat_term": "irrigation ditches",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300404100",
+  "src": "types-index",
+  "live_count": 89
+ },
+ "H.DTCHD": {
+  "aat_id": 300404099,
+  "aat_term": "drainage ditches",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300404099",
+  "src": "types-index",
+  "live_count": 70
+ },
+ "U.RFSU": {
+  "aat_id": 300008808,
+  "aat_term": "reefs",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008808",
+  "src": "file-es_exact",
+  "live_count": 68
+ },
+ "U.TRNU": {
+  "aat_id": 300387581,
+  "aat_term": "undersea landforms",
+  "path": "300264550.300008346.300008626.300132294.300387581",
+  "src": "file-curated",
+  "live_count": 68
+ },
+ "H.CNLN": {
+  "aat_id": 300006075,
+  "aat_term": "canals (waterways)",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300006075",
+  "src": "types-index",
+  "live_count": 67
+ },
+ "S.PRKHQ": {
+  "aat_id": 300443773,
+  "aat_term": "park headquarters",
+  "path": "300264550.300008346.300008347.300008407.300120579.300435537.300443773",
+  "src": "file-es_exact",
+  "live_count": 67
+ },
+ "H.CHNN": {
+  "aat_id": 300386965,
+  "aat_term": "navigation channels",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713.300386965",
+  "src": "types-index",
+  "live_count": 65
+ },
+ "H.CAPG": {
+  "aat_id": 300266566,
+  "aat_term": "ice caps",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266566",
+  "src": "types-index",
+  "live_count": 61
+ },
+ "T.BDLD": {
+  "aat_id": 300387013,
+  "aat_term": "badlands",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387013",
+  "src": "file-es_exact",
+  "live_count": 50
+ },
+ "T.BCHS": {
+  "aat_id": 300008816,
+  "aat_term": "beaches",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008733.300008816",
+  "src": "file-es_exact",
+  "live_count": 43
+ },
+ "A.ZN": {
+  "aat_id": 300000853,
+  "aat_term": "zones",
+  "path": "300264550.300000201.300000705.300000706.300000724.300000853",
+  "src": "types-index",
+  "live_count": 40
+ },
+ "P.PPLA5": {
+  "aat_id": 300387264,
+  "aat_term": "administrative centres",
+  "path": "300264550.300008346.300008347.300008407.300387264",
+  "src": "types-index",
+  "live_count": 40
+ },
+ "H.WHRL": {
+  "aat_id": 300387030,
+  "aat_term": "whirlpools",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387030",
+  "src": "types-index",
+  "live_count": 39
+ },
+ "A.PCLD": {
+  "aat_id": 300387048,
+  "aat_term": "dependent political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300235114.300387048",
+  "src": "override-B",
+  "live_count": 35
+ },
+ "H.STMS": {
+  "aat_id": 300008699,
+  "aat_term": "streams",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008699",
+  "src": "types-index",
+  "live_count": 33
+ },
+ "H.CUTF": {
+  "aat_id": 300387070,
+  "aat_term": "cutoffs",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008713.300387070",
+  "src": "types-index",
+  "live_count": 33
+ },
+ "H.HBRX": {
+  "aat_id": 300443610,
+  "aat_term": "sections of harbors",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008678.300443610",
+  "src": "types-index",
+  "live_count": 33
+ },
+ "L.RNGA": {
+  "aat_id": 300410458,
+  "aat_term": "artillery ranges",
+  "path": "300264550.300000201.300000202.300000203.300000617.300000451.300410458",
+  "src": "types-index",
+  "live_count": 30
+ },
+ "H.GYSR": {
+  "aat_id": 300380167,
+  "aat_term": "geysers",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008697.300312197.300380167",
+  "src": "types-index",
+  "live_count": 29
+ },
+ "H.LGNX": {
+  "aat_id": 300008679,
+  "aat_term": "lagoons (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008679",
+  "src": "types-index",
+  "live_count": 27
+ },
+ "H.FLLSX": {
+  "aat_id": 300008736,
+  "aat_term": "waterfalls (natural bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132312.300008736",
+  "src": "types-index",
+  "live_count": 27
+ },
+ "U.CNSU": {
+  "aat_id": 300008763,
+  "aat_term": "canyons",
+  "path": "300264550.300008346.300008626.300132294.300266060.300132328.300008763",
+  "src": "file-es_exact",
+  "live_count": 22
+ },
+ "S.MFGPH": {
+  "aat_id": 300404177,
+  "aat_term": "phosphate works",
+  "path": "300264550.300000201.300000202.300000203.300125766.300404177",
+  "src": "file-es_exact",
+  "live_count": 21
+ },
+ "H.LGNS": {
+  "aat_id": 300008679,
+  "aat_term": "lagoons (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008679",
+  "src": "types-index",
+  "live_count": 19
+ },
+ "A.PCLH": {
+  "aat_id": 300387356,
+  "aat_term": "former primary political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300391184.300387054.300387356",
+  "src": "override-B",
+  "live_count": 18
+ },
+ "A.LTER": {
+  "aat_id": 300443612,
+  "aat_term": "concession areas",
+  "path": "300264550.300139081.300008072.300129929.300443612",
+  "src": "types-index",
+  "live_count": 18
+ },
+ "U.KNSU": {
+  "aat_id": 300375099,
+  "aat_term": "knolls",
+  "path": "300264550.300008346.300008626.300132294.300266060.300008777.300375099",
+  "src": "file-es_exact",
+  "live_count": 18
+ },
+ "H.OCN": {
+  "aat_id": 300008687,
+  "aat_term": "oceans (marine bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387626.300387630.300008687",
+  "src": "types-index",
+  "live_count": 16
+ },
+ "H.DOMG": {
+  "aat_id": 300387061,
+  "aat_term": "icecap domes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387061",
+  "src": "types-index",
+  "live_count": 15
+ },
+ "V.VINS": {
+  "aat_id": 300000248,
+  "aat_term": "vineyards",
+  "path": "300264550.300000201.300000202.300000203.300125766.300000206.300000213.300000248",
+  "src": "file-es_exact",
+  "live_count": 14
+ },
+ "H.BAYS": {
+  "aat_id": 300132316,
+  "aat_term": "bays (bodies of water)",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132316",
+  "src": "types-index",
+  "live_count": 9
+ },
+ "P.PPLG": {
+  "aat_id": 300387218,
+  "aat_term": "capitals (seats of government)",
+  "path": "300264550.300008346.300008347.300008407.300120579.300387218",
+  "src": "types-index",
+  "live_count": 9
+ },
+ "A.PCLIX": {
+  "aat_id": 300387047,
+  "aat_term": "political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300387047",
+  "src": "override-B",
+  "live_count": 7
+ },
+ "A.TERR": {
+  "aat_id": 300135982,
+  "aat_term": "territories",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300232418.300236157.300135982",
+  "src": "override-B",
+  "live_count": 7
+ },
+ "L.CONT": {
+  "aat_id": 300128176,
+  "aat_term": "continents",
+  "path": "300264550.300008346.300008626.300132294.300266060.300387589.300128176",
+  "src": "file-curated",
+  "live_count": 7
+ },
+ "A.ZNB": {
+  "aat_id": 300387140,
+  "aat_term": "neutral zones (administrative districts)",
+  "path": "300264550.300000201.300000705.300000758.300387140",
+  "src": "types-index",
+  "live_count": 5
+ },
+ "A.PCLS": {
+  "aat_id": 300387052,
+  "aat_term": "semi-independent political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300387052",
+  "src": "override-B",
+  "live_count": 5
+ },
+ "T.CRQS": {
+  "aat_id": 300386859,
+  "aat_term": "cirques",
+  "path": "300264550.300008346.300008626.300132294.300266060.300386859",
+  "src": "file-es_exact",
+  "live_count": 5
+ },
+ "H.CNLB": {
+  "aat_id": 300404096,
+  "aat_term": "sections of canals",
+  "path": "300264550.300004789.300004790.300004795.300004894.300006073.300006074.300133792.300006075.300404096",
+  "src": "types-index",
+  "live_count": 4
+ },
+ "A.ADMS": {
+  "aat_id": 300000717,
+  "aat_term": "school districts",
+  "path": "300264550.300000201.300000705.300000706.300000707.300000717",
+  "src": "override-A",
+  "live_count": 3
+ },
+ "H.INLTQ": {
+  "aat_id": 300185707,
+  "aat_term": "inlets",
+  "path": "300264550.300008346.300008626.300132294.300266059.300185707",
+  "src": "types-index",
+  "live_count": 3
+ },
+ "H.DTCHM": {
+  "aat_id": 300404183,
+  "aat_term": "ditch mouths",
+  "path": "300264550.300008346.300008626.300132294.300266060.300404183",
+  "src": "types-index",
+  "live_count": 3
+ },
+ "A.PCL": {
+  "aat_id": 300387047,
+  "aat_term": "political entities",
+  "path": "300264089.300234770.300025948.300000768.300261086.300387047",
+  "src": "override-B",
+  "live_count": 3
+ },
+ "A.PCLF": {
+  "aat_id": 300387049,
+  "aat_term": "freely associated states",
+  "path": "300264089.300234770.300025948.300000768.300261086.300232417.300387049",
+  "src": "override-B",
+  "live_count": 3
+ },
+ "H.LKSN": {
+  "aat_id": 300266556,
+  "aat_term": "salt lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300266556",
+  "src": "types-index",
+  "live_count": 2
+ },
+ "H.DPRG": {
+  "aat_id": 300387060,
+  "aat_term": "icecap depressions",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387060",
+  "src": "types-index",
+  "live_count": 2
+ },
+ "H.LKSC": {
+  "aat_id": 300266561,
+  "aat_term": "crater lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300387627.300387629.300132301.300008680.300266561",
+  "src": "file-es_exact",
+  "live_count": 2
+ },
+ "H.LKSI": {
+  "aat_id": 300387086,
+  "aat_term": "intermittent lakes",
+  "path": "300264550.300008346.300008626.300132294.300266059.300132318.300387019.300387086",
+  "src": "file-es_exact",
+  "live_count": 1
+ },
+ "L.QCKS": {
+  "aat_id": 300312094,
+  "aat_term": "quicksand",
+  "path": "300264091.300010357.300010358.300212963.300206579.300014330.300014331.300014341.300312094",
+  "src": "file-es_exact",
+  "live_count": 1
+ },
+ "P.PPLCD": {
+  "aat_id": 300008410,
+  "aat_term": "capital cities",
+  "path": "300264550.300008346.300008347.300008407.300120579.300387218.300008410",
+  "src": "types-index",
+  "live_count": 0
+ },
+ "H.FJDS": {
+  "aat_id": 300008676,
+  "aat_term": "fiords",
+  "path": "300264550.300008346.300008626.300132294.300266059.300008676",
+  "src": "types-index",
+  "live_count": 0
+ },
+ "R.TNLS": {
+  "aat_id": 300007899,
+  "aat_term": "tunnels",
+  "path": "300264550.300004789.300004790.300004795.300004894.300120693.300007835.300007899",
+  "src": "file-es_exact",
+  "live_count": 0
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "natural=water": {
+  "aat_id": 300266059,
+  "aat_term": "bodies of water (natural)",
+  "osm_live": 845514,
+  "ohm_live": 26201
+ },
+ "natural=peak": {
+  "aat_id": 300008798,
+  "aat_term": "peaks (landforms)",
+  "osm_live": 685091,
+  "ohm_live": 2552
+ },
+ "place=islet": {
+  "aat_id": 300386852,
+  "aat_term": "islets",
+  "osm_live": 150897,
+  "ohm_live": 3405
+ },
+ "place=island": {
+  "aat_id": 300008791,
+  "aat_term": "islands (landforms)",
+  "osm_live": 63297,
+  "ohm_live": 11759
+ },
+ "landuse=commercial": {
+  "aat_id": 300000725,
+  "aat_term": "business districts",
+  "osm_live": 123673,
+  "ohm_live": 267
+ },
+ "water=pond": {
+  "aat_id": 300008688,
+  "aat_term": "ponds (water)",
+  "osm_live": 123348,
+  "ohm_live": 415
+ },
+ "natural=bay": {
+  "aat_id": 300132316,
+  "aat_term": "bays (bodies of water)",
+  "osm_live": 89908,
+  "ohm_live": 249
+ },
+ "water=lagoon": {
+  "aat_id": 300008679,
+  "aat_term": "lagoons (bodies of water)",
+  "osm_live": 2677,
+  "ohm_live": 85
+ },
+ "natural=wetland": {
+  "aat_id": 300008899,
+  "aat_term": "wetlands",
+  "osm_live": 83111,
+  "ohm_live": 295
+ },
+ "waterway=dam": {
+  "aat_id": 300006084,
+  "aat_term": "dams (hydraulic structures)",
+  "osm_live": 77561,
+  "ohm_live": 320
+ },
+ "place=plot": {
+  "aat_id": 300000837,
+  "aat_term": "lots (land)",
+  "osm_live": 63323,
+  "ohm_live": 491
+ },
+ "natural=valley": {
+  "aat_id": 300008761,
+  "aat_term": "valleys (landforms)",
+  "osm_live": 44158,
+  "ohm_live": 15
+ },
+ "natural=cliff": {
+  "aat_id": 300008749,
+  "aat_term": "cliffs (landforms)",
+  "osm_live": 38548,
+  "ohm_live": 58
+ },
+ "waterway=waterfall": {
+  "aat_id": 300008736,
+  "aat_term": "waterfalls (natural bodies of water)",
+  "osm_live": 34892,
+  "ohm_live": 549
+ },
+ "historic=boundary_stone": {
+  "aat_id": 300006962,
+  "aat_term": "boundary stones",
+  "osm_live": 33964,
+  "ohm_live": 1176
+ },
+ "natural=glacier": {
+  "aat_id": 300008835,
+  "aat_term": "glaciers (bodies of water)",
+  "osm_live": 10034,
+  "ohm_live": 316
+ },
+ "historic=city_gate": {
+  "aat_id": 300005080,
+  "aat_term": "city gates",
+  "osm_live": 6650,
+  "ohm_live": 767
+ },
+ "natural=reef": {
+  "aat_id": 300008808,
+  "aat_term": "reefs",
+  "osm_live": 4626,
+  "ohm_live": 11
+ },
+ "place=civil_parish": {
+  "aat_id": 300387092,
+  "aat_term": "parishes",
+  "osm_live": 4301,
+  "ohm_live": 381
+ },
+ "natural=hot_spring": {
+  "aat_id": 300312197,
+  "aat_term": "hot springs",
+  "osm_live": 3745,
+  "ohm_live": 3
+ },
+ "place=borough": {
+  "aat_id": 300000778,
+  "aat_term": "boroughs",
+  "osm_live": 796,
+  "ohm_live": 25
+ },
+ "historic=battlefield": {
+  "aat_id": 300000835,
+  "aat_term": "battlefields",
+  "osm_live": 1858,
+  "ohm_live": 14
+ },
+ "historic=cemetery": {
+  "aat_id": 300266755,
+  "aat_term": "cemeteries",
+  "osm_live": 1505,
+  "ohm_live": 10
+ },
+ "historic=wayside_shrine": {
+  "aat_id": 300395577,
+  "aat_term": "wayside shrines",
+  "osm_live": 50614,
+  "ohm_live": 25
+ },
+ "building=university": {
+  "aat_id": 300006617,
+  "aat_term": "universities (building complexes)",
+  "osm_live": 0,
+  "ohm_live": 1480
+ },
+ "amenity=university": {
+  "aat_id": 300006617,
+  "aat_term": "universities (building complexes)",
+  "osm_live": 0,
+  "ohm_live": 557
+ },
+ "amenity=hospital": {
+  "aat_id": 300006676,
+  "aat_term": "hospitals (buildings for health facility)",
+  "osm_live": 0,
+  "ohm_live": 897
+ },
+ "building=hospital": {
+  "aat_id": 300006676,
+  "aat_term": "hospitals (buildings for health facility)",
+  "osm_live": 0,
+  "ohm_live": 376
+ },
+ "amenity=college": {
+  "aat_id": 300006610,
+  "aat_term": "colleges (building complexes)",
+  "osm_live": 0,
+  "ohm_live": 579
+ },
+ "amenity=fountain": {
+  "aat_id": 300006179,
+  "aat_term": "fountains",
+  "osm_live": 0,
+  "ohm_live": 217
+ },
+ "military=airfield": {
+  "aat_id": 300000679,
+  "aat_term": "airfields",
+  "osm_live": 0,
+  "ohm_live": 100
+ },
+ "man_made=water_well": {
+  "aat_id": 300006207,
+  "aat_term": "wells (structures)",
+  "osm_live": 0,
+  "ohm_live": 44
+ },
+ "military=naval_base": {
+  "aat_id": 300000467,
+  "aat_term": "naval bases",
+  "osm_live": 0,
+  "ohm_live": 2
+ },
+ "tourism=gallery": {
+  "aat_id": 300444151,
+  "aat_term": "galleries (buildings)",
+  "osm_live": 0,
+  "ohm_live": 142
+ },
+ "landuse=residential": {
+  "aat_id": 300000742,
+  "aat_term": "residential districts",
+  "osm_live": 859010,
+  "ohm_live": 2256
+ },
+ "landuse=military": {
+  "aat_id": 300164060,
+  "aat_term": "military installations",
+  "osm_live": 42002,
+  "ohm_live": 1168
+ },
+ "boundary=protected_area": {
+  "aat_id": 300386975,
+  "aat_term": "protected areas",
+  "osm_live": 110966,
+  "ohm_live": 174
+ },
+ "place=square": {
+  "aat_id": 300008304,
+  "aat_term": "squares (open spaces)",
+  "osm_live": 82392,
+  "ohm_live": 975
+ },
+ "landuse=farmland": {
+  "aat_id": 300008631,
+  "aat_term": "agricultural land",
+  "osm_live": 76575,
+  "ohm_live": 471
+ },
+ "landuse=meadow": {
+  "aat_id": 300008876,
+  "aat_term": "meadows",
+  "osm_live": 38126,
+  "ohm_live": 681
+ },
+ "natural=scrub": {
+  "aat_id": 300386891,
+  "aat_term": "scrublands",
+  "osm_live": 15983,
+  "ohm_live": 51
+ },
+ "landuse=orchard": {
+  "aat_id": 300008890,
+  "aat_term": "orchards",
+  "osm_live": 15163,
+  "ohm_live": 77
+ },
+ "natural=wood": {
+  "aat_id": 300008863,
+  "aat_term": "forests (cultural landscapes)",
+  "osm_live": 115098,
+  "ohm_live": 546
+ },
+ "landuse=forest": {
+  "aat_id": 300008863,
+  "aat_term": "forests (cultural landscapes)",
+  "osm_live": 86063,
+  "ohm_live": 480
+ },
+ "natural=hill": {
+  "aat_id": 300008777,
+  "aat_term": "hills (landforms)",
+  "osm_live": 29175,
+  "ohm_live": 19
+ },
+ "natural=grassland": {
+  "aat_id": 300008874,
+  "aat_term": "grasslands",
+  "osm_live": 17615,
+  "ohm_live": 34
+ },
+ "natural=rock": {
+  "aat_id": 300404733,
+  "aat_term": "rocks (landforms)",
+  "osm_live": 14181,
+  "ohm_live": 28
+ },
+ "natural=dune": {
+  "aat_id": 300008750,
+  "aat_term": "dunes",
+  "osm_live": 2693,
+  "ohm_live": 0
+ },
+ "natural=slope": {
+  "aat_id": 300132356,
+  "aat_term": "slopes (landforms)",
+  "osm_live": 2187,
+  "ohm_live": 0
+ },
+ "natural=arch": {
+  "aat_id": 300386837,
+  "aat_term": "natural arches",
+  "osm_live": 919,
+  "ohm_live": 0
+ },
+ "natural=plateau": {
+  "aat_id": 300132339,
+  "aat_term": "plateaus (landforms)",
+  "osm_live": 356,
+  "ohm_live": 0
+ },
+ "amenity=post_office": {
+  "aat_id": 300006036,
+  "aat_term": "post offices",
+  "osm_live": 0,
+  "ohm_live": 27034
+ },
+ "building=house": {
+  "aat_id": 300005433,
+  "aat_term": "houses",
+  "osm_live": 0,
+  "ohm_live": 4653
+ },
+ "historic=house": {
+  "aat_id": 300005433,
+  "aat_term": "houses",
+  "osm_live": 3238,
+  "ohm_live": 21
+ },
+ "amenity=restaurant": {
+  "aat_id": 300005182,
+  "aat_term": "restaurants",
+  "osm_live": 0,
+  "ohm_live": 2528
+ },
+ "amenity=bank": {
+  "aat_id": 300005214,
+  "aat_term": "banks (buildings)",
+  "osm_live": 0,
+  "ohm_live": 937
+ },
+ "amenity=fire_station": {
+  "aat_id": 300006044,
+  "aat_term": "fire stations",
+  "osm_live": 0,
+  "ohm_live": 222
+ },
+ "amenity=cinema": {
+  "aat_id": 300007135,
+  "aat_term": "motion picture theaters",
+  "osm_live": 0,
+  "ohm_live": 991
+ },
+ "amenity=cafe": {
+  "aat_id": 300005176,
+  "aat_term": "cafés (restaurants)",
+  "osm_live": 0,
+  "ohm_live": 712
+ },
+ "amenity=bar": {
+  "aat_id": 300005158,
+  "aat_term": "bars (commercial buildings)",
+  "osm_live": 0,
+  "ohm_live": 434
+ },
+ "building=yes": {
+  "aat_id": 300004792,
+  "aat_term": "buildings (structures)",
+  "osm_live": 0,
+  "ohm_live": 31463
+ },
+ "place=locality": {
+  "aat_id": 300387575,
+  "aat_term": "areas (geography)",
+  "osm_live": 1950655,
+  "ohm_live": 1595
+ }
+}

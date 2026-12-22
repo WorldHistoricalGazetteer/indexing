@@ -22,7 +22,7 @@ resumed."
    fix crosswalk → dry run → pilot `pl`, `tm` → all namespaces → staged
    `final/` files → measure → clustering parity → fclasses translation and
    deprecation.
-2. [ ] **Small fixes:** #291, #364 (install pipeline), #290 (merge
+2. [ ] **Small fixes:** ~~#291~~ done, #364 (install pipeline), #290 (merge
    `origin/fix/wd-qid-titles`), #285 (browser check), #341 (overlay cleanup).
 3. [ ] **Batched rebuild:** settle #312, #305, #175 first. Land #290, #270,
    #259, #258, #389, #288, #369, #249, #246 → re-extract wd (~96 h), tgn, osm,
@@ -30,12 +30,34 @@ resumed."
    toponyms + embeddings → hard-link overlay → retile.
 4. [ ] **Website-led:** #334, #341, #342, #372; then #214, #277, #179, #294.
 
-## Decisions (delegated to Fable)
-To decide: apply-labels extras (drop stale `needs-decision` on #286 #372 #287
-and `blocked-by-order` on #341; retitle #389; drop `repo:indexing` from #319);
-close #110?; close #163?; #294 keep or split; #109 enough without full
-geometry?; the GeoNames crosswalk before the live write; #312; #305; #175.
-Outcomes: _not yet recorded_.
+## Decisions (made by Fable, 2026-12-22) — all issue actions DONE
+- Closed #110, #163 (not planned); #109, #294 (completed). #294 split into
+  #403 (website) and #404 (gb type filter, deferred).
+- Labels: `needs-decision` off #286 #372 #287; `blocked-by-order` off #341;
+  `repo:indexing` off #319; #389 retitled.
+- #312 stays OUT of the rebuild batch. #305 IN, additive half only (`types.scheme`,
+  `schemeVersion`, URI, label via one shared stage; `identifier`/`label` kept).
+  #175 stays deferred.
+- **Crosswalk: do NOT write from the current `typesystem/data` files.** Static
+  tables carry wrong ids (lakes→bays, islands→lakes; ~3.44M gn records). Use
+  `developer/aat-crosswalk-2026-12/`:
+  - gn: rebuild `geonames.json` `aat_mapping` from the `types` index
+    `gn_fcodes` (ignore keys `A.` `S.` `H.`); keep file entries only for codes
+    the index lacks AND `es_exact`, or `curated` with matching live term; drop
+    all `es_fuzzy`, S.PSN, T.PTS; then apply `gn_crosswalk_proposed.json`
+    (already the final merged table, 403 codes, 99.08% of records).
+  - osm/ohm: apply `osm_ohm_corrections.json`; drop `es_fuzzy` except
+    natural=coastline and landuse=construction; keep `es_exact` only under
+    path 300264550.
+  - wd: drop `es_fuzzy`; prefer `types`-index mapping, except Q16970, Q1076486,
+    Q207326 keep the file's id. pl: drop `es_fuzzy`.
+  - `manual_aat_maps.py`: "archaeological site" 300000809 → 300000810.
+  - Guards: test that `aat_term` equals the live term for the id and target is
+    not a guide term / hierarchy name / facet; dry run printing count → id →
+    term; write overrides back to the `types` index (`save_mapping` path).
+  - Wrong ids are sticky: an unmapped-later code keeps old `aat_ids`.
+  - `fclasses` translation is an explicit id roll-up (P = 300008347 subtree +
+    300000745 + 300387200).
 
 ## Key findings (audit, 2026-12-22)
 - **#402 root cause.** Run `temporal-20260731T160000Z` ran `aat_enrich` on 2-4
@@ -70,3 +92,12 @@ Outcomes: _not yet recorded_.
 
 ## Log
 - 2026-12-22: audit, four closures, labels, worktree, this file.
+- 2026-12-22: gate fix (649cd7c), #290 merged, #291 fixed+closed, #341
+  heartbeat fix; pushed and gateway restarted on e8bf8d3, verified. Restart
+  route: `ssh pitt 'cd /vast/ishi/elastic && bash scripts/gaz_run.sh
+  gateway-restart 360'`. Fable decisions applied.
+- TO VERIFY after 03:17 (pitt clock): compaction log shows `deleted>0` (#341).
+- Note: `processing/local_dataset_job.py` runs no AAT enrichment; contributed
+  datasets get no `aat_ids` (add under #402).
+- Test baseline on origin/main: 33 failing entries before this work (missing
+  local deps and older failures); compare, do not expect green.
