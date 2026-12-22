@@ -27,7 +27,7 @@ from pathlib import Path
 
 import orjson
 
-from processing.settings import DATA_DIR, STAGED_BASE_DIR
+from processing.settings import STAGED_BASE_DIR, WIKIDATA_DUMP_FILE
 
 # The authority builder lives in a hyphenated, script-style file that is not a
 # normal importable module. Load it by path so we reuse its dump streamer and
@@ -81,7 +81,7 @@ def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument(
-        "--dump", default=f"{DATA_DIR}/wikidata/latest-all/latest-all.json.gz",
+        "--dump", default=WIKIDATA_DUMP_FILE,
         help="Wikidata JSON dump (.json.gz)")
     ap.add_argument(
         "--out", default=f"{STAGED_BASE_DIR}/wd/update_patch/places.links.jsonl",

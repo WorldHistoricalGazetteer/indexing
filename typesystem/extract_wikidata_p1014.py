@@ -37,10 +37,10 @@ import sys
 
 import orjson
 
-from processing.settings import DATA_DIR, WIKIDATA_P1014_FILE
+from processing.settings import WIKIDATA_DUMP_FILE, WIKIDATA_P1014_FILE
 
-# Default dump location (matches authorities/wikidata-places.py).
-WIKIDATA_DUMP = f"{DATA_DIR}/wikidata/latest-all/latest-all.json.gz"
+# Default dump location (the same file authorities/wikidata-places.py reads).
+WIKIDATA_DUMP = WIKIDATA_DUMP_FILE
 
 
 def extract_p1014_ids(claims):

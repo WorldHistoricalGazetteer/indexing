@@ -111,6 +111,15 @@ TOPONYMS_INDEX = os.getenv("TOPONYMS_INDEX", "toponyms")
 # Wikidata processing logs
 GEOSHAPE_REFS_FILE = os.path.join(DATA_DIR, "wikidata", "wikidata_geoshape_refs.jsonl")
 GEOSHAPE_LOG_FILE = os.path.join(DATA_DIR, "wikidata", "geoshapes_downloaded.log")
+# The Wikidata JSON dump, at the path fetch_authorities writes it to
+# (``{DATA_DIR}/authorities/<namespace>/<file>``). Readers used to name the
+# older ``{DATA_DIR}/wikidata/latest-all/`` copy, which nothing refreshes, so a
+# fetch followed by an extract staged the previous year's dump.
+WIKIDATA_DUMP_FILE = os.path.join(DATA_DIR, "authorities", "wd", "latest-all.json.gz")
+# Wikidata P1667 (Getty TGN ID) statements, emitted by wikidata-places.py. Kept
+# out of ``relations``: place#259 admits TGN co-reference only as exactMatch
+# where Getty and Wikidata agree, which the wd side cannot establish alone.
+WIKIDATA_TGN_FILE = os.path.join(DATA_DIR, "wikidata", "wikidata_p1667_tgn.jsonl")
 # Wikidata → Getty AAT crosswalk (property P1014). Emitted as a side-output of the
 # place-ingest dump scan (authorities/wikidata-places.py) and/or a standalone scan
 # (typesystem/extract_wikidata_p1014.py); consumed by typesystem.aat_mapper wikidata.

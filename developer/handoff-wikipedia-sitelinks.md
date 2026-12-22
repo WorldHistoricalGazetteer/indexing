@@ -67,7 +67,7 @@ if wiki_links:
 
   Run on CRC/pitt (the dump lives on `/ix1`, prod ES on pitt):
   ```bash
-  # 1. generate the patch (streams ${DATA_DIR}/wikidata/latest-all/latest-all.json.gz)
+  # 1. generate the patch (streams ${DATA_DIR}/authorities/wd/latest-all.json.gz)
   python -m processing.wikidata_links_patch \
       --out /vast/ishi/staged/wd/update_patch/places.links.jsonl
   # 2. apply to the live places index (dry-run first, then --execute)
@@ -100,4 +100,4 @@ is in the website repo at `developer/plan-workbench-wikipedia-enrichment.prompt.
 ## References
 - `authorities/wikidata-places.py` (`create_place_doc_fast` L222–348, `stage_wikidata` L351+)
 - `schemas/places.json` (`links` L197–206)
-- Dump: `${DATA_DIR}/wikidata/latest-all/latest-all.json.gz`
+- Dump: `${DATA_DIR}/authorities/wd/latest-all.json.gz`
