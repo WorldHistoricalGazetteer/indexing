@@ -242,3 +242,10 @@ Indexing waits for the whole batch (one new places index). Still to stage: pl, o
   aat_enrich → temporal_extent (gn has no stored polygons).
 - wd, when its extract ends, needs the same shape of chain (update_merge first) but AFTER the
   geom-store merge if it has stored geometries.
+
+## gn: staged chain complete and verified (ready to index)
+
+Chain 12613734 COMPLETED: 13,454,817 docs (as before), 13,331,268 with aat_ids (= live).
+Name entries 26,460,645 → 26,367,858; diff job 12615284 accounts for all of it: 92,787 lauc/uicn/
+geoid/nuts codes removed (intended, place#249) and 6 '@'-containing names retagged. Nothing else.
+Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd, osm.
