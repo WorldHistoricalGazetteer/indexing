@@ -350,7 +350,9 @@ def stage_pleiades_standard(file_path):
 
 
 if __name__ == "__main__":
-    PLEIADES_FILE = f"{DATA_DIR}/pleiades/pleiades-places-latest/pleiades-places-latest.json.gz"
+    # Where fetch_authorities writes. The old DATA_DIR/pleiades/ copy is a
+    # July 2025 leftover: reading it silently dropped 967 places.
+    PLEIADES_FILE = f"{DATA_DIR}/authorities/pl/pleiades-places-latest.json.gz"
 
     print(f"Starting to stage Pleiades from {PLEIADES_FILE}\n")
 
