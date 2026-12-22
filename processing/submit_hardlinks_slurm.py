@@ -1,13 +1,16 @@
 """Submit Batch 12 — SQLite hard-link harvest + ship-to-Pitt.
 
-Single-job sbatch that runs three harvesters in sequence into one SQLite
+Single-job sbatch that runs four harvesters in sequence into one SQLite
 file, then atomically ships it to the Pitt gateway via
 ``clustering.sqlite_overlay.ship_to_pitt``:
 
 1. ``clustering.harvest.hard_links_staged`` — one pass over every selected
    per-gazetteer namespace's staged final snapshot.
-2. ``clustering.harvest.loc_links`` — LOC NDJSON → transitive pairs.
-3. ``clustering.harvest.contributor_replay`` — DO PG: legacy ``place_link`` /
+2. ``clustering.harvest.tgn_wd_links`` — Wikidata P1667 pairings, tested
+   against the staged ``final/`` of ``wd`` and ``tgn`` (so after the ``wd``
+   geoshape merge); fails the job if those inputs are missing.
+3. ``clustering.harvest.loc_links`` — LOC NDJSON → transitive pairs.
+4. ``clustering.harvest.contributor_replay`` — DO PG: legacy ``place_link`` /
    ``close_matches`` replay **and** active ``api_contributorattestation`` rows
    (the live-forwarding flow) → ``contributor:<user_id>[:legacy_v3_2]`` source.
    Its whg endpoints are resolved through the id map the whg extract wrote
@@ -127,6 +130,7 @@ def _build_sbatch(
     skip_prune: bool,
     publish_local_flag: bool = False,
     loc_source: str | None,
+    skip_tgn: bool = False,
 ) -> str:
     log_dir = Path(_REPO) / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -181,6 +185,14 @@ def _build_sbatch(
         f"    --manifest-path {manifest_path} \\",
         "    --db-path \"$DB_PATH\"",
     ])
+
+    if not skip_tgn:
+        lines.extend([
+            "",
+            "echo '--- Phase 1A.TGN: Wikidata P1667 TGN pairings ---'",
+            "python -u -m clustering.harvest.tgn_wd_links \\",
+            "    --db-path \"$DB_PATH\"",
+        ])
 
     if not skip_loc:
         loc_arg = f" --source {loc_source}" if loc_source else ""
@@ -319,6 +331,7 @@ def submit(
     publish_local_flag: bool = False,
     enforce_barrier: bool = True,
     dry_run: bool = False,
+    skip_tgn: bool = False,
 ) -> str | None:
     manifest = load_run_manifest(manifest_path)
 
@@ -358,6 +371,7 @@ def submit(
         skip_prune=skip_prune,
         loc_source=loc_source,
         publish_local_flag=publish_local_flag,
+        skip_tgn=skip_tgn,
     )
     sbatch_path = work_dir / "hardlinks.sbatch"
     sbatch_path.write_text(sbatch_text, encoding="utf-8")
@@ -391,6 +405,8 @@ def main() -> None:
     parser.add_argument("--pitt-live-db", default=_DEFAULT_PITT_LIVE_DB,
                         help="Gateway live-delta path on Pitt to prune after ship "
                              f"(default {_DEFAULT_PITT_LIVE_DB})")
+    parser.add_argument("--skip-tgn", action="store_true",
+                        help="Skip the Wikidata P1667 TGN harvest phase")
     parser.add_argument("--skip-loc", action="store_true",
                         help="Skip the LOC harvest phase")
     parser.add_argument("--skip-contributors", action="store_true",
@@ -431,6 +447,7 @@ def main() -> None:
         pitt_dir=args.pitt_dir,
         pitt_filename=args.pitt_filename,
         pitt_live_db=args.pitt_live_db,
+        skip_tgn=args.skip_tgn,
         skip_loc=args.skip_loc,
         skip_contributors=args.skip_contributors,
         skip_prune=args.skip_prune,
