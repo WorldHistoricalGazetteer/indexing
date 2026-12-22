@@ -145,3 +145,17 @@ resumed."
   docs on re-index (off-Earth places no longer staged). Run wd via
   `ingest_all_authorities`. Do not use `scripts/reingest.sbatch tgn`.
 - Open: Fable deciding TGN-Wikidata co-reference (#259) and TGN title language.
+
+### 2026-12-22 ~10:30 UTC — BATCHED REBUILD STARTED
+- wd dump passed `gzip -t`. wd extract submitted: **job 12607042** (htc, 96 h),
+  run id **`rebuild-20261222T100000Z`**, CRC code be74ac0. Old tree kept at
+  `staged/wd.prev-rebuild-20261222T100000Z`. New geometries go to the PRIVATE
+  dir `/vast/ishi/staged/geom-rebuild-20261222` (export GEOM_STORE_STAGING_DIR
+  for every extract in this run, and consolidate from there).
+  Log `/vast/ishi/staged/parallel-logs/extract-wd-12607042.out`.
+- TRAP: `submit_extract_slurm` skipped wd as "already completed" for the NEW run
+  id, because the completion check falls back to the previous run's
+  events.jsonl. `--force` is needed (it rotates the tree). Same family as #402:
+  never trust a stage status in this run without checking it is this run's event.
+- Next extracts (same run id): tgn, gn, osm (new run id clears checkpoint; do
+  not resume), ohm, pl, tm, chgis. PUT of mappings already done.
