@@ -45,6 +45,7 @@ from processing.aat_data_lookup import (
     vocab_for_type_entry,
 )
 from processing.manual_aat_maps import resolve_manual_aat
+from processing.index_freshness import record_aat_enrich
 from processing.settings import (
     STAGED_BASE_DIR,
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
@@ -374,6 +375,11 @@ def run_aat_enrich(
     print(f"  aat_enrich[{namespace}]: {docs_seen:,} docs, {types_augmented:,} types augmented; converting to Parquet ...", flush=True)
     parquet_written = write_parquet_from_jsonl(jsonl_path, parquet_path)
     print(f"  aat_enrich[{namespace}]: Parquet written", flush=True)
+
+    if not parquet_written:
+        # A leftover parquet would outrank the enriched JSONL at every reader.
+        parquet_path.unlink(missing_ok=True)
+    record_aat_enrich(namespace)
 
     metrics = {
         "docs_seen": docs_seen,

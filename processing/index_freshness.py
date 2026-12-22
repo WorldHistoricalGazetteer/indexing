@@ -56,6 +56,52 @@ def current_source(namespace: str,
     return None
 
 
+# ---------------------------------------------------------------------------
+# AAT enrichment freshness (place#402)
+# ---------------------------------------------------------------------------
+#
+# ``aat_enrich`` rewrites ``final/places.*`` in place, and ``ccode_merge`` (or
+# any repair pass) rewrites the same files afterwards. In August 2026 a partial
+# rebuild did exactly that while the manifest carried ``aat_enrich: completed``
+# forward, and the index was built with no AAT types at all. A stage status
+# cannot see this, so the stage now fingerprints what it wrote, and the index
+# gate compares that with what it is about to read.
+
+AAT_MARKER = "aat_enrich.json"
+
+
+def record_aat_enrich(namespace: str, staged_base: Path | None = None) -> Path:
+    """Fingerprint the artefact ``aat_enrich`` has just written."""
+    import json
+    src = current_source(namespace, staged_base)
+    if src is None:
+        raise FileNotFoundError(f"no staged places.* for {namespace}")
+    marker = src.parent / AAT_MARKER
+    tmp = marker.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(source_fingerprint(src)), encoding="utf-8")
+    tmp.replace(marker)
+    return marker
+
+
+def aat_enrich_is_current(namespace: str,
+                          staged_base: Path | None = None) -> tuple[bool, str]:
+    """Is the artefact the index would read the one ``aat_enrich`` wrote?"""
+    import json
+    src = current_source(namespace, staged_base)
+    if src is None:
+        return False, "no staged places.* found"
+    marker = src.parent / AAT_MARKER
+    if not marker.exists():
+        return False, f"no {AAT_MARKER} beside {src}"
+    recorded = json.loads(marker.read_text(encoding="utf-8"))
+    now = source_fingerprint(src)
+    if (recorded.get("path") != now["path"]
+            or recorded.get("size") != now["size"]
+            or abs(float(recorded.get("mtime", 0)) - now["mtime"]) > 1.0):
+        return False, f"{src} was rewritten after enrichment"
+    return True, "fingerprint match"
+
+
 def _newest_final_mtime(namespace: str,
                         staged_base: Path | None = None) -> float | None:
     base = Path(staged_base or STAGED_BASE_DIR) / namespace

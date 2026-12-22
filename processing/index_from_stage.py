@@ -47,6 +47,7 @@ from processing.settings import (
     STAGED_RUNS_DIR,
 )
 from processing.index_freshness import (
+    aat_enrich_is_current,
     check_namespace,
     source_fingerprint,
     stale_namespaces,
@@ -332,6 +333,7 @@ def _eligible_namespaces(manifest: dict, only: list[str] | None = None) -> list[
     ccode_merge is legitimately skipped there.
     """
     out: list[str] = []
+    unenriched: dict[str, str] = {}
     for ns in manifest.get("selected_namespaces", []):
         if is_relations_only(ns):
             continue
@@ -357,8 +359,28 @@ def _eligible_namespaces(manifest: dict, only: list[str] | None = None) -> list[
                 continue
             print(f"  {ns}: index marked completed but its staged source has "
                   f"changed since — re-indexing")
+        if aat == "completed":
+            current, why = aat_enrich_is_current(ns)
+            if not current:
+                unenriched[ns] = why
         out.append(ns)
+    _refuse_unenriched(unenriched)
     return out
+
+
+def _refuse_unenriched(unenriched: dict[str, str]) -> None:
+    """Stop the whole load rather than silently drop or index a namespace.
+
+    Dropping one would swap the alias to an index missing a whole gazetteer;
+    indexing it would repeat the August 2026 loss of every AAT type (place#402).
+    """
+    if not unenriched:
+        return
+    detail = "\n".join(f"  {ns}: {why}" for ns, why in sorted(unenriched.items()))
+    raise RuntimeError(
+        "aat_enrich is marked completed but its output is not what would be "
+        f"indexed. Re-run processing.aat_enrich for:\n{detail}"
+    )
 
 
 def _report_collapsed_ids(
@@ -431,6 +453,8 @@ def run_index_from_stage(
                 "Must pass either --manifest-path (for eligibility) or --namespaces explicitly"
             )
         eligible = list(namespaces)
+        checks = {ns: aat_enrich_is_current(ns) for ns in eligible}
+        _refuse_unenriched({ns: why for ns, (ok, why) in checks.items() if not ok})
 
     if not eligible:
         print("No namespaces eligible for indexing.")

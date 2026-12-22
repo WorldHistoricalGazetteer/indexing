@@ -250,5 +250,38 @@ class VocabularyFreshness(unittest.TestCase):
         self.assertLess(src.index("shutil.copy2(temp_db_path, final_db_path)"),
                         src.index("record_vocabulary_sources("))
 
+class AatEnrichmentFreshness(unittest.TestCase):
+    """place#402: ccode_merge rewrote final/ after aat_enrich; status stayed completed."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        final = self.base / "ns" / "final"
+        final.mkdir(parents=True)
+        self.places = final / "places.parquet"
+        self.places.write_bytes(b"enriched")
+
+    def test_no_marker_is_not_current(self):
+        from processing.index_freshness import aat_enrich_is_current
+        self.assertFalse(aat_enrich_is_current("ns", self.base)[0])
+
+    def test_marker_passes_until_the_artefact_is_rewritten(self):
+        from processing.index_freshness import (aat_enrich_is_current,
+                                                record_aat_enrich)
+        record_aat_enrich("ns", self.base)
+        self.assertTrue(aat_enrich_is_current("ns", self.base)[0])
+        self.places.write_bytes(b"rewritten by ccode_merge")
+        ok, why = aat_enrich_is_current("ns", self.base)
+        self.assertFalse(ok)
+        self.assertIn("rewritten", why)
+
+    def test_gate_raises_rather_than_dropping_the_namespace(self):
+        from processing.index_from_stage import _refuse_unenriched
+        with self.assertRaisesRegex(RuntimeError, "gn"):
+            _refuse_unenriched({"gn": "stale"})
+        _refuse_unenriched({})
+
+
 if __name__ == "__main__":
     unittest.main()
