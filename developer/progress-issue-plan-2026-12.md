@@ -179,3 +179,15 @@ resumed."
   Required before ohm h3. **osm needs the same chain after its extract.**
 - AAT live run: wd ok=9,165,396 errors=0; gn ok=13,331,268 errors=0; osm started 11:07:50Z.
 - `--force` on a namespace with an existing `.prev-<run_id>` clears staged/<ns> and keeps the rollback.
+
+## ~13:30 UTC — AAT backfill DONE; #402 and #286 closed
+
+- All 23 namespaces, errors=0. 46,327,566 / 51,305,989 have aat_ids (90.3%); table in aat-typing-status.md.
+- Clustering parity verified on a fresh live Oxford response (worst diff 2e-16; type signal 3,160/4,950 pairs).
+- pl redo 12607766 COMPLETED (check count against 38,765 before indexing).
+- ohm boundary: planner done; mega 12607768 / regular 12607769 running; finalize 12607770 pending.
+- **gn extract 12608349 and osm extract 12608351 submitted** (--force; osm checkpoint dropped).
+  osm still needs its boundary chain after the extract.
+- Disk: rollback trees `staged/{wd,tgn,ohm,gn,osm}.prev-rebuild-*` are being MOVED (job 12608352,
+  rsync + checksum, then symlink at the old path) to
+  `/ix1/ishi/rollback/staged-rebuild-20261222T100000Z/<ns>`. Delete them only once the rebuild is verified.
