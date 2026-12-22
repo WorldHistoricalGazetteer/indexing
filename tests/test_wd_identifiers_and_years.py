@@ -17,7 +17,7 @@ from unittest import mock
 import orjson
 
 from clustering.config import KNOWN_ES_NAMESPACES
-from processing.temporal import astronomical_year, wikibase_bounds
+from processing.temporal import to_astronomical, wikibase_bounds
 
 _spec = importlib.util.spec_from_file_location(
     "wikidata_places_ids",
@@ -106,10 +106,10 @@ class IdentifierRelations(unittest.TestCase):
 
 class BceYears(unittest.TestCase):
     def test_astronomical(self):
-        self.assertEqual(astronomical_year(-399), -398)   # Q913, per place#369
-        self.assertEqual(astronomical_year(-1), 0)
-        self.assertEqual(astronomical_year(1), 1)
-        self.assertEqual(astronomical_year(-4_567_000_000), -4_567_000_000)
+        self.assertEqual(to_astronomical(-399), -398)   # Q913, per place#369
+        self.assertEqual(to_astronomical(-1), 0)
+        self.assertEqual(to_astronomical(1), 1)
+        self.assertEqual(to_astronomical(-4_567_000_000), -4_567_000_000)
 
     def test_bounds_follow_wikibase_display(self):
         # Each pair was checked against wbformatvalue.

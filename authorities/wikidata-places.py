@@ -26,7 +26,7 @@ from processing.titles import preferred_label
 from processing.temporal import (
     PRECISION_YEAR,
     attested_at,
-    astronomical_year,
+    to_astronomical,
     attested_window,
     bounded,
     lifespan,
@@ -318,7 +318,7 @@ def _endpoint_from_claims(entries, pick):
     lo, hi = wikibase_bounds(year, precision)
     if lo is None:
         lo = hi = year
-    return astronomical_year(lo), astronomical_year(hi)
+    return to_astronomical(lo), to_astronomical(hi)
 
 
 def build_wikidata_timespans(claims):

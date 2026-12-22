@@ -86,7 +86,6 @@ __all__ = [
     "coerce_year",
     "normalise_timespans",
     "precision_bounds",
-    "astronomical_year",
     "wikibase_bounds",
     "ENDPOINTS",
     "SUBFIELDS",
@@ -579,23 +578,6 @@ def precision_bounds(year: int | None, precision: int | None) -> tuple[int | Non
     # Truncate toward negative infinity so BCE dates bound correctly.
     base = (year // span) * span
     return base, base + span - 1
-
-
-#: Years this far back are never renumbered (place#369): at that depth a year's
-#: difference is noise, and the figure is a round one that should stay round.
-_UNSHIFTED_BEFORE = -100_000
-
-
-def astronomical_year(year: "int | None") -> "int | None":
-    """Historical year (``-500`` is 500 BCE, no year 0) → astronomical
-    (``-499``), the numbering stored years are meant to use (place#369).
-
-    Only for sources known to write historical numbering, such as the Wikidata
-    JSON dump. Applying it to an astronomical source moves every BCE date.
-    """
-    if year is None or year >= 0 or year <= _UNSHIFTED_BEFORE:
-        return year
-    return year + 1
 
 
 def wikibase_bounds(year: "int | None", precision: "int | None") -> "tuple[int | None, int | None]":
