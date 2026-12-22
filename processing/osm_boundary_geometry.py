@@ -46,6 +46,7 @@ from shapely.validation import make_valid
 # fail outright (forcing a standalone applier for the place#145 way patch).
 
 from processing.osm_names import display_name
+from processing.temporal import dated_or_attested, lifespan
 from processing.helpers import enrich_geometry, compute_h3_fields, select_h3_cover_geometry
 from processing.settings import ES_HOST, DATA_DIR
 
@@ -125,18 +126,20 @@ def parse_year(date_str):
     return None
 
 
-def build_timespans(tags):
-    """Build timespans from start_date/end_date tags."""
+def build_timespans(tags, attested_year=None):
+    """Timespans from start_date/end_date tags, by the authority scripts' rules.
+
+    With ``attested_year`` (OSM, a map of the present) this is
+    ``dated_or_attested``, as ``osm-places.py``; without it (OHM, a map of the
+    past) ``lifespan``, as ``ohm-places.py``. The boundary pass replaces a
+    relation's geometry, so anything else here undoes the extract's dates
+    (place#246).
+    """
     start_year = parse_year(tags.get('start_date'))
     end_year = parse_year(tags.get('end_date'))
-    if start_year is not None or end_year is not None:
-        ts = {}
-        if start_year is not None:
-            ts['start'] = {'in': start_year}
-        if end_year is not None:
-            ts['end'] = {'in': end_year}
-        return [ts]
-    return []
+    if attested_year is not None:
+        return dated_or_attested(start_year, end_year, attested_year)
+    return lifespan(start_year, end_year)
 
 
 def process_relation_tags(tags):
@@ -286,11 +289,12 @@ def build_h3_fields_for_geom_entry(geom_entry, raw_geom):
 class BoundaryPassProcessor:
     """Process assembled Area objects and emit place updates."""
 
-    def __init__(self, buffer_callback, namespace):
+    def __init__(self, buffer_callback, namespace, attested_year=None):
         osmium = _require_osmium()
         self.osmium = osmium
         self.buffer_callback = buffer_callback
         self.namespace = namespace
+        self.attested_year = attested_year
         self.wkbfab = osmium.geom.WKBFactory()
         self.extracted = 0
         self.skipped_invalid = 0
@@ -357,7 +361,7 @@ class BoundaryPassProcessor:
 
             relation_id = area.orig_id()
             place_id = f"{self.namespace}:r{relation_id}"
-            timespans = build_timespans(tags)
+            timespans = build_timespans(tags, self.attested_year)
             raw_geom = mapping(geom)
             # ``geom_key`` is required for the multipolygon to be written to
             # the geom store. Without it ``enrich_geometry`` only emits the

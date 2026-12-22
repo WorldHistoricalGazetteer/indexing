@@ -25,7 +25,7 @@ import unicodedata
 from pathlib import Path
 
 from processing.helpers import enrich_geometry, write_staged_place_doc
-from processing.temporal import attested_window
+from processing.temporal import attested_window, to_astronomical
 
 NAMESPACE = "tm"
 DIR = Path(__file__).resolve().parent
@@ -423,9 +423,10 @@ def build_place_doc(row: dict, relations: list[tuple[str, str]]) -> dict:
     # class B). The definite core of a multi-year window is legitimately empty.
     begin = row["begin_date"]
     end = row["end_date"]
+    # TM numbers years historically ("-228" is its "BC 228"): place#369.
     timespans = attested_window(
-        begin if begin != 0 else None,
-        end if end != 0 else None,
+        to_astronomical(begin) if begin != 0 else None,
+        to_astronomical(end) if end != 0 else None,
     )
 
     def add_toponym(name: str, lang: str = "und"):

@@ -51,7 +51,8 @@ EXTRA_TAG_KEYS = {'population', 'elevation', 'wikidata', 'admin_level',
 
 
 # ---------------- DATE PARSING ----------------
-# OHM dates: ISO 8601 extended — 1850, 1850-03, 1850-03-15, -0500 (500 BCE),
+# OHM dates: ISO 8601 extended — 1850, 1850-03, 1850-03-15, -0500 (501 BCE:
+# astronomical numbering, year 0 is 1 BCE, place#369),
 # sometimes "before:1200", "after:1800", "~1700", "C19" etc.
 _YEAR_RE = re.compile(
     r'^~?'                     # optional leading tilde (approximate)
@@ -326,6 +327,14 @@ class OHMHandler(osmium.SimpleHandler):
         if not display_name(a.tags):
             return
         if self.tracker.should_skip('area'):
+            # Resuming: this area was staged by the earlier run. Its way id must
+            # still be recorded, or the way pass appends a LineString row for it.
+            if process_tags(a.tags):
+                try:
+                    self.wkbfab.create_multipolygon(a)
+                    self.area_way_ids.add(a.orig_id())
+                except Exception:
+                    pass
             return
         self.candidates['area'] += 1
 

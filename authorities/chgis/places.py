@@ -27,6 +27,7 @@ from processing.helpers import (
     merge_place_docs,
     write_staged_place_doc,
 )
+from processing.temporal import lifespan
 
 NAMESPACE = "chgis"
 DIR = Path(__file__).resolve().parent
@@ -152,13 +153,37 @@ def load_lookups(conn: sqlite3.Connection) -> dict:
 
 
 def build_timespans(beg_yr, end_yr):
-    """Build timespans list from begin/end years."""
-    if beg_yr is None:
-        return []
-    ts = {"start": {"in": int(beg_yr)}}
-    if end_yr is not None and end_yr != STILL_EXISTING:
-        ts["end"] = {"in": int(end_yr)}
+    """Build timespans list from begin/end years.
+
+    TGAZ writes 0 for a year it does not know (103 begin and 284 end years in
+    the 2018 dump, 215 of the latter "ending" before they began): place#246.
+    """
+    beg = int(beg_yr) if beg_yr not in (None, 0) else None
+    end = int(end_yr) if end_yr not in (None, 0, STILL_EXISTING) else None
+    if beg is None:
+        return lifespan(end=end)
+    ts = {"start": {"in": beg}}
+    if end is not None:
+        ts["end"] = {"in": end}
     return [ts]
+
+
+def build_point(x_coord, y_coord):
+    """GeoJSON point from TGAZ's text coordinates, or None where unknown.
+
+    TGAZ writes 0 for a coordinate it does not have: in the 2018 dump 1,219
+    records are (0, 0) and 4,903 more have a latitude but longitude 0, which
+    put them on the Greenwich meridian. CHGIS covers East and Central Asia and
+    Russia (smallest real longitude 1.0), so a zero is never a position.
+    """
+    try:
+        x = float(x_coord)
+        y = float(y_coord)
+    except (ValueError, TypeError):
+        return None
+    if x == 0 or y == 0 or not (-180 <= x <= 180 and -90 <= y <= 90):
+        return None
+    return {"type": "Point", "coordinates": [x, y]}
 
 
 def build_document(row, lookups):
@@ -205,14 +230,9 @@ def build_document(row, lookups):
 
     # ── Geometry ──
     geometries = []
-    try:
-        x = float(x_coord)
-        y = float(y_coord)
-        if -180 <= x <= 180 and -90 <= y <= 90:
-            geom = {"type": "Point", "coordinates": [x, y]}
-            geometries.append(enrich_geometry(geom, timespans=timespans or None))
-    except (ValueError, TypeError):
-        pass
+    geom = build_point(x_coord, y_coord)
+    if geom:
+        geometries.append(enrich_geometry(geom, timespans=timespans or None))
 
     # ── Types ──
     types = []
