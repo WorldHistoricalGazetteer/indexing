@@ -58,7 +58,7 @@ silently omitting places that should have matched. ✅ **Remediated the same day
 | `toponyms` rebuilt and promoted | alias `toponyms` → `toponyms_temporal-20260731t160000z`, 72,703,741 docs |
 | **Symphonym embeddings** | **72,703,741 / 72,703,741 = 100.0%** — no backfill outstanding. Sampled `ukhc` names added on 20 Aug: real 128-d int8 vectors (112/128 non-zero), so the names-only refresh path embeds correctly too |
 | ccodes | 49,731,096 (97.15%, was 73.90%) |
-| AAT types on places | 51,014,923 (99.7%) |
+| AAT types on places | ~~51,014,923 (99.7%)~~ **WRONG** (place#402): that counted documents with *any* type. `aat_ids` were on ~6% until the 22 Dec 2026 re-run; see `aat-typing-status.md` |
 | `gn` alternate names (the `update_merge` loss) | recovered — `gn:2643743` (London) carries 185 toponyms; 17,210,516 toponyms attest `gn` |
 | `wd` links / geoshapes | 3,093,094 docs with links; 51,094 areal geometries |
 | toponyms infix-ngram mapping (place#127) | retained through the rebuild — `name.{keyword,ngram,prefix,raw}` |

@@ -1,6 +1,6 @@
 # AAT place-type coverage — status & the road ahead
 
-> **Updated:** 12 July 2026 (after the TGN → AAT backfill). Companion to
+> **Updated:** 22 December 2026 (coverage re-run, place#402). Companion to
 > `plan-outstanding-2026-07.md` §2. Purpose: a single view of which sources are
 > typed against the Getty **AAT** hierarchy, what remains, and the note for the
 > public `/development` list.
@@ -19,19 +19,48 @@ work. Two §7 items depend directly on this coverage:
 So **until a source is typed, its records can't be filtered or faceted by place
 type.** Getting everything typed is a multi-month, source-by-source effort.
 
-## Coverage (re-audited 12 Jul 2026, prod `places`, after the backfills)
+## Coverage (measured 22 Dec 2026, live `places`, after the place#402 re-run)
 
-| Band | Namespaces (records · AAT coverage) |
-|------|-------------------------------------|
-| **100%** | tgn (NEW, ~3M) · chgis · hgis · og · ofs · un · **iv · clio · po · nl · dgsd · dp · ukhc (all NEW)** |
-| **~92–99%** | alc 99% · **whg 99% (NEW)** · ohm 93% · **tm 92% (NEW; rest = `people`/`kleros`, left untyped)** |
-| **70–85%** | gn 85% · osm 85% · wd 75% · pl 72% |
-| **ZERO** | **gb (1.17M)** — the only remaining zero |
+Share of documents carrying `types.aat_ids`. Count documents with `aat_ids`, never
+documents with *any* type: that mistake is how 6% was once reported as 99.7%.
 
-**What got done 2026-07-12:** TGN (`processing/tgn_aat_backfill.py`) + a curated
-`processing/manual_aat_maps.py` (namespace+identifier maps, an `aat:<id>` extractor,
-and a whg free-text `sourceLabel` map) wired into `aat_enrich.augment_doc` — driving
-both the live backfill (`apply_aat_enrich --namespace <ns>`) and future ingestion.
+| ns | documents | with `aat_ids` | share |
+|----|----------:|---------------:|------:|
+| gn | 13,454,817 | 13,331,268 | 99.1% |
+| osm | 20,622,228 | 19,432,398 | 94.2% |
+| wd | 11,459,393 | 9,165,396 | 80.0% |
+| tgn | 2,991,143 | 2,991,143 | 100.0% |
+| ohm | 947,387 | 892,198 | 94.2% |
+| whg | 331,541 | 202,666 | 61.1% |
+| pl | 38,796 | 31,878 | 82.2% |
+| tm | 64,196 | 59,310 | 92.4% |
+| chgis | 81,292 | 81,292 | 100.0% |
+| gb | 1,174,449 | 0 | 0.0% |
+| un | 247 | 247 | 100.0% |
+| dp | 2,599 | 2,599 | 100.0% |
+| nl | 4,363 | 4,363 | 100.0% |
+| ukhc | 92 | 92 | 100.0% |
+| vob_rd | 674 | 674 | 100.0% |
+| vob_rc | 55 | 55 | 100.0% |
+| vob_cty | 65 | 65 | 100.0% |
+| vob_lgd | 2,056 | 2,056 | 100.0% |
+| kain_par | 23,177 | 22,628 | 97.6% |
+| iv | 24,000 | 24,000 | 100.0% |
+| dgsd | 3,828 | 3,827 | 100.0% |
+| ofs | 16,296 | 16,296 | 100.0% |
+| og | 6,260 | 6,260 | 100.0% |
+| hgis | 14,105 | 14,105 | 100.0% |
+| alc | 18,223 | 18,043 | 99.0% |
+| po | 9,017 | 9,017 | 100.0% |
+| clio | 15,690 | 15,690 | 100.0% |
+| **all** | **51,305,989** | **46,327,566** | **90.3%** |
+
+`types.aat_paths` matches `aat_ids` on every namespace except `tgn` (17 short).
+
+**Why the July figures vanished:** the 5-6 August H3/ccode rebuild rewrote `final/`
+after `aat_enrich` had run and carried the stage forward as completed. The index
+gate (`processing/index_freshness.py`) now refuses that. GeoNames/OSM/OHM crosswalk
+errors were corrected first: `aat-crosswalk-2026-12/`.
 
 ## What remains
 
@@ -45,7 +74,7 @@ both the live backfill (`apply_aat_enrich --namespace <ns>`) and future ingestio
   legitimately untypeable.
 - **Cross-cutting (§2/§7):** the `type_mappings` index + post-retrieval consanguinity
   engine, and the AAT-based type-facet UI (server facets on `aat_ids` with friendly
-  labels + a hierarchical filter) — the visible §7 payoff now that coverage is high.
+  labels + a hierarchical filter) — the visible §7 payoff.
 
 ---
 
