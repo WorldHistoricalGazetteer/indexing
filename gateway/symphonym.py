@@ -220,6 +220,15 @@ def _crc_layout_dir(base: str, repo_hf: Path, data_version: str,
     return repo_hf
 
 
+def _declared_version(repo_hf: Path) -> str:
+    """``version`` from ``hf/config.json`` without its ``v``; "7" if undeclared."""
+    try:
+        declared = json.loads((repo_hf / "config.json").read_text()).get("version")
+    except (OSError, ValueError):
+        declared = None
+    return str(declared or "7").lstrip("v")
+
+
 def _resolve_model_dir(repo_hf: Path | None = None) -> Path:
     """Locate the Symphonym model directory.
 
@@ -265,7 +274,9 @@ def _resolve_model_dir(repo_hf: Path | None = None) -> Path:
     # 3/4. CRC split layout. IX3_BASE (flash) FIRST — a serving path should not
     #      default to the hard mount, and whichever base wins is the one whose
     #      paths get symlinked into hf/ for next time.
-    data_version = os.getenv("SYMPHONYM_DATA_VERSION", "7")
+    # The version the tracked config declares, so weights, vocabulary and config
+    # cannot name different generations (place#291).
+    data_version = os.getenv("SYMPHONYM_DATA_VERSION") or _declared_version(repo_hf)
     for candidate, base in (("ix3", os.getenv("IX3_BASE", "/vast/ishi")),
                             ("ix1", os.getenv("IX1_BASE", "/ix1/ishi"))):
         resolved = _crc_layout_dir(base, repo_hf, data_version, candidate)
@@ -283,6 +294,26 @@ def _resolve_model_dir(repo_hf: Path | None = None) -> Path:
             "Cannot locate Symphonym model. Set SYMPHONYM_MODEL_DIR or ensure "
             "hf/ has model weights + vocab/, or that the CRC paths are available.")
     return repo_hf  # Return anyway; SymphonymModel will raise on missing files
+
+
+def vocab_mismatch(model_dir: Path) -> str | None:
+    """Why ``model_dir``'s vocabulary is not the one its config describes, or None.
+
+    ``config.json`` is tracked in git while the weights and vocabulary beside it
+    can be untracked symlinks, so the two can drift apart (place#291: a v8
+    config over a v7 vocabulary). Embedding with such a pair writes vectors of
+    the wrong generation that nothing downstream can detect.
+    """
+    config = json.loads((model_dir / "config.json").read_text())
+    expected = config.get("vocab_size")
+    if not expected:
+        return None
+    vocab = json.loads((model_dir / "vocab" / "char_vocab.json").read_text())
+    actual = len(vocab.get("char_to_id", vocab))
+    if actual == expected:
+        return None
+    return (f"{model_dir}: config.json (version {config.get('version')}) expects "
+            f"{expected} characters but vocab/ holds {actual}")
 
 
 def model_version() -> str | None:
@@ -364,7 +395,13 @@ def get_model():
     # for the same reason, and RAISES on expiry so the caller gets a fast, legible
     # failure — `app.lifespan` logs it and the gateway comes up without phonetic
     # search, instead of never coming up at all.
-    outcome = LOAD_GUARD.run(SymphonymModel, model_dir=model_dir, device="cpu")
+    def load():
+        mismatch = vocab_mismatch(Path(model_dir))
+        if mismatch:
+            raise RuntimeError(f"Refusing mismatched Symphonym model: {mismatch}")
+        return SymphonymModel(model_dir=model_dir, device="cpu")
+
+    outcome = LOAD_GUARD.run(load)
     if not outcome.ok:
         if outcome.status in ("timeout", "tripped", "saturated"):
             raise TimeoutError(

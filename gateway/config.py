@@ -102,7 +102,7 @@ INFLIGHT_SWEEP_SECONDS = float(os.getenv("GATEWAY_INFLIGHT_SWEEP_SECONDS", "30")
 
 # Symphonym model
 SYMPHONYM_MODEL_DIR = os.getenv("SYMPHONYM_MODEL_DIR", "")  # empty = auto-detect
-SYMPHONYM_DATA_VERSION = os.getenv("SYMPHONYM_DATA_VERSION", "7")
+SYMPHONYM_DATA_VERSION = os.getenv("SYMPHONYM_DATA_VERSION", "8")
 
 
 def get_elastic_password() -> str | None:
