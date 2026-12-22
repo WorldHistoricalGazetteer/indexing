@@ -422,6 +422,23 @@ def _iter_jsonl(path: Path):
                 yield json.loads(line)
 
 
+def _load_aat(data_dir: Optional[Path] = None):
+    """``(mappings, hierarchy)`` for AAT enrichment, or None if unavailable.
+
+    The hierarchy file is generated on the host, not tracked. Its absence must
+    not block a contributor's publish, so it is logged and counted instead.
+    """
+    from processing.aat_data_lookup import (load_aat_hierarchy,
+                                            load_all_aat_mappings)
+    from processing.aat_enrich import DEFAULT_DATA_DIR
+    data_dir = data_dir or DEFAULT_DATA_DIR
+    try:
+        return load_all_aat_mappings(data_dir), load_aat_hierarchy(data_dir)
+    except FileNotFoundError as exc:
+        logger.error("AAT enrichment unavailable: %s", exc)
+        return None
+
+
 def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
                    reader: Any = None, overlay_label: str = "none",
                    log: logging.Logger = logger) -> dict[str, int]:
@@ -440,6 +457,7 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
     written to temps and renamed only on clean exit, so a refusal leaves no
     half ``final/`` behind. ``has_geom`` / ``geom_ref`` / ``geom_class`` are
     never rewritten here."""
+    from processing.aat_enrich import augment_doc
     from processing.ccode_enrichment import resolve_ccodes_for_doc_exact
     from processing.h3_merge import _apply_patch_to_doc
     from processing.h3_stage import _build_h3_patch
@@ -454,6 +472,9 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
     stats: Counter = Counter()
     country_index = None
     missing: list[str] = []
+    aat = _load_aat()
+    if aat is None:
+        stats["aat_unavailable"] = 1
 
     with atomic_staged_snapshot(final_dir / "places.jsonl", final_dir / "places.parquet",
                                 label=f"whg:{dataset_id} final") as out:
@@ -501,6 +522,10 @@ def enrich_dataset(dataset_id: str, *, country_index_factory: Callable[[], Any],
                     stats[f"ccodes_{outcome}"] += 1
             else:
                 stats["ccodes_kept"] += 1
+
+            if aat is not None:
+                doc, _seen, augmented = augment_doc(doc, *aat, namespace="whg")
+                stats["types_aat_augmented"] += augmented
 
             if _has_uncovered_geometry(doc):
                 stats["uncovered"] += 1
