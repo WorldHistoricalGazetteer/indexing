@@ -74,6 +74,9 @@ from typing import Any
 __all__ = [
     "attested_at",
     "attested_window",
+    "to_astronomical",
+    "DEEP_TIME",
+    "pbf_attestation_year",
     "lifespan",
     "bounded",
     "apply_closure",
@@ -118,6 +121,42 @@ def representable_year(year: int | None) -> int | None:
     if year is None:
         return None
     return year if YEAR_MIN <= year <= YEAR_MAX else None
+
+
+#: From this far back a year is a round geological figure and is never shifted
+#: (the same rule as whg3 ``utils/years.py``).
+DEEP_TIME = -100_000
+
+
+def to_astronomical(year: "int | None") -> "int | None":
+    """A historical year in astronomical numbering (-500 -> -499), place#369.
+
+    Astronomical numbering (ISO 8601: year 0 is 1 BCE) is what the index is
+    moving to. Sources that number historically (``-500`` = 500 BCE: Pleiades,
+    Trismegistos, TGN, Wikidata's JSON dump) convert at extract, here.
+    Historical numbering has no year 0; a 0 is returned unchanged.
+    """
+    if year is not None and DEEP_TIME < year < 0:
+        return year + 1
+    return year
+
+
+def pbf_attestation_year(pbf_path, label: str = "osm") -> int:
+    """Year an OSM planet dump attests, from its replication timestamp.
+
+    The PBF header is the dump's own claim about itself; without it, fall back
+    to :func:`source_release_year`.
+    """
+    try:
+        import osmium
+
+        header = osmium.io.Reader(str(pbf_path)).header()
+        stamp = header.get("osmosis_replication_timestamp")
+        if stamp:
+            return int(str(stamp)[:4])
+    except Exception as exc:
+        print(f"WARN: could not read replication timestamp from {pbf_path}: {exc}")
+    return source_release_year(pbf_path, label=label)
 
 
 def _clean(ts: dict[str, Any]) -> list[dict[str, Any]]:

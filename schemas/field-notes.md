@@ -47,6 +47,10 @@ A parser can split on `## ` headings and read the pipe-delimited tables.
 | `types[].sourceLabel` | keyword | The composed original source token, e.g. `place=city` (OSM), `P.PPL` (GeoNames), `Q515` (Wikidata). |
 | `types[].aat_ids` | long | Getty AAT concept ids mapped from the native type (cross-vocabulary harmonisation). |
 | `types[].aat_paths` | keyword | Materialised AAT ancestor paths for each mapped concept (enables hierarchical/consanguinity type filtering). |
+| `types[].scheme` | keyword | IRI of the vocabulary the type comes from (AAT, Wikidata, GeoNames ontology, OSM map features, Pleiades place types). Absent for a source's own local categories. Added by `processing/type_schemes.py` (place#305). |
+| `types[].schemeVersion` | keyword | Vocabulary version, only where known (none today). |
+| `types[].uri` | keyword | The concept's URI; for OSM/OHM the wiki tag page, which keeps the tag key (`Tag:waterway=stream`). |
+| `types[].conceptLabel` | keyword | The concept's own human-readable label. `identifier` and `label` are unchanged until consumers move. |
 | `links[].type` | keyword | The link/match relation: `seeAlso` (external reference, dominant), `closeMatch` / `exactMatch` (identity assertions), `primaryTopicOf`, etc. Note: `links` are external references for display/provenance — the co-reference *graph* used for clustering lives in the hard-link overlay, not here. |
 | `links[].identifier` | keyword | The link target — an external URI or authority id (e.g. a Wikipedia URL, `wd:Q90`, a Getty/VIAF id). |
 | `boundary` | keyword | Present (non-empty) marks the record as a boundary of a given kind; the value is the boundary type (e.g. `polity` (Cliopatria), `period` (PeriodO), `historic-county` (UKHC), `administrative` (OSM)). Feeds the spatial "Space/Area" filters. |

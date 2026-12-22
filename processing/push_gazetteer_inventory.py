@@ -378,6 +378,24 @@ def _published_temporal_extent(namespace: str) -> list[int | None]:
     return [start, end]
 
 
+def _source_year(namespace: str) -> int | None:
+    """When the source was compiled (place#288), where it differs from coverage.
+
+    ``temporal_extent`` is the span of history described. A source flagged
+    ``source_year_from_extent`` aggregates to its compilation year instead, so
+    that year is published as ``source_year`` (read from the aggregate, so it
+    moves with a refresh). An explicit ``source_year`` in ``AUTHORITIES`` wins.
+    """
+    for auth in AUTHORITIES:
+        if auth.get("namespace") != namespace:
+            continue
+        if auth.get("source_year") is not None:
+            return auth["source_year"]
+        if auth.get("source_year_from_extent"):
+            return _read_temporal_extent(namespace)[1]
+    return None
+
+
 def _read_record_count(namespace: str) -> int:
     """Pull record_count from the temporal_extent aggregate (recorded there).
 
@@ -635,6 +653,8 @@ def build_inventory_payload(
             "h3_coverage_coarse": _coarsen_coverage(h3),
             "temporal_extent": _published_temporal_extent(ns),
         }
+        if (vintage := _source_year(ns)) is not None:
+            entry["source_year"] = vintage
         entry.update(_attribution_fields(meta))
         entry.update(_download_fields(meta, entry["record_count"]))
         lm = _last_modified(ns)
@@ -680,6 +700,8 @@ def build_single_authority_entry(namespace: str) -> dict[str, Any]:
         "h3_coverage_coarse": _coarsen_coverage(_read_h3_coverage(namespace)),
         "temporal_extent": _published_temporal_extent(namespace),
     }
+    if (vintage := _source_year(namespace)) is not None:
+        entry["source_year"] = vintage
     entry.update(_attribution_fields(meta))
     entry.update(_download_fields(meta, entry["record_count"]))
     lm = _last_modified(namespace)

@@ -745,6 +745,8 @@ AUTHORITIES = [
         # territories whose history has no stated range — publish no extent
         # rather than a snapshot year posing as coverage.
         'coverage_extent': [],
+        # place#288: the aggregate's year is the vintage of the compilation.
+        'source_year_from_extent': True,
         'redistributable': False,  # Native Land data-sovereignty: redistribution by explicit permission
         # Verified 2026-06-06: Native Land Digital "Data Sovereignty Treaty" (OCAP®)
         # — bespoke terms, NOT CC0/SPDX: NON-COMMERCIAL only, redistribution by
@@ -862,6 +864,8 @@ AUTHORITIES = [
         # place#288: a current-boundaries snapshot (aggregate = 2025) — publish
         # no coverage range rather than the snapshot year.
         'coverage_extent': [],
+        # place#288: the aggregate's year is the vintage of the compilation.
+        'source_year_from_extent': True,
         'redistributable': True,  # UN geodata — already committed as reference geometry
         # TWO-TIER SOURCE, adopted 2026-08-05 (place#173).
         #
@@ -1066,6 +1070,8 @@ AUTHORITIES = [
         # is ALIGNED to, not the span described. The ancient parishes are
         # centuries older, so publish an open start up to that snapshot.
         'coverage_extent': [None, 1851],
+        # place#288: the aggregate's year is the vintage of the compilation.
+        'source_year_from_extent': True,
         'description': ('Boundaries of the ancient parishes, townships and places '
                         'of England & Wales before 1850 (~23k polygons), aligned to '
                         'the 1851 census. Kain & Oliver, via the Cambridge Group '

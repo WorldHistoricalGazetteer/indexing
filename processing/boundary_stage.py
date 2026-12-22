@@ -53,6 +53,7 @@ from processing.settings import (
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
     STAGED_RUNS_DIR,
 )
+from processing.temporal import pbf_attestation_year
 from processing.stage_writers import write_runtime_history_event, write_stage_event
 from processing.staging_orchestrator import update_namespace_stage_status
 
@@ -283,7 +284,11 @@ def run_boundary_stage(
         out.write(json.dumps(payload, ensure_ascii=True) + "\n")
         extracted_count += 1
 
-    processor = BoundaryPassProcessor(add_patch, namespace)
+    processor = BoundaryPassProcessor(
+        add_patch, namespace,
+        # The source PBF, not the prefiltered copy: its header dates the dump.
+        attested_year=pbf_attestation_year(pbf_file) if namespace == "osm" else None,
+    )
 
     # Per-shard geom_store staging file. Concurrent shards must not write to
     # the same ``*.bin`` so each shard gets its own namespace key, picked up

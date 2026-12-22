@@ -36,11 +36,11 @@ from processing.utilities import stream_file
 
 
 def normalize_lst(name, lang="und"):
-    """Ensure toponym is in LST format (name@lang)."""
+    """``name@lang``. Always appends: GeoNames values are bare names, and one
+    containing ``@`` ("Ali @ I") was taken as already tagged, which made the
+    rest of the name its language. Readers split on the LAST ``@``."""
     if not name:
         return None
-    if "@" in name:
-        return name
     return f"{name}@{lang}"
 
 
@@ -72,6 +72,15 @@ def parse_year(year_str):
         if m:
             return int(m.group(1))
     return None
+
+
+#: ``isolanguage`` values that mark an identifier, not a name. The last four were
+#: indexed as toponyms (place#249): lauc 71,605, uicn 10,649, geoid 939 and
+#: nuts 629 in the live index, all bare codes.
+NON_NAME_CODES = frozenset({
+    "post", "iata", "icao", "faac", "unlc", "tcid", "abbr",
+    "lauc", "uicn", "geoid", "nuts",
+})
 
 
 def parse_alternatename_line(line):
@@ -112,7 +121,7 @@ def parse_alternatename_line(line):
         )
 
     # Skip non-linguistic entries (postal codes, airport codes, etc.).
-    if lang_code in {"post", "iata", "icao", "faac", "unlc", "tcid", "abbr"}:
+    if lang_code in NON_NAME_CODES:
         return (None,)
 
     if not value:

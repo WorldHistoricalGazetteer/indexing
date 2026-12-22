@@ -25,7 +25,8 @@ from processing.helpers import (enrich_geometry, write_staged_place_doc,
                                language_subtag_or_none, record_rejected_name_subkey,
                                report_rejected_name_subkeys)
 from processing.settings import DATA_DIR, OSM_STATE_FILE
-from processing.temporal import attested_at, dated_or_attested, parse_osm_year
+from processing.temporal import (attested_at, dated_or_attested, parse_osm_year,
+                                 pbf_attestation_year)
 
 # ---------------- CONFIG ----------------
 CHECKPOINT_INTERVAL = 50000
@@ -104,24 +105,8 @@ _ATTESTATION_YEAR: int | None = None
 
 
 def resolve_attestation_year(pbf_path) -> int:
-    """Year this planet dump attests, from its replication timestamp.
-
-    Falls back to the file's mtime, then to the current year — a dump with no
-    header timestamp is odd but not a reason to abort an ingest.
-    """
-    try:
-        header = osmium.io.Reader(str(pbf_path)).header()
-        stamp = header.get("osmosis_replication_timestamp")
-        if stamp:
-            return int(str(stamp)[:4])
-    except Exception as exc:
-        print(f"WARN: could not read replication timestamp from {pbf_path}: {exc}")
-    # The PBF header is the dump's own claim about itself and is preferred above.
-    # Everything below is the shared convention — see
-    # `processing.temporal.source_release_year` for why this was one of three
-    # private copies and why the final fallback announces itself.
-    from processing.temporal import source_release_year
-    return source_release_year(pbf_path, label="osm")
+    """Year this planet dump attests (shared with the boundary pass)."""
+    return pbf_attestation_year(pbf_path)
 
 
 def _attestation_timespans():
@@ -324,7 +309,16 @@ class OSMHandler(osmium.SimpleHandler):
         for a from-way area. Use ``orig_id()``, or every place_id is wrong.
         """
         if not display_name(a.tags): return
-        if self.tracker.should_skip('area'): return
+        if self.tracker.should_skip('area'):
+            # Resuming: this area was staged by the earlier run. Its way id must
+            # still be recorded, or the way pass appends a LineString row for it.
+            if process_tags(a.tags):
+                try:
+                    self.wkbfab.create_multipolygon(a)
+                    self.area_way_ids.add(a.orig_id())
+                except Exception:
+                    pass
+            return
         self.candidates['area'] += 1
 
         # The source-specific tag gate is `process_tags` itself, deliberately:

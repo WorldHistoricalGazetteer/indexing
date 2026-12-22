@@ -14,7 +14,7 @@ from processing.helpers import (
     write_staged_place_doc,
 )
 from processing.settings import DATA_DIR
-from processing.temporal import attested_window
+from processing.temporal import attested_window, to_astronomical
 
 NAMESPACE = "pl"
 
@@ -50,7 +50,9 @@ def extract_geometries(pleiades_record):
         # place is attested somewhere within it (place#164). Encoding it as
         # start.in/end.in claimed the place was alive across the whole span
         # and dead outside it.
-        timespans = attested_window(loc.get('start'), loc.get('end')) or None
+        # Pleiades numbers years historically (-30 is 30 BC): place#369.
+        timespans = attested_window(to_astronomical(loc.get('start')),
+                                    to_astronomical(loc.get('end'))) or None
 
         geom_entry = enrich_geometry(geometry, timespans=timespans,
                                      geom_key=f"{place_id}_{idx}")
@@ -96,8 +98,8 @@ def extract_toponyms(pleiades_record):
             toponym_entry = {'toponym_id': toponym_id}
 
             # Add temporal information as timespans array
-            start = name_obj.get('start')
-            end = name_obj.get('end')
+            start = to_astronomical(name_obj.get('start'))
+            end = to_astronomical(name_obj.get('end'))
             if start is not None or end is not None:
                 timespan = {}
                 if start is not None:
@@ -122,9 +124,9 @@ def extract_toponyms(pleiades_record):
             entry = {'toponym_id': f"{name}@{lang if lang == 'und' or 'Latn' in lang else lang + '-Latn'}"}
             timespan = {}
             if name_obj.get('start') is not None:
-                timespan['start'] = {'in': name_obj['start']}
+                timespan['start'] = {'in': to_astronomical(name_obj['start'])}
             if name_obj.get('end') is not None:
-                timespan['end'] = {'in': name_obj['end']}
+                timespan['end'] = {'in': to_astronomical(name_obj['end'])}
             if timespan:
                 entry['timespans'] = [timespan]
             toponyms.append(entry)

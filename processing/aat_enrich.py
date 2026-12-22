@@ -15,6 +15,9 @@ Both arrays are parallel: ``len(aat_paths) <= len(aat_ids)`` (an aat_id
 without a hierarchy entry contributes only the id; the path slot is omitted
 to keep `aat_paths` sane for prefix queries).
 
+It also adds each entry's vocabulary (``scheme``, ``uri``, ``conceptLabel``;
+place#305) through :mod:`processing.type_schemes`, for every namespace.
+
 Writes back to ``staged/{ns}/final/places.{jsonl,parquet}`` in place — the
 ``final/`` snapshot remains the authoritative pre-index dataset, now with
 AAT enrichment included. Downstream stages (``temporal_extent``, tile gen,
@@ -46,6 +49,7 @@ from processing.aat_data_lookup import (
 )
 from processing.manual_aat_maps import resolve_manual_aat
 from processing.index_freshness import record_aat_enrich
+from processing.type_schemes import add_type_schemes, load_concept_labels
 from processing.settings import (
     STAGED_BASE_DIR,
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
@@ -343,6 +347,7 @@ def run_aat_enrich(
     mappings = load_all_aat_mappings(data_dir)
     hierarchy = load_aat_hierarchy(data_dir)
     _require_vocab_for(namespace, mappings, data_dir)
+    concept_labels = load_concept_labels(data_dir)
 
     out_dir = Path(STAGED_BASE_DIR) / namespace / "final"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -362,6 +367,7 @@ def run_aat_enrich(
         for doc in _iter_source_docs(namespace):
             docs_seen += 1
             new_doc, n_seen, n_aug = augment_doc(doc, mappings, hierarchy)
+            new_doc = add_type_schemes(new_doc, concept_labels, hierarchy)
             if n_aug:
                 docs_augmented += 1
             types_seen += n_seen
