@@ -62,6 +62,8 @@ def _fixture(path):
               start="-0146", end="0450"),
         _term("9-en", "Bologna", "en", pred="prefLabelGVP",
               kind="OfficialName"),
+        # A later per-language prefLabel must not displace the GVP title.
+        _term("10-es", "Bolonia", "es", pred="prefLabel"),
         # One spelling, published both as a historic and as a current term.
         _term("100", "Bononia", historic="historic", end="-0001"),
         _term("101", "Bononia"),
@@ -127,7 +129,7 @@ class TgnExtractTests(unittest.TestCase):
 
     def test_code_terms_are_not_names(self):
         self.assertEqual(set(self.toponyms),
-                         {"Felsina@en", "Bologna@en", "Bononia@und"})
+                         {"Felsina@en", "Bologna@en", "Bolonia@es", "Bononia@und"})
         self.assertEqual(self.docs["tgn:1000001"]["title"], "Bologna")
 
     def test_place_with_only_a_code_is_not_lost(self):

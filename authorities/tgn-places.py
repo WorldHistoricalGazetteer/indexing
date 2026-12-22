@@ -179,8 +179,13 @@ def build_side_index(zip_path):
             if isinstance(obj, tuple): continue  # Skip literals
             tgn_id = subj.split("/tgn/")[-1]
 
-            if pred.endswith("prefLabelGVP") or pred.endswith("prefLabel"):
+            # prefLabelGVP (Getty's one default name) wins. A concept also has
+            # a prefLabel per language, and taking the last of those in file
+            # order titled Paris "París" and Germany in Arabic.
+            if pred.endswith("prefLabelGVP"):
                 place_pref[tgn_id] = obj
+            elif pred.endswith("prefLabel"):
+                place_pref.setdefault(tgn_id, obj)
 
             place_terms[tgn_id].append(obj)
 
