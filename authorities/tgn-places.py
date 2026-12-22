@@ -3,7 +3,7 @@
 TGN Ingestion (Refined Production Version)
 1. Inverted PlaceMap (Place -> Concept)
 2. Strict Predicate Matching (prefLabel, altLabel only)
-3. Semantic Title Selection (Uses prefLabel for title if available)
+3. Semantic Title Selection (English preferred term, else prefLabelGVP)
 """
 
 import zipfile
@@ -13,7 +13,7 @@ import os
 import re
 import time
 from pathlib import Path
-from collections import defaultdict
+from collections import Counter, defaultdict
 from processing.helpers import (
     enrich_geometry,
     compute_h3_fields,
@@ -155,7 +155,8 @@ def build_side_index(zip_path):
     # 3. Term Definitions (+ term-level temporal: estStart/estEnd = name-in-use)
     term_literals = {}
     place_terms = defaultdict(list)
-    place_pref = {}
+    place_pref = {}  # concept_id -> prefLabelGVP term
+    place_prefs = defaultdict(list)  # concept_id -> prefLabel terms, file order
     term_dates = {}  # term_uri -> [start, end]  (Getty name-in-use dates)
 
     VALID_LABEL_PREDS = ("prefLabelGVP", "altLabel", "prefLabel")
@@ -179,13 +180,13 @@ def build_side_index(zip_path):
             if isinstance(obj, tuple): continue  # Skip literals
             tgn_id = subj.split("/tgn/")[-1]
 
-            # prefLabelGVP (Getty's one default name) wins. A concept also has
-            # a prefLabel per language, and taking the last of those in file
-            # order titled Paris "París" and Germany in Arabic.
+            # prefLabelGVP is Getty's one default name; a concept also has a
+            # prefLabel per language, from which the English one titles the
+            # place (make_doc). altLabel never titles.
             if pred.endswith("prefLabelGVP"):
                 place_pref[tgn_id] = obj
             elif pred.endswith("prefLabel"):
-                place_pref.setdefault(tgn_id, obj)
+                place_prefs[tgn_id].append(obj)
 
             place_terms[tgn_id].append(obj)
 
@@ -222,7 +223,8 @@ def build_side_index(zip_path):
     print(f"  ✓ {len(relation_dates):,} places with relation dates")
 
     return (coordinates, place_map, term_literals, place_pref, place_terms,
-            place_types, term_dates, relation_dates, historic_terms, code_terms)
+            place_types, term_dates, relation_dates, historic_terms, code_terms,
+            place_prefs)
 
 
 def index_tgn(zip_path):
@@ -232,7 +234,8 @@ def index_tgn(zip_path):
 
     (coordinates, place_map, term_literals, place_pref, place_terms,
      place_types, term_dates, relation_dates,
-     historic_terms, code_terms) = build_side_index(zip_path)
+     historic_terms, code_terms, place_prefs) = build_side_index(zip_path)
+    title_sources = Counter()
 
     # --- SANITY CHECK ---
     print("\n🔎 RUNNING SANITY CHECK (First 5 records)...")
@@ -323,16 +326,26 @@ def index_tgn(zip_path):
         if not toponyms:
             return None
 
-        # Title selection
+        # Title selection: the preferred term tagged `en`, else the first
+        # tagged `en-*`, else prefLabelGVP, else the first toponym. Only terms
+        # in `names` qualify, so the title is always an emitted toponym.
+        preferred = [u for u in place_prefs.get(tgn_id, []) if u in names]
+        english = ([u for u in preferred if term_literals[u][1].lower() == "en"]
+                   or [u for u in preferred
+                       if term_literals[u][1].lower().startswith("en-")])
+        gvp = place_pref.get(tgn_id)
         title = None
-        if tgn_id in place_pref:
-            pref_uri = place_pref[tgn_id]
-            if pref_uri in names:
-                title = term_literals[pref_uri][0]
-        if not title and toponyms:
+        source = "first_toponym"
+        if english:
+            title, source = term_literals[english[0]][0], "english"
+        elif gvp in names:
+            title, source = term_literals[gvp][0], "gvp"
+        if not title:
             title = toponyms[0]["toponym_id"].rsplit("@", 1)[0]
+            source = "first_toponym"
         if not title:
             return None  # truly unnamed — skip
+        title_sources[source] += 1
 
         place_id = f"tgn:{tgn_id}"
         # TGN place types are AAT concept ids (see load_place_types): emit one
@@ -428,6 +441,10 @@ def index_tgn(zip_path):
 
     total_count = count + count_nogeom
     print(f"\n  Pass 2 done: {count_nogeom:,} places without geometry")
+    print(f"  Titles: {title_sources['english']:,} English preferred term, "
+          f"{title_sources['gvp']:,} prefLabelGVP fallback, "
+          f"{title_sources['first_toponym']:,} first-toponym fallback "
+          f"(of {total_count:,})")
     print(f"\n✓ DONE: {total_count:,} total places in {(time.time() - start_time) / 60:.1f} min")
 
 

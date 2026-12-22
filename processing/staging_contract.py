@@ -298,7 +298,7 @@ def validate_temporal_extent_aggregate(record: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 # Documented here so Batch 12 consumers (clustering/sqlite_overlay.py,
 # clustering/harvest/hard_links_staged.py, clustering/harvest/loc_links.py,
-# clustering/harvest/contributor_replay.py) share a single source of truth for
+# clustering/harvest/tgn_wd_links.py, clustering/harvest/contributor_replay.py) share a single source of truth for
 # the schema. The actual database is built on CRC and shipped to Pitt via
 # atomic-swap; the gateway opens it read-only.
 
