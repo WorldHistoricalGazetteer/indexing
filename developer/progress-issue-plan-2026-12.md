@@ -353,3 +353,12 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   12627721 (runs/<run>/diff_osm_names.sbatch).
 - Note: the merge's automatic backup rotation pruned index-20261211T081706Z.sqlite
   (pre-rebuild geom index). /ix1/ishi/backups/geom now holds only 23 Dec copies.
+
+- OSM name drop EXPLAINED (diff jobs 12627721/12627807): on the 20,622,227 common docs
+  505,882 entries removed, 4,961 added; new docs add the rest of the net -361,336.
+  Removed = affixes, genitive, word_stress, etymology, pronunciation, left/right,
+  source, dates etc. (intended). Exception fixed (0702fac, deployed): <lang>:iso15919
+  (9,702 kn + 126 bare) now <lang>-Latn. Job 12627929 (patch_iso.sbatch, afterok chain
+  12623487) re-patches osm+ohm extract/boundary_merged/final; counts must show additions only.
+- FOLLOW-UP (not blocking): dated names (name:-2007, name:de:-1945, name:1938) are former
+  names; previously stored with a date as "language", now dropped. They need timespans.
