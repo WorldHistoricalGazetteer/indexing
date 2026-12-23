@@ -265,3 +265,9 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - 08:13 UTC: shard 19 SAVED (2,297 patches, all with index entries, none past end of .bin).
   Rescue: 32/36 done. Before the append, confirm every empty rescue file is a geometry error or tag
   rejection in its log. Double-close bug fixed (d267a09).
+- Rescue 36/36 done. 27 empty = 22 geometry errors, 4 unassemblable, 1 tag-rejected. 6 new boundaries
+  appended to shard_19 (now 2,303); total 73,810 patches. TRAP: a hand-written sbatch does not inherit
+  `GEOM_STORE_STAGING_DIR` — rescue geometry landed in `/vast/ishi/geom/staging`; copied the 6 into
+  the private dir and removed the rescue files from the default one. EXPORT it for the OSM chain.
+  (`pl.bin` dated 10 Dec sits in the default dir; not from this run, left alone.)
+- Finalize + boundary_merge resubmitted as **12622174**.
