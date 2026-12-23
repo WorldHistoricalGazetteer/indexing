@@ -262,3 +262,6 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - THEN: append shard_100..135 jsonl to `ohm/boundary/places.boundary.shard_19.jsonl` SKIPPING
   place_ids already there; `scancel -M htc 12607770`; `sbatch -M htc boundary_finalize_ohm.sbatch`.
 - For the OSM boundary chain: watch the slowest shards against the wall limit the same way.
+- 08:13 UTC: shard 19 SAVED (2,297 patches, all with index entries, none past end of .bin).
+  Rescue: 32/36 done. Before the append, confirm every empty rescue file is a geometry error or tag
+  rejection in its log. Double-close bug fixed (d267a09).
