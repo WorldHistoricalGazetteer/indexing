@@ -287,3 +287,11 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - pl + ohm chain **12622408** (h3 → ccode → aat → temporal).
 - wd (when the extract ends): geoshapes are in the private dir → merge wd.* the same way (check
   duplicate keys), then update_merge + chain. osm: boundary chain (export GEOM_STORE_STAGING_DIR).
+
+## wd extract done (23 Dec)
+
+- 12607042: 12,083,310 places (previous 11,459,393, older dump); 64,332 geoshapes.
+- Geom merge **12622547** → chain **12622548** (lost-id compare → update_merge → h3 → ccode → aat).
+  Lost ids are written to `staged/runs/<run_id>/wd_lost_ids.txt`; explain them (off-Earth removal
+  is expected) before indexing. Wikipedia links are native in the extractor now — counted in-job.
+- Still running: osm extract 12610080, pl+ohm chain 12622408.
