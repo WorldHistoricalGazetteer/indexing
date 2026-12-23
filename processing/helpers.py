@@ -1847,7 +1847,12 @@ if __name__ == "__main__":
 # from it alone rejects 41,485 real toponyms across 50 tags — `map` (Austronesian),
 # `roa` (Romance), `ber` (Berber), `nah`, `mo`, `bh`, `bat`, `gem`. That is 17% of
 # its rejections, and losing real names is worse than keeping junk.
-_LANG_SHAPE = re.compile(r'^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$')
+# OSM writes script and variant suffixes with '_' as often as '-' (`ja_kana`,
+# `ja_rm`, `zh_pinyin`, `be_x_old`, `fiu_vro`); those are names in a language.
+_LANG_SHAPE = re.compile(r'^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}|_[A-Za-z0-9]{1,12})*$')
+
+# `ar1`, `en_2`: the mapper numbering several names in one language.
+_LANG_NUMBERED = re.compile(r'^([a-z]{2,3})_?[0-9]+$')
 
 # Deprecated/retired codes still in live use in OSM.
 _LEGACY_LANG_CODES = {"mo", "bh", "sh", "in", "iw", "ji", "jw", "mly", "eml",
@@ -1857,7 +1862,10 @@ _LEGACY_LANG_CODES = {"mo", "bh", "sh", "in", "iw", "ji", "jw", "mly", "eml",
 # `simple` is an editorial register (Simple English); `en1`..`en4` are a mapper's
 # disambiguation device. An object carrying name:en1 AND name:en2 yields TWO `en`
 # names, which is correct — a place may have several names in one language.
-_LANG_NORMALISE = {"simple": "en", "en1": "en", "en2": "en", "en3": "en", "en4": "en"}
+# `al`, `jp`, `kz`, `cz` are country codes used where the language code was meant,
+# and `zht` is Traditional Chinese.
+_LANG_NORMALISE = {"simple": "en", "al": "sq", "jp": "ja", "kz": "kk", "cz": "cs",
+                   "zht": "zh-Hant"}
 
 
 def _build_language_allowlist():
@@ -1902,9 +1910,13 @@ def language_subtag_or_none(subkey):
         return _LANG_NORMALISE[subkey]
     if _LANG_ALLOWLIST is None:
         return subkey
+    numbered = _LANG_NUMBERED.match(subkey)
+    if numbered:
+        base = numbered.group(1)
+        return base if base in _LANG_ALLOWLIST else None
     if not _LANG_SHAPE.match(subkey):
         return None
-    base = subkey.split('-')[0].split('_')[0].split(':')[0].lower()
+    base = subkey.split('-')[0].split('_')[0].lower()
     return subkey if base in _LANG_ALLOWLIST else None
 
 
