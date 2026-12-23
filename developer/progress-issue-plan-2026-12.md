@@ -271,3 +271,13 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   the private dir and removed the rescue files from the default one. EXPORT it for the OSM chain.
   (`pl.bin` dated 10 Dec sits in the default dir; not from this run, left alone.)
 - Finalize + boundary_merge resubmitted as **12622174**.
+
+## Geometry merge for pl + ohm (23 Dec)
+
+- Merge dir `staged/geom-merge-pl-ohm` (hard links), job `merge_geoms.sbatch` with a duplicate-key
+  check. First run 12622203 STOPPED before merging: 269 keys with two shapes.
+- TRAP: `GeomStoreWriter` APPENDS. A re-extract into the same staging dir keeps the old run's
+  entries — delete `<ns>.bin` + `<ns>.index.json` first. (pl.bin still held the July-source run.)
+- pl also had a key bug (44 places: key numbered by source position, not geometry_index), fixed
+  42f7724. Stale pl files deleted; pl re-extract **12622237**.
+- THEN: re-link pl.* into the merge dir, `sbatch merge_geoms.sbatch`, then h3 → ccode → aat for pl, ohm.
