@@ -340,3 +340,9 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   = 1,797,679, the remainder intended non-names. ohm READY TO INDEX once 12625043 completes.
 - My first fix let in iso15919 as `iso`, Bus_Faial, alt_prefix, end_date: tightened (bba1676); job 12625043 removes
   those from the patched files (finalize 12623481 depends on it).
+
+- OSM boundary: all 32 array elements + finalize 12623481 COMPLETED. docs_written
+  20,686,190 (= extract), docs_updated 793,130, patches_unmatched 0. Geom merge
+  12623486 running, chain 12623487 queued (2026-12-23). Next: verify chain (areas
+  #406, lost ids in runs/<run>/osm_lost_ids.txt, name counts, with_aat_ids), then index.
+  A local waiter was killed once for low machine memory; jobs unaffected.
