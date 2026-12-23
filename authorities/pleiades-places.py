@@ -29,7 +29,10 @@ def extract_geometries(pleiades_record):
 
     locations = pleiades_record.get('locations', [])
 
-    for idx, loc in enumerate(locations):
+    # Keys are numbered by position in `geometries` (which becomes
+    # geometry_index), not by position in the source: skipped locations
+    # otherwise leave the stored shape under a key nothing looks up.
+    for loc in locations:
         geometry = loc.get('geometry')
         if not geometry:
             continue
@@ -55,7 +58,7 @@ def extract_geometries(pleiades_record):
                                     to_astronomical(loc.get('end'))) or None
 
         geom_entry = enrich_geometry(geometry, timespans=timespans,
-                                     geom_key=f"{place_id}_{idx}")
+                                     geom_key=f"{place_id}_{len(geometries)}")
         if geom_entry:
             geometries.append(geom_entry)
 
