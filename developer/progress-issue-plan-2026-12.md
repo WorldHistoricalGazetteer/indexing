@@ -325,3 +325,13 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   cbk_zam... are rejected although the code then splits on '_'. Also in the OSM extract already run.
   Plan: measure (job 12624401), fix the pattern, then PATCH osm+ohm staged docs from a tags-only PBF pass
   (no re-extract). Do not index ohm/osm before this.
+
+### Name-filter fix and patch (23 Dec ~15:30 UTC)
+- Measured in the previous finals: underscore subkeys rejected ohm 6,466 / osm 7,256 entries; numbered names too (ar1 25,474 in osm).
+  Fixed (d410d17): '_' suffixes, numbered names -> base language, al/jp/kz/cz/zht aliases.
+- patch_osm_names via runs/<run>/patch_names.sbatch = job 12624536 (osm extract; ohm extract, boundary_merged, final).
+  OSM finalize 12623481 now depends on it (and on regular array 12623480), so the names flow into boundary_merged.
+  If 12624536 fails, fix and resubmit, then: scontrol -M htc update jobid=12623481 dependency=afterok:12623480,afterok:<new>.
+  If it fails AFTER rewriting some targets, rerunning is safe (apply adds nothing twice).
+- Regular shards: my 48h wall was beyond htc-htc-s (1 day), so they sat pending; restored to 24h, all 22 running
+  from ~15:30 UTC. Submitter now picks the QOS from the wall. Watch for shards near 24h (August max 16h15m).

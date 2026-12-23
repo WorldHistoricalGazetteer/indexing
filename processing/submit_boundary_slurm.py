@@ -255,11 +255,9 @@ def _build_worker_sbatch(
     work_dir: Path,
     log_dir: Path,
 ) -> Path:
-    # Mega workers' 96 h budget exceeds the 1-day htc-htc-s ceiling, so
-    # they run on htc-htc-l (6 days). Regular workers' 24 h budget fits
-    # htc-htc-s. Choice keyed off ``label`` to avoid leaking caller-side
-    # knowledge of the QOS table.
-    qos = _QOS_LONG if label == "mega" else _QOS_SHORT
+    # htc-htc-s refuses anything over a day: the job sits pending for ever
+    # (QOSMaxWallDurationPerJobLimit). So the wall decides, not the worker kind.
+    qos = _QOS_LONG if wall_hours > 24 else _QOS_SHORT
     log_prefix = log_dir / f"whg-boundary-{label}-{run_id}-%A_%a"
     body = f"""#!/bin/bash
 #SBATCH --job-name=whg-boundary-{label}-{run_id}
