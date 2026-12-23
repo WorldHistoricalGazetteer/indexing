@@ -295,3 +295,13 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   Lost ids are written to `staged/runs/<run_id>/wd_lost_ids.txt`; explain them (off-Earth removal
   is expected) before indexing. Wikipedia links are native in the extractor now — counted in-job.
 - Still running: osm extract 12610080, pl+ohm chain 12622408.
+
+### wd verified: READY TO INDEX (23 Dec)
+- Merge 12622547 and chain 12622548 COMPLETED; patches_unmatched 0 at update, H3 and ccode merges.
+- Geom: 64,332 written; index.sqlite 11,814,653 rows; backup index-20261223T093808Z.sqlite.
+- final/: 12,083,310 docs (prev 11,459,393); name entries 61,782,647 (58,309,998); with_wikipedia 3,162,482 (3,093,094);
+  with_aat_ids 9,659,670 (previous *staged* final had none, so compare with live at index time); has_geom 64,332 (58,610); area 53,956 (51,094).
+- Lost ids 37,853 (runs/<run>/wd_lost_ids.txt). Random sample of 400 against the live Wikidata API: 182 deleted/merged,
+  115 coordinates since removed, 93 off-Earth (intended), 8 deprecated/valueless P625 (intended), 2 with Earth P625
+  (one is a human, excluded by design; one edited after the dump). Explained; no extractor defect found.
+- Waiting: ohm chain 12622408 (ccode running), OSM extract 12610080.
