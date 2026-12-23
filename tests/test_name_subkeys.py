@@ -14,6 +14,11 @@ class NameSubkeyTests(unittest.TestCase):
         for key, want in (("en1", "en"), ("en_6", "en"), ("ar1", "ar"), ("ar2", "ar")):
             self.assertEqual(tag(key), want)
 
+    def test_iso15919_romanisations_declare_latin_script(self):
+        self.assertEqual(tag("kn:iso15919"), "kn-Latn")
+        self.assertEqual(tag("iso15919"), "und-Latn")
+        self.assertIsNone(tag("prefix:iso15919"))
+
     def test_country_code_aliases(self):
         self.assertEqual(tag("al"), "sq")
         self.assertEqual(tag("zht"), "zh-Hant")
@@ -21,6 +26,6 @@ class NameSubkeyTests(unittest.TestCase):
     def test_non_languages_still_rejected(self):
         for key in ("prefix", "fixme", "source", "etymology", "left", "genitive",
                     "start_date", "prefix_short", "ga:genitive", "be:word_stress",
-                    "1086", "-2024", "iso15919", "Bus_Faial", "PKS_Nysa",
+                    "1086", "-2024", "Bus_Faial", "PKS_Nysa",
                     "IDS_JMK", "alt_prefix", "alt_name", "end_date"):
             self.assertIsNone(tag(key), key)

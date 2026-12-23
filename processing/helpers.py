@@ -1855,6 +1855,10 @@ _LANG_SHAPE = re.compile(r'^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}|_[A-Za-z0-9]{1,12})*
 # One or two digits only: `iso15919` is a transliteration standard, not Isoko.
 _LANG_NUMBERED = re.compile(r'^([a-z]{2,3})_?[0-9]{1,2}$')
 
+# `kn:iso15919`, `iso15919`: a romanisation to that standard. Tagged with its
+# script so the toponym build does not discard it as a script mismatch.
+_LANG_ISO15919 = re.compile(r'^(?:([a-z]{2,3}):)?iso15919$')
+
 # `alt_prefix`, `end_date`, `alt_name`: the first part happens to be a language
 # code, but the key names a field rather than a language.
 _NOT_A_VARIANT = {"prefix", "suffix", "name", "date", "ref"}
@@ -1915,6 +1919,10 @@ def language_subtag_or_none(subkey):
         return _LANG_NORMALISE[subkey]
     if _LANG_ALLOWLIST is None:
         return subkey
+    romanised = _LANG_ISO15919.match(subkey)
+    if romanised:
+        base = romanised.group(1) or "und"
+        return f"{base}-Latn" if base == "und" or base in _LANG_ALLOWLIST else None
     numbered = _LANG_NUMBERED.match(subkey)
     if numbered:
         base = numbered.group(1)
