@@ -335,3 +335,8 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   If it fails AFTER rewriting some targets, rerunning is safe (apply adds nothing twice).
 - Regular shards: my 48h wall was beyond htc-htc-s (1 day), so they sat pending; restored to 24h, all 22 running
   from ~15:30 UTC. Submitter now picks the QOS from the wall. Watch for shards near 24h (August max 16h15m).
+- 12624536 COMPLETED: osm extract +9,697 names (32,676 records; numbered ar1 mostly duplicated `ar`), ohm extract,
+  boundary_merged and final +6,975 (4,646 records). ohm reconciles with previous: 1,809,543 - 18,918 + 79 + 6,975
+  = 1,797,679, the remainder intended non-names. ohm READY TO INDEX once 12625043 completes.
+- My first fix let in iso15919 as `iso`, Bus_Faial, alt_prefix, end_date: tightened (bba1676); job 12625043 removes
+  those from the patched files (finalize 12623481 depends on it).
