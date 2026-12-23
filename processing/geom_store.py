@@ -220,7 +220,12 @@ class GeomStoreWriter:
             json.dump(self._index, f)
 
     def close(self):
-        """Flush all buffers and write the final staging index."""
+        """Flush all buffers and write the final staging index.
+
+        Safe to call twice: a signal handler closes, then ``finally`` does.
+        """
+        if self._fh.closed:
+            return
         self.flush_index()
         self._fh.close()
 
