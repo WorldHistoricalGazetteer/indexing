@@ -346,3 +346,10 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   12623486 running, chain 12623487 queued (2026-12-23). Next: verify chain (areas
   #406, lost ids in runs/<run>/osm_lost_ids.txt, name counts, with_aat_ids), then index.
   A local waiter was killed once for low machine memory; jobs unaffected.
+
+- OSM geom merge 12623486 COMPLETED (index.sqlite 11,856,757 rows). Chain 12623487 running.
+  compare_wd on osm extract: lost=1 (osm:n6774945413), added=63,963.
+  OPEN BEFORE INDEXING: toponym entries 29,050,037 -> 28,688,701 (-361,336). Diff job
+  12627721 (runs/<run>/diff_osm_names.sbatch).
+- Note: the merge's automatic backup rotation pruned index-20261211T081706Z.sqlite
+  (pre-rebuild geom index). /ix1/ishi/backups/geom now holds only 23 Dec copies.
