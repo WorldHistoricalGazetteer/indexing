@@ -249,3 +249,16 @@ Chain 12613734 COMPLETED: 13,454,817 docs (as before), 13,331,268 with aat_ids (
 Name entries 26,460,645 → 26,367,858; diff job 12615284 accounts for all of it: 92,787 lauc/uicn/
 geoid/nuts codes removed (intended, place#249) and 6 '@'-containing names retagged. Nothing else.
 Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd, osm.
+
+## 23 Dec ~08:15 UTC — OHM boundary shard 19 would have hit its 24 h limit (rescue in progress)
+
+- 12607769_19 had 2,296 of 2,330 boundaries at 19.5 h; recent ones took 1-2 h each. A timeout would
+  have left its geometries without an index and blocked finalize 12607770.
+- Sent SIGTERM to the python worker (it saves index + patches and exits non-zero). It takes effect
+  when the current geometry call returns. CHECK: `geom-rebuild-20261222/ohm_boundary_shard_19.index.json`
+  exists. If the job was killed without it, shard 19 must be rerun in full, split into small shards.
+- Rescue array **12622001** (`rescue19.sbatch`, `rescue19_shard_map.json`): the 36 unpatched relations,
+  one per task, shard ids 100-135, 3-day limit.
+- THEN: append shard_100..135 jsonl to `ohm/boundary/places.boundary.shard_19.jsonl` SKIPPING
+  place_ids already there; `scancel -M htc 12607770`; `sbatch -M htc boundary_finalize_ohm.sbatch`.
+- For the OSM boundary chain: watch the slowest shards against the wall limit the same way.
