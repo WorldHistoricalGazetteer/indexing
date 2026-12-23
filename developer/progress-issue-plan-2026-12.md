@@ -316,3 +316,12 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - Note: manifest still carries stage_errors.extract "script failed" for osm from the OOM run; extract is completed.
 - If a shard nears its wall: SIGTERM the worker, then rescue the unpatched relations (see the OHM shard 19 entry).
 - Waiting: ohm chain 12622408 (ccode nearly done).
+
+### pl verified (ready to index); ohm shapes OK but NAMES REGRESSION FOUND (23 Dec ~14:30 UTC)
+- pl: 38,783 docs (+18), name entries 78,234 (+18), has_geom 8,518 (8,507), with_aat_ids 31,870; patches_unmatched 0.
+- ohm: 947,387 docs; geometry old->new by key (job 12624338): nothing lost or downgraded; 132,903 way lines became polygons (#256).
+- ohm names: 18,918 removed / 79 added (job 12624389). Mostly non-names (prefix, fixme, etymology, source: intended #249),
+  but BUG: helpers._LANG_SHAPE allows only '-' segments, so name:ja_kana, ja_rm, zh_pinyin, be_x_old, bat_smg, fiu_vro,
+  cbk_zam... are rejected although the code then splits on '_'. Also in the OSM extract already run.
+  Plan: measure (job 12624401), fix the pattern, then PATCH osm+ohm staged docs from a tags-only PBF pass
+  (no re-extract). Do not index ohm/osm before this.
