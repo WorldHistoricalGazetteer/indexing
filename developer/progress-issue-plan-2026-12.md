@@ -281,3 +281,9 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - pl also had a key bug (44 places: key numbered by source position, not geometry_index), fixed
   42f7724. Stale pl files deleted; pl re-extract **12622237**.
 - THEN: re-link pl.* into the merge dir, `sbatch merge_geoms.sbatch`, then h3 → ccode → aat for pl, ohm.
+- pl re-extract 12622237: 38,783 places; 8,945 geom keys, all matching. Merge **12622340** COMPLETED:
+  766,044 written into /vast/ishi/geom (11,808,895 rows; index backed up). Gateway needs its restart
+  at cutover to re-read the store.
+- pl + ohm chain **12622408** (h3 → ccode → aat → temporal).
+- wd (when the extract ends): geoshapes are in the private dir → merge wd.* the same way (check
+  duplicate keys), then update_merge + chain. osm: boundary chain (export GEOM_STORE_STAGING_DIR).
