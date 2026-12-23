@@ -305,3 +305,14 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   115 coordinates since removed, 93 off-Earth (intended), 8 deprecated/valueless P625 (intended), 2 with Earth P625
   (one is a human, excluded by design; one edited after the dump). Explained; no extractor defect found.
 - Waiting: ohm chain 12622408 (ccode running), OSM extract 12610080.
+
+### OSM extract done, boundary chain submitted (23 Dec ~12:45 UTC)
+- Extract 12610080 COMPLETED 20h25m: 20,686,190 docs (prev 20,622,228), 0 failed; nodes 9,004,039; way()+area() ~10.12M;
+  relations 1,561,395 point fallbacks (same shape as previous; the boundary chain replaces them). Node index file-backed.
+- Boundary chain: planner 12623478, mega 12623479, regular 12623480 (wall raised to 48h; August max was 16h15m),
+  finalize+merge 12623481. GEOM_STORE_STAGING_DIR = staged/geom-rebuild-20261222.
+- Queued behind it: geom merge 12623486 (merge_geoms_osm.sbatch, duplicate-key check) -> stage chain 12623487
+  (chain_osm.sbatch: lost ids -> runs/<run>/osm_lost_ids.txt, name counts, h3, ccode, aat, temporal, area counts).
+- Note: manifest still carries stage_errors.extract "script failed" for osm from the OOM run; extract is completed.
+- If a shard nears its wall: SIGTERM the worker, then rescue the unpatched relations (see the OHM shard 19 entry).
+- Waiting: ohm chain 12622408 (ccode nearly done).
