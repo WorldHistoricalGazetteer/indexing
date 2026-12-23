@@ -1852,7 +1852,12 @@ if __name__ == "__main__":
 _LANG_SHAPE = re.compile(r'^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}|_[A-Za-z0-9]{1,12})*$')
 
 # `ar1`, `en_2`: the mapper numbering several names in one language.
-_LANG_NUMBERED = re.compile(r'^([a-z]{2,3})_?[0-9]+$')
+# One or two digits only: `iso15919` is a transliteration standard, not Isoko.
+_LANG_NUMBERED = re.compile(r'^([a-z]{2,3})_?[0-9]{1,2}$')
+
+# `alt_prefix`, `end_date`, `alt_name`: the first part happens to be a language
+# code, but the key names a field rather than a language.
+_NOT_A_VARIANT = {"prefix", "suffix", "name", "date", "ref"}
 
 # Deprecated/retired codes still in live use in OSM.
 _LEGACY_LANG_CODES = {"mo", "bh", "sh", "in", "iw", "ji", "jw", "mly", "eml",
@@ -1916,7 +1921,10 @@ def language_subtag_or_none(subkey):
         return base if base in _LANG_ALLOWLIST else None
     if not _LANG_SHAPE.match(subkey):
         return None
-    base = subkey.split('-')[0].split('_')[0].lower()
+    head, *rest = subkey.split('_')
+    if rest and (not head.split('-')[0].islower() or _NOT_A_VARIANT.intersection(rest)):
+        return None  # `Bus_Faial`, `PKS_Nysa`, `end_date`
+    base = head.split('-')[0].lower()
     return subkey if base in _LANG_ALLOWLIST else None
 
 

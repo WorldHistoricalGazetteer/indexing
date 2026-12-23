@@ -7,7 +7,7 @@ from processing.helpers import language_subtag_or_none as tag
 @unittest.skipIf(helpers._LANG_ALLOWLIST is None, "pycountry not installed")
 class NameSubkeyTests(unittest.TestCase):
     def test_underscore_variants_are_names(self):
-        for key in ("ja_kana", "ja_rm", "zh_pinyin", "be_x_old", "fiu_vro", "zh_min_nan"):
+        for key in ("ja_kana", "ja_rm", "zh_pinyin", "bg_Ltn", "eng_x_variant", "be_x_old", "fiu_vro", "zh_min_nan"):
             self.assertEqual(tag(key), key)
 
     def test_numbered_names_take_the_base_language(self):
@@ -21,5 +21,6 @@ class NameSubkeyTests(unittest.TestCase):
     def test_non_languages_still_rejected(self):
         for key in ("prefix", "fixme", "source", "etymology", "left", "genitive",
                     "start_date", "prefix_short", "ga:genitive", "be:word_stress",
-                    "1086", "-2024"):
+                    "1086", "-2024", "iso15919", "Bus_Faial", "PKS_Nysa",
+                    "IDS_JMK", "alt_prefix", "alt_name", "end_date"):
             self.assertIsNone(tag(key), key)
