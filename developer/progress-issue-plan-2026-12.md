@@ -443,3 +443,7 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   edge; boundary stage and live had both cells). Fixed (helpers.fits_one_h3_cell).
   Recomputing this run's affected covers (parity/recompute_subcell.py, array osm
   ohm whg pl wd), then aat_enrich osm/ohm, recount, then load staging.
+- 24 Dec ~11:20 EST: the fix is limited to AREAS (live has one cell for every small
+  line; padding lines added 500 m buffer cells live never had). parity/revert_lines.py
+  restores small lines in final/; then load staging. Follow-up (not blocking): a short
+  line crossing a cell edge has only its centroid cell, as before.

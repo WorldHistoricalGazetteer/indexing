@@ -92,21 +92,23 @@ def bbox_maxdim_deg(bounds) -> float | None:
 
 
 def fits_one_h3_cell(bounds, geom_class: str | None = None) -> bool:
-    """True when a small feature's cover is certainly its centroid cell alone.
+    """True when a small feature is given its centroid cell alone.
 
-    All four corners of the bounding box must fall in the same cell. Anything
-    but an area is first padded by the 0.005° buffer a line's cover is built
-    with.
+    A small **area** qualifies only if all four corners of its bounding box
+    fall in one cell. Small lines and unclassified geometries always qualify:
+    a line's cover is a 0.005° buffer around it, which would take most short
+    ways into neighbouring cells.
     """
     maxdim = bbox_maxdim_deg(bounds)
-    if maxdim is None or maxdim >= H3_SUBCELL_BBOX_DEG or not _H3_AVAILABLE:
+    if maxdim is None or maxdim >= H3_SUBCELL_BBOX_DEG:
         return False
+    if geom_class != "area" or not _H3_AVAILABLE:
+        return True
     w, s, e, n = (float(x) for x in bounds)
-    pad = 0.0 if geom_class == "area" else 0.005
     return len({
         _h3.latlng_to_cell(lat, lon, H3_CENTROID_RESOLUTION)
-        for lat in (s - pad, n + pad)
-        for lon in (w - pad, e + pad)
+        for lat in (s, n)
+        for lon in (w, e)
     }) == 1
 
 
