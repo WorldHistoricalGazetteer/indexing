@@ -405,3 +405,10 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - DO NOT run index_from_stage yet. 17 namespaces were not re-extracted: their final/ (August) has no
   aat_enrich marker, and the live index has had in-place writes. Field-by-field parity check running:
   runs/<run>/parity/ (files: array 12636358 -> <ns>.json; live: live.jsonl, done).
+- 24 Dec ~07:00 EST PARITY FINDINGS (runs/<run>/parity/): loading final/ as-is would have lost live
+  data. 18 namespaces not re-extracted lack aat_ids/paths and (clio, po, kain_par...) the in-place
+  h3_cover fixes; nl lacks the moved links. Plan: final = live doc (export done, parity/export/) with
+  the staged toponym list; report every other difference first (merge job 12637128, writes
+  *.merged.jsonl beside, installs nothing), then install via atomic_staged_snapshot after moving old
+  final/ aside, run aat_enrich for marker+status. Rebuilt namespaces: record compare 12637035
+  (whg, chgis all; gn, ohm, osm 5,000 samples) - names/cells/shapes/links.
