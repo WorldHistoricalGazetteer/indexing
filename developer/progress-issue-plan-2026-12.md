@@ -467,3 +467,7 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   pl/whg/un gain from the area-based polyfill) EXCEPT small MultiPoints given one cell
   by the sub-cell shortcut (fixed fbd76bf; job 12641081 recomputes whg+wd and reloads
   them into the same staging index). Toponym job 12640052 still running.
+- 24 Dec ~14:20 EST: job 12641088 (after 12641081) MOVES this run's intermediates,
+  final.prev-covers and geom-merge-* (~200 GB) from /vast/ishi/staged to
+  /ix1/ishi/rollback/staged-rebuild-20261222T100000Z/intermediates/. Nothing deleted
+  without a verified copy. After the toponym job: embeddings, index, snapshot, promote.
