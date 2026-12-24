@@ -368,3 +368,17 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   area 4,836,432. LIVE has area 792,827 (relations only) and 10,078,925 way LineStrings,
   so the July way polygons are not in the live index; this build restores them (#406/#256).
   Romanisations restored: osm +10,006, ohm +4. Verifying shapes vs store: job 12633420.
+
+### whg was stale: re-extracting (24 Dec)
+- Live `whg` 331,541 vs staged 228,918: 41 datasets (102,623 docs) published since the
+  last full extract were indexed straight into live by the VM dataset job. The 48 staged
+  datasets match exactly. A rebuild from staged alone would have dropped them.
+- Submitted whg extract 12633578 (private geom staging). Then: chain as for pl/ohm, and
+  require every live dataset_id present with >= live count.
+- TRAP: submit_extract_slurm --force rmtree'd staged/whg INCLUDING datasets/ and replay
+  files. Restored from /ix1/ishi/rollback/staged-rebuild-20261222T100000Z/whg (datasets
+  verified identical); old chain outputs in staged/whg.prev-rebuild-20261222T100000Z.
+- AT PROMOTION: datasets published/retracted after this extract must be replayed
+  (dataset jobs) after the alias swap; re-compare live dataset_ids just before swapping.
+- Every other non-rebuilt namespace matches live counts; pl live 38,796 vs staged 38,783 to check.
+- OSM shape/store verification: job 12633430.
