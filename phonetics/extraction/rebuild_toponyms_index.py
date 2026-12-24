@@ -1687,9 +1687,10 @@ def dump_to_jsonl(
             for doc in batch_docs:
                 toponym_id = doc['toponym_id']
 
-                result = phonetics_results.get(toponym_id)
-                if result:
-                    ipa, packed_features, embedding = result
+                # Not ``result``: that name holds the streaming cursor.
+                computed = phonetics_results.get(toponym_id)
+                if computed:
+                    ipa, packed_features, embedding = computed
                     # The worker already refuses to emit a falsy embedding, so
                     # this cannot currently fail. It is here so that the
                     # counters key off what was WRITTEN rather than off what
