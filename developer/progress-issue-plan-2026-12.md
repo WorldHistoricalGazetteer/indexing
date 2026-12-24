@@ -389,3 +389,4 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   (23, Eurasia UNESCO sites), are now public=false in Django: correctly left out, and they
   disappear at the alias swap. Until then they remain in live.
 - whg geom merge 12634338 -> chain 12634339 submitted.
+- Decision (user, 24 Dec): do NOT remove whg:892 / whg:1381 from live; the alias swap drops them.
