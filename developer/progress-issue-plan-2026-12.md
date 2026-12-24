@@ -429,3 +429,12 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   skips them), rerun 12637787. osm/ohm aat_enrich markers were stale (patch_iso ran after enrichment),
   rerun 12637788. THEN: parity/fields.sbatch again vs live.jsonl, then index_from_stage into staging
   (ES job 25209841, smp-n242:9201).
+
+**24 Dec ~10:30 EST.** Parity recount (job 12638084) done: remaining shortfalls
+are load-time `toponyms.label`, `""` values ES counts as present (whg type and
+relation ids, chgis/dgsd relation labels), and the changes already explained.
+One check open before the load: fewer `h3_cover` cells in osm/ohm than live
+(job 12638556, `parity/cells.py`).
+
+**Capacity blocks promotion, not the load.** Prod ES on /vast: 90 GB free, 91%
+(high watermark), restore needs about 90 GB. Usage being measured (job 12638562).
