@@ -395,3 +395,7 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
 - pl live 38,796 vs new 38,783: the 13 extra ids are not in the 10 Dec Pleiades dump
   (42,440 records), so their absence follows the source. Indexed 6 Aug; why upstream
   dropped them not established.
+- 24 Dec 06:05 EST: whg store check 12634657 PASSED (claimed 45,194, missing 0). OSM check 12634355
+  cancelled (per-key lookups would have overrun its 6h limit); replaced by 12636235, which loads
+  the store's osm keys first (10,913,856, the same number as the final has_geom count).
+  Next after it passes: staging ES, then index_from_stage.
