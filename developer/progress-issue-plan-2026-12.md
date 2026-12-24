@@ -390,3 +390,8 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   disappear at the alias swap. Until then they remain in live.
 - whg geom merge 12634338 -> chain 12634339 submitted.
 - Decision (user, 24 Dec): do NOT remove whg:892 / whg:1381 from live; the alias swap drops them.
+- whg chain 12634339 COMPLETED: 331,455 docs (was 228,918), patches_unmatched 0,
+  with_aat_ids 202,646, has_geom 45,194; store check 12634657.
+- pl live 38,796 vs new 38,783: the 13 extra ids are not in the 10 Dec Pleiades dump
+  (42,440 records), so their absence follows the source. Indexed 6 Aug; why upstream
+  dropped them not established.
