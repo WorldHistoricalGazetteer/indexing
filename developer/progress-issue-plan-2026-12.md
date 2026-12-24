@@ -447,3 +447,15 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   line; padding lines added 500 m buffer cells live never had). parity/revert_lines.py
   restores small lines in final/; then load staging. Follow-up (not blocking): a short
   line crossing a cell edge has only its centroid cell, as before.
+- 24 Dec ~11:45 EST: RUNNING. Load into staging = job 12639471 (log
+  logs/whg-load-staging-12639471.out; 27 namespaces). Toponym rebuild = job 12640052
+  (runs/<run>/toponyms.sbatch, --skip-es-index; DB
+  /ix1/ishi/data/toponyms-rebuild-20261222T100000Z.db; about 15 h last time).
+  THEN: (a) compare staging place counts and h3_cover totals with live;
+  (b) v8 embeddings on GPU from that DB, --no-cache (template
+  /ix1/ishi/models/phonetic/v8_compute_nocache.sbatch, about 2-3 h);
+  (c) update_es index into staging as a NEW dated toponyms index (plan-symphonym-v8
+  §83 runbook: forcemerge to 2-4 segments, snapshot naming the concrete index);
+  (d) free /vast (this run's final.prev-covers, geom-merge-*, intermediate stages)
+  until prod has room for ~90 GB; re-check live whg datasets; promote both aliases.
+  Staging job 25209841 expires about 30 Dec.
