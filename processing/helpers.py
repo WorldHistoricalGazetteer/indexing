@@ -66,11 +66,10 @@ def _count_vertices(geojson_geom: dict) -> int:
 
 
 # A feature whose bounding box is smaller than ~one r7 cell (≈1.2 km / 0.01°)
-# cannot produce a multi-cell h3_cover — its cover is just the centroid cell.
-# Callers can therefore skip loading the full polygon and polyfilling it, and
-# emit the centroid-only cover directly (output-identical, far cheaper). This is
-# what spares ingestion / remediation from reading the millions of buildings,
-# POIs and small ways whose covers were never wrong.
+# USUALLY has a one-cell h3_cover, but not always: however small, it can straddle
+# a cell edge. Callers may skip loading the polygon only when
+# :func:`fits_one_h3_cell` says so. This spares ingestion / remediation from
+# reading the millions of buildings, POIs and small ways.
 H3_SUBCELL_BBOX_DEG = 0.01
 
 
@@ -90,6 +89,25 @@ def bbox_maxdim_deg(bounds) -> float | None:
     if dx < 0:  # crosses the antimeridian → not sub-cell
         return None
     return max(dx, n - s)
+
+
+def fits_one_h3_cell(bounds, geom_class: str | None = None) -> bool:
+    """True when a small feature's cover is certainly its centroid cell alone.
+
+    All four corners of the bounding box must fall in the same cell. Anything
+    but an area is first padded by the 0.005° buffer a line's cover is built
+    with.
+    """
+    maxdim = bbox_maxdim_deg(bounds)
+    if maxdim is None or maxdim >= H3_SUBCELL_BBOX_DEG or not _H3_AVAILABLE:
+        return False
+    w, s, e, n = (float(x) for x in bounds)
+    pad = 0.0 if geom_class == "area" else 0.005
+    return len({
+        _h3.latlng_to_cell(lat, lon, H3_CENTROID_RESOLUTION)
+        for lat in (s - pad, n + pad)
+        for lon in (w - pad, e + pad)
+    }) == 1
 
 
 def geojson_to_shapely(geojson_geom):

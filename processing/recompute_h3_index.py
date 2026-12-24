@@ -35,7 +35,7 @@ from typing import Any, Iterable
 
 import requests
 
-from processing.helpers import H3_SUBCELL_BBOX_DEG, bbox_maxdim_deg, compute_h3_fields
+from processing.helpers import compute_h3_fields, fits_one_h3_cell
 from processing.geom_store import GeomStoreReader
 from processing.settings import GEOM_STORE_DIR
 
@@ -179,9 +179,9 @@ def compute(args) -> int:
                 # merge indexed polygons without ever running the h3 stage):
                 # "absent" is not "correct centroid cover", and a doc with no
                 # h3_cover is invisible to every h3 gate regardless of size.
-                md = bbox_maxdim_deg(g.get("bounds"))
+                small = fits_one_h3_cell(g.get("bounds"), g.get("geom_class"))
                 missing_cover = not g.get("h3_cover")
-                if (md is not None and md < H3_SUBCELL_BBOX_DEG
+                if (small
                         and not (args.fill_missing and missing_cover)):
                     skipped += 1
                     continue

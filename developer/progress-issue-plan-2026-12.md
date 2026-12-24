@@ -438,3 +438,8 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
 
 **Capacity blocks promotion, not the load.** Prod ES on /vast: 90 GB free, 91%
 (high watermark), restore needs about 90 GB. Usage being measured (job 12638562).
+- 24 Dec ~10:35 EST: the osm/ohm cell shortfall traced to the May sub-cell shortcut
+  in h3_stage (bbox < 0.01 deg got the centroid cell even when straddling a cell
+  edge; boundary stage and live had both cells). Fixed (helpers.fits_one_h3_cell).
+  Recomputing this run's affected covers (parity/recompute_subcell.py, array osm
+  ohm whg pl wd), then aat_enrich osm/ohm, recount, then load staging.

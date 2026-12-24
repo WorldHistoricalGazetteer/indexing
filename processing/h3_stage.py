@@ -18,9 +18,8 @@ from typing import Any, Iterable
 import pyarrow.parquet as pq
 
 from processing.helpers import (
-    H3_SUBCELL_BBOX_DEG,
     _crosses_antimeridian,
-    bbox_maxdim_deg,
+    fits_one_h3_cell,
     compute_h3_fields,
     select_h3_cover_geometry,
 )
@@ -226,12 +225,9 @@ def _build_h3_patch(doc: dict[str, Any], *, reader=None) -> tuple[dict[str, Any]
         gi = geom.get("geometry_index")
         if gi is None:
             gi = idx
-        # Sub-cell features cannot span more than the centroid cell, so skip the
-        # geom-store read + polyfill and derive the centroid-only cover directly
-        # (identical output). Only features large enough to produce a multi-cell
-        # cover pay the full cost.
-        maxdim = bbox_maxdim_deg(geom.get("bounds"))
-        if maxdim is not None and maxdim < H3_SUBCELL_BBOX_DEG:
+        # A small feature lying wholly inside one cell needs no geom-store read
+        # or polyfill; one that straddles a cell edge does.
+        if fits_one_h3_cell(geom.get("bounds"), geom.get("geom_class")):
             h3_geom = None
         else:
             h3_geom = cover_geometry_for(geom, place_id, gi, reader)
