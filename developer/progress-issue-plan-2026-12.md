@@ -362,3 +362,9 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   12623487) re-patches osm+ohm extract/boundary_merged/final; counts must show additions only.
 - FOLLOW-UP (not blocking): dated names (name:-2007, name:de:-1945, name:1938) are former
   names; previously stored with a date as "language", now dropped. They need timespans.
+
+- 2026-12-24: OSM chain 12623487 and name patch 12627929 COMPLETED, patches_unmatched 0.
+  final: 20,686,190 docs, with_aat_ids 19,487,367 (live 19,432,398), has_geom 10,913,856,
+  area 4,836,432. LIVE has area 792,827 (relations only) and 10,078,925 way LineStrings,
+  so the July way polygons are not in the live index; this build restores them (#406/#256).
+  Romanisations restored: osm +10,006, ohm +4. Verifying shapes vs store: job 12633420.
