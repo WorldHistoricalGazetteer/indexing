@@ -399,3 +399,9 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   cancelled (per-key lookups would have overrun its 6h limit); replaced by 12636235, which loads
   the store's osm keys first (10,913,856, the same number as the final has_geom count).
   Next after it passes: staging ES, then index_from_stage.
+- 24 Dec 06:2x EST: OSM check 12636235 PASSED (nothing missing from the store; w area 4,043,302,
+  w line 6,077,424, r area 793,130). Staging ES up: job 25209841 (smp, 6 days, qos long, smp-n242,
+  empty indices; info in /ix1/ishi/esinfo/es-staging.env).
+- DO NOT run index_from_stage yet. 17 namespaces were not re-extracted: their final/ (August) has no
+  aat_enrich marker, and the live index has had in-place writes. Field-by-field parity check running:
+  runs/<run>/parity/ (files: array 12636358 -> <ns>.json; live: live.jsonl, done).
