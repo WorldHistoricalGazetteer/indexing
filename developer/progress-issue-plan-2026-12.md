@@ -412,3 +412,8 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   *.merged.jsonl beside, installs nothing), then install via atomic_staged_snapshot after moving old
   final/ aside, run aat_enrich for marker+status. Rebuilt namespaces: record compare 12637035
   (whg, chgis all; gn, ohm, osm 5,000 samples) - names/cells/shapes/links.
+- 24 Dec ~08:00 EST: REGRESSION found and fixed: 65c3306 (3 Sep) picks the polyfill start resolution from
+  the bounding box, and the ladder only steps down, so irregular polygons got covers up to ~49x
+  coarser than live. helpers._start_resolution now uses polygon area (8/8 records then match live
+  exactly). This run's final/ covers (osm ohm whg pl wd un) must be recomputed for big geometries
+  before loading (parity/recompute_covers.py).

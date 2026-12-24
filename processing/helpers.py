@@ -1229,6 +1229,29 @@ def _polyfill_adaptive(geojson_geom: dict) -> set[str]:
     return _polyfill_one_polygon(geojson_geom)
 
 
+def _start_resolution(geojson_geom: dict) -> int:
+    """Resolution at which to start filling ``geojson_geom``.
+
+    Estimated from the polygon's OWN area, not its bounding box. A box
+    overstates any irregular shape, so a box-based start skipped resolutions
+    the shape would have fitted and returned covers about 49 times coarser
+    (Taiwan's outline: 64 cells where 653 fit). The ladder in the caller only
+    ever steps DOWN, so starting too coarse is never corrected, while starting
+    too fine merely costs one rejected fill. Hence the 1.5 margin as well.
+    """
+    try:
+        area = shape(geojson_geom).area
+    except Exception:                                          # noqa: BLE001
+        area = 0.0
+    if not area > 0:
+        area = _bbox_area_deg2(geojson_geom)
+    lat = _bbox_centre_lat(geojson_geom)
+    for res in (H3_CENTROID_RESOLUTION, 5, 3):
+        if estimate_polyfill_cells(area, lat, res) <= 1.5 * H3_POLYFILL_MAX_CELLS:
+            return res
+    return 3
+
+
 def _polyfill_one_polygon(geojson_geom: dict) -> set[str]:
     """Fill a single non-crossing Polygon/MultiPolygon at an adaptive resolution.
 
@@ -1244,8 +1267,7 @@ def _polyfill_one_polygon(geojson_geom: dict) -> set[str]:
     if not _H3_AVAILABLE:
         return set()
 
-    bbox_area = _bbox_area_deg2(geojson_geom)
-    start_res = _pick_polyfill_resolution(bbox_area, _bbox_centre_lat(geojson_geom))
+    start_res = _start_resolution(geojson_geom)
 
     # Bound ``h3shape_to_cells`` cost on hyper-detailed boundaries by simplifying
     # away sub-resolution vertices first. Gated on vertex count so small geoms
