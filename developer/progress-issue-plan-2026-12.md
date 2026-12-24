@@ -424,3 +424,8 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   final/ for 17 namespaces, old in final.prev-parity; aat_enrich those + un) and 12637495 (cover
   recompute osm ohm whg pl wd, old in final.prev-covers). Scripts in runs/<run>/parity/.
   NEXT: check both logs, re-run parity/staged_fields.py array vs live.jsonl, then index_from_stage.
+- 24 Dec ~09:30 EST: 17 merged final/ installed, those + un enriched; covers recomputed: osm 1,645,
+  ohm 2,780, whg 586, pl 82, un 74 geometries. wd failed on 2 geometries without repr_point (script now
+  skips them), rerun 12637787. osm/ohm aat_enrich markers were stale (patch_iso ran after enrichment),
+  rerun 12637788. THEN: parity/fields.sbatch again vs live.jsonl, then index_from_stage into staging
+  (ES job 25209841, smp-n242:9201).
