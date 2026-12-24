@@ -475,3 +475,11 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   fixed f266f6c). STEP 1's DB is intact (not yet deduplicated). Smoke 12641422, then
   full resume 12641423 (afterok; runs/<run>/toponyms_resume.sbatch, --resume, 48 cpu;
   log logs/whg-toponyms-resume-12641423.out). If the smoke fails, 12641423 never starts.
+- 24 Dec ~16:13 EST: 12641081 COMPLETED (whg 229 and wd 24 covers corrected; reloaded into the
+  staging index, 0 errors, total still 51,993,769; reloaded-manifest stale check: none).
+  12641088 COMPLETED: 38 directories moved, 201 GB apparent size now under
+  /ix1/ishi/rollback/staged-rebuild-20261222T100000Z/intermediates/. /vast 934 -> 755 GB;
+  prod ES 269 GB free, 73% used, so a ~100 GB restore stays under the 85% low watermark.
+  No further space needs freeing. (Prod is yellow from one unassigned replica of the old
+  zz_ct3 index, dating from 13 Nov; not from this run, left alone.)
+  Waiting only on toponym resume 12641423.
