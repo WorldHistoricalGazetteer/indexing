@@ -382,3 +382,10 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   (dataset jobs) after the alias swap; re-compare live dataset_ids just before swapping.
 - Every other non-rebuilt namespace matches live counts; pl live 38,796 vs staged 38,783 to check.
 - OSM shape/store verification: job 12633430.
+- whg verified against Django (user asked whether the 41 had been deleted): they had NOT.
+  Extract 12633578: 87 published datasets, 331,455 docs, each identical to live by count.
+  The "published since" wording above was an inference; job records show the VM dataset job
+  indexed them 17 Nov - 10 Dec. Live's other two, whg:892 (63, Antarctica) and whg:1381
+  (23, Eurasia UNESCO sites), are now public=false in Django: correctly left out, and they
+  disappear at the alias swap. Until then they remain in live.
+- whg geom merge 12634338 -> chain 12634339 submitted.
