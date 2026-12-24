@@ -483,3 +483,5 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   No further space needs freeing. (Prod is yellow from one unassigned replica of the old
   zz_ct3 index, dating from 13 Nov; not from this run, left alone.)
   Waiting only on toponym resume 12641423.
+- 24 Dec ~17:22 EST: prod was yellow from zz_ct3 (empty test index of 10 Jul, one unassignable
+  replica). Replicas set to 0, then the index DELETED with the user's approval. Prod green.
