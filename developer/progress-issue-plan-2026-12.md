@@ -471,3 +471,7 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   final.prev-covers and geom-merge-* (~200 GB) from /vast/ishi/staged to
   /ix1/ishi/rollback/staged-rebuild-20261222T100000Z/intermediates/. Nothing deleted
   without a verified copy. After the toponym job: embeddings, index, snapshot, promote.
+- 24 Dec ~14:00 EST: toponym job 12640052 FAILED at STEP 3 batch 2 (shadowed cursor,
+  fixed f266f6c). STEP 1's DB is intact (not yet deduplicated). Smoke 12641422, then
+  full resume 12641423 (afterok; runs/<run>/toponyms_resume.sbatch, --resume, 48 cpu;
+  log logs/whg-toponyms-resume-12641423.out). If the smoke fails, 12641423 never starts.
