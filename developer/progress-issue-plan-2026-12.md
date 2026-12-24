@@ -417,3 +417,10 @@ Ready: tm, chgis, tgn, gn. Outstanding: pl, ohm (wait boundary + geom merge), wd
   coarser than live. helpers._start_resolution now uses polygon area (8/8 records then match live
   exactly). This run's final/ covers (osm ohm whg pl wd un) must be recomputed for big geometries
   before loading (parity/recompute_covers.py).
+- 24 Dec ~08:40 EST parity RESOLVED. Rebuilt namespaces verified: whg lost names are all old-pipeline
+  cuts, lost links all "wd:None", ccodes mostly nearer (374/400); chgis losses are 0-longitude junk;
+  gn/ohm/osm name losses are intended filters. Note: un CHN/VNM outlines leave a thin gap, points in
+  it now get VN where live had CN (follow-up, not blocking). Running: 12637494 (install merged
+  final/ for 17 namespaces, old in final.prev-parity; aat_enrich those + un) and 12637495 (cover
+  recompute osm ohm whg pl wd, old in final.prev-covers). Scripts in runs/<run>/parity/.
+  NEXT: check both logs, re-run parity/staged_fields.py array vs live.jsonl, then index_from_stage.
