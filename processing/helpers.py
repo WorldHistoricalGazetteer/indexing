@@ -94,15 +94,16 @@ def bbox_maxdim_deg(bounds) -> float | None:
 def fits_one_h3_cell(bounds, geom_class: str | None = None) -> bool:
     """True when a small feature is given its centroid cell alone.
 
-    A small **area** qualifies only if all four corners of its bounding box
-    fall in one cell. Small lines and unclassified geometries always qualify:
-    a line's cover is a 0.005° buffer around it, which would take most short
-    ways into neighbouring cells.
+    A small **area** or **point-class** (MultiPoint) geometry qualifies only if
+    all four corners of its bounding box fall in one cell; otherwise its cover
+    is computed. Small lines and unclassified geometries always qualify: a
+    line's cover is a 0.005° buffer around it, which would take most short ways
+    into neighbouring cells.
     """
     maxdim = bbox_maxdim_deg(bounds)
     if maxdim is None or maxdim >= H3_SUBCELL_BBOX_DEG:
         return False
-    if geom_class != "area" or not _H3_AVAILABLE:
+    if geom_class in ("line", None) or not _H3_AVAILABLE:
         return True
     w, s, e, n = (float(x) for x in bounds)
     return len({

@@ -22,6 +22,13 @@ class FitsOneH3Cell(unittest.TestCase):
         vlat, vlon = h3.cell_to_boundary(h3.latlng_to_cell(51.5, -0.1, 7))[0]
         self.assertTrue(fits_one_h3_cell(_around(vlat, vlon), "line"))
 
+    def test_a_small_multipoint_straddling_an_edge_is_computed(self):
+        vlat, vlon = h3.cell_to_boundary(h3.latlng_to_cell(51.5, -0.1, 7))[0]
+        self.assertFalse(fits_one_h3_cell(_around(vlat, vlon), "point"))
+
+    def test_a_bare_point_fits(self):
+        self.assertTrue(fits_one_h3_cell([-0.1, 51.5, -0.1, 51.5], "point"))
+
     def test_large_or_unknown_bounds_never_fit(self):
         self.assertFalse(fits_one_h3_cell([0, 0, 1, 1], "area"))
         self.assertFalse(fits_one_h3_cell(None, "area"))
