@@ -459,3 +459,11 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   (d) free /vast (this run's final.prev-covers, geom-merge-*, intermediate stages)
   until prod has room for ~90 GB; re-check live whg datasets; promote both aliases.
   Staging job 25209841 expires about 30 Dec.
+- 24 Dec ~14:00 EST: load 12639471 COMPLETED, 27 namespaces, 51,993,769 docs, all
+  per-namespace counts equal the staged counts. Its STALE list was false (stale check
+  used the pre-load manifest; fixed); staging alias `places` set by hand to
+  places_rebuild-20261222t100000z. Cell totals vs live: explained (closed ways are now
+  areas, so fewer cells than the old buffered lines; chgis -6,122 are the lon=0 junk;
+  pl/whg/un gain from the area-based polyfill) EXCEPT small MultiPoints given one cell
+  by the sub-cell shortcut (fixed fbd76bf; job 12641081 recomputes whg+wd and reloads
+  them into the same staging index). Toponym job 12640052 still running.

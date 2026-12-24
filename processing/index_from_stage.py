@@ -554,6 +554,9 @@ def run_index_from_stage(
     # Refuse to publish an index whose sources moved underneath it. This is
     # the last point at which a stale build is still private; past the swap it
     # is what users search.
+    # Reload: the fingerprints just recorded are on disk, not in ``manifest``.
+    if manifest_path is not None:
+        manifest = load_run_manifest(manifest_path)
     stale = stale_namespaces(eligible, manifest)
     if stale:
         print(f"\nSTALE: {', '.join(stale)} — the staged source changed after "
