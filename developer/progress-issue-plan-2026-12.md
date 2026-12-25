@@ -501,3 +501,11 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   10 Dec. NEXT: python -m processing.promote_to_production --run-id rebuild-20261222T100000Z --manifest-path
   /vast/ishi/staged/runs/rebuild-20261222T100000Z.json --staging-host http://smp-n242:9201 (dry run, then
   --execute). It resolves the concrete {alias}_{run_id} names, so staging needs no toponyms alias.
+- 25 Dec ~14:15 EST: PROMOTED. places -> places_rebuild-20261222t100000z (51,993,769), toponyms ->
+  toponyms_rebuild-20261222t100000z (76,221,435), swapped atomically; gateway restarted on b8c3db5.
+  Smoke: health green, symphonym v8 loaded, fuzzy/phonetic/dated/exact-containment/reconcile all answer.
+  Field comparison old vs new: every drop is the year-0 "unknown" sentinel (chgis/dgsd root dates, chgis
+  relation end dates) or empty legacy fields. Root timespans is now nested: query it with a nested query.
+  ROLLBACK: repoint aliases to places_h3ccode-20260805t120000z and toponyms_v8-20260914t120000z
+  (both still on prod; deleting them needs the user's yes). Staging job 25209841 stopped.
+  NEXT: hard-link overlay rebuild, retile, aggregates + registry push; then close/verify #290 #364 #406.
