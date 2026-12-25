@@ -540,3 +540,5 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
 - 25 Dec: with the user's yes, CRC stg135 ~/.ssh/config `whg` HostName -> 157.230.49.27 and the verified key
   added to known_hosts (backups *.bak-20261225); strict-checking connection OK. Resolves the OPEN item above
   (scripts/switch_do_es_backend.py still carries the old address).
+- 25 Dec: CRC `whg` alias moved to the reserved IP 168.144.13.214 (user's yes; strict check OK).
+  switch_do_es_backend.py old address replaced. The NYC1 droplet has no bare-metal ES.
