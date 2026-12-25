@@ -514,3 +514,10 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   compare per-source row counts with /ix1/ishi/hardlinks/hard_links.sqlite, then
   python -m processing.publish_hardlinks --run-id <run> --db-path /vast/ishi/hardlinks/hard_links_<run>.sqlite
   --marker-path runs/<run>.hardlink_ship.json --cutoff <harvest start from its log> --execute
+- 25 Dec 16:21 EST: 12651249 FAILED at Phase 1B only (1A authority + TGN + LOC rows are in the DB; nothing
+  published). Cause: CRC stg135 ~/.ssh/config `whg` still names the old London address 144.126.204.70, which
+  now answers with a different host key. The server is at 157.230.49.27 (whg-nyc1; checked against the
+  operator's known_hosts). Re-ran 1B only as job 12652587 with runs/<run>/replay_nyc.py (pinned host key,
+  no config change). OPEN for the user: update the CRC ssh alias, or the next overlay build fails the same way.
+  Also stale: scripts/switch_do_es_backend.py lines 283, 1015 carry the old address. Harvest cutoff to pass
+  to publish_hardlinks: 2026-12-25T19:20:38.790619+00:00.
