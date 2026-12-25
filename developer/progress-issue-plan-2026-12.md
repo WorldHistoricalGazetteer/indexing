@@ -521,3 +521,9 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   no config change). OPEN for the user: update the CRC ssh alias, or the next overlay build fails the same way.
   Also stale: scripts/switch_do_es_backend.py lines 283, 1015 carry the old address. Harvest cutoff to pass
   to publish_hardlinks: 2026-12-25T19:20:38.790619+00:00.
+- 25 Dec 16:33 EST: hard-link overlay PUBLISHED (7,771,560 rows; previous kept as hard_links.sqlite.previous;
+  live delta pruned 170). Replay job 12652587 OK. Checks: authority counts equal or slightly up vs 5 Sep;
+  contributor closeMatch 2,038 -> 22,199 (selection widened 3 Dec, f44d4c4); 2,000 sampled wd-tgn exactMatch
+  have both ends in live; 50 area pairs match on name+position (#259 hand-check: TGN record TYPES not yet
+  compared, do that before closing); live /api/search returns the Germany and Paris pairs.
+  NEXT: retile, aggregates + registry push; then close/verify #290 #364 #406 #259.
