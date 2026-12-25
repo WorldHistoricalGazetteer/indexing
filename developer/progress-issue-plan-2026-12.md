@@ -495,3 +495,9 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   datasets, promote both aliases.
 - 25 Dec 06:16 EST: embeddings 4995396 COMPLETED (76,221,435 in 80 min, no cache); name-index job 25215146 (-M smp,
   log logs/whg-name-index-25215146.out) submitted and running.
+- 25 Dec ~10:10 EST: name index 25215146 COMPLETED: toponyms_rebuild-20261222t100000z, 76,221,435 docs, 0 errors,
+  35,691,875 with ipa, no panphon_embedding. Force-merge of both rebuild indices to 3 segments started on staging.
+  Live whg datasets re-compared: only whg:892 and whg:1381 differ (the known 86 unpublished); no dataset job since
+  10 Dec. NEXT: python -m processing.promote_to_production --run-id rebuild-20261222T100000Z --manifest-path
+  /vast/ishi/staged/runs/rebuild-20261222T100000Z.json --staging-host http://smp-n242:9201 (dry run, then
+  --execute). It resolves the concrete {alias}_{run_id} names, so staging needs no toponyms alias.
