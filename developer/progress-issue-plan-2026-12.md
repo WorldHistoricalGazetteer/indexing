@@ -544,3 +544,6 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   switch_do_es_backend.py old address replaced. The NYC1 droplet has no bare-metal ES.
 - 25 Dec: retired the DO-local-search tooling (user's instruction): switch_do_es_backend.py, clone_do_indexes.py,
   es -do-* commands and their CLAUDE.md section. Recoverable from git history.
+- 25 Dec: all 27 tile builds and the live backup (27 files match live) COMPLETED; build-log gates PASS.
+  Verification job 12653573 (tileverify.py in the run dir: channels, coverage, newly-oversize tiles, fields
+  lost vs backup) submitted. Push only after reading its report.
