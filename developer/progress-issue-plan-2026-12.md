@@ -509,3 +509,8 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   ROLLBACK: repoint aliases to places_h3ccode-20260805t120000z and toponyms_v8-20260914t120000z
   (both still on prod; deleting them needs the user's yes). Staging job 25209841 stopped.
   NEXT: hard-link overlay rebuild, retile, aggregates + registry push; then close/verify #290 #364 #406.
+- 25 Dec: hard-link build 12651249 (-M htc) submitted with --no-enforce-barrier (the barrier only lacks manifest
+  entries for the 18 reused namespaces; all 26 final/places.parquet exist) and WITHOUT publishing. When done:
+  compare per-source row counts with /ix1/ishi/hardlinks/hard_links.sqlite, then
+  python -m processing.publish_hardlinks --run-id <run> --db-path /vast/ishi/hardlinks/hard_links_<run>.sqlite
+  --marker-path runs/<run>.hardlink_ship.json --cutoff <harvest start from its log> --execute
