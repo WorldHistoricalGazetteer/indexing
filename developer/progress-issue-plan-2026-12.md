@@ -527,3 +527,9 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   have both ends in live; 50 area pairs match on name+position (#259 hand-check: TGN record TYPES not yet
   compared, do that before closing); live /api/search returns the Germany and Paris pairs.
   NEXT: retile, aggregates + registry push; then close/verify #290 #364 #406 #259.
+- 25 Dec ~17:00 EST: RETILE submitted, build only (nothing pushed): arrays 12652645/65/66/67/68 (27 gazetteer
+  buckets, --no-deploy --points-drop-rate 1, output /ix1/ishi/data/tiles-rebuild-20261222). whg-* dataset
+  buckets deliberately excluded (their own jobs keep them; rebuilding could restore a withdrawn one).
+  Live-tile backup 12652669 -> /ix1/ishi/data/tiles-live-backup-20261225; geom-store count 12652670.
+  NEXT: per-bucket gates of plan-tile-channels-166.md §4.3, then push (§4.4: rename for >200 MB,
+  update_tileserver_config per bucket), §4.5 rollback from the backup.
