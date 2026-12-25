@@ -533,3 +533,7 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   Live-tile backup 12652669 -> /ix1/ishi/data/tiles-live-backup-20261225; geom-store count 12652670.
   NEXT: per-bucket gates of plan-tile-channels-166.md §4.3, then push (§4.4: rename for >200 MB,
   update_tileserver_config per bucket), §4.5 rollback from the backup.
+- 25 Dec: closed #406, #290, #364, #259 after live checks (comments on each). #259: reporter's Ysyk-Köl ids
+  have no Wikidata P1667; minor: gateway says "no representative point" for a point-only unlinked container.
+  Source summaries (h3_coverage, temporal_extent) are already current from the stage chain; only the registry
+  push remains (after tiles). Backup job resubmitted as 12652677.
