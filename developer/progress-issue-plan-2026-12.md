@@ -537,3 +537,6 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   have no Wikidata P1667; minor: gateway says "no representative point" for a point-only unlinked container.
   Source summaries (h3_coverage, temporal_extent) are already current from the stage chain; only the registry
   push remains (after tiles). Backup job resubmitted as 12652677.
+- 25 Dec: with the user's yes, CRC stg135 ~/.ssh/config `whg` HostName -> 157.230.49.27 and the verified key
+  added to known_hosts (backups *.bak-20261225); strict-checking connection OK. Resolves the OPEN item above
+  (scripts/switch_do_es_backend.py still carries the old address).
