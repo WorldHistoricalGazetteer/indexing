@@ -84,6 +84,10 @@ from pathlib import Path
 
 DO_SSH_HOST = "whg"
 
+# The DO droplet's reserved IP (NYC1). The droplet has no bare-metal ES of its
+# own (checked 25 Dec 2026), so the "local" paths below need one installed first.
+DO_ES_HOST = os.getenv("DO_ES_HOST", "168.144.13.214")
+
 # Paths on DO
 DO_SITE_DIR = "/home/whgadmin/sites/whgazetteer-org"
 DO_SETTINGS_PATH = f"{DO_SITE_DIR}/whg/local_settings.py"
@@ -280,7 +284,7 @@ def check_do_local_es(settings_text=None):
     print("  Checking DO local ES (bare-metal)...")
 
     # Discover ES_HOST and password from settings if available
-    es_host = "144.126.204.70"  # known default
+    es_host = DO_ES_HOST
     es_port = "9200"
     do_password = None
     if settings_text:
@@ -1012,7 +1016,7 @@ def do_start_do_es(args):
         time.sleep(2)
         result = ssh_run(
             "curl -sk -o /dev/null -w '%{http_code}' "
-            "'https://144.126.204.70:9200/_cluster/health' "
+            f"'https://{DO_ES_HOST}:9200/_cluster/health' "
             "--connect-timeout 3 --max-time 5",
             timeout=15, check=False,
         )
