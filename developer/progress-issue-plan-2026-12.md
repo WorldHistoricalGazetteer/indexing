@@ -485,3 +485,11 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   Waiting only on toponym resume 12641423.
 - 24 Dec ~17:22 EST: prod was yellow from zz_ct3 (empty test index of 10 Jul, one unassignable
   replica). Replicas set to 0, then the index DELETED with the user's approval. Prod green.
+- 25 Dec ~04:45 EST: toponym resume 12641423 COMPLETED (14h28m). 76,221,435 names (live 73,656,802);
+  35,691,875 with IPA (live 34,210,114); 60,665 neural-language names without IPA (no precomputed row).
+  DB /ix1/ishi/data/toponyms-rebuild-20261222T100000Z.db (217 GB). Embeddings job 4995396 (-M gpu)
+  submitted. WHEN IT COMPLETES: sbatch -M smp --account=ishi runs/<run>/nameindex.sbatch (cross-cluster
+  dependency is refused). It checks doc_id, then builds staging toponyms_rebuild-20261222t100000z
+  (--no-panphon). Its end-of-run snapshot is EXPECTED to report failure (§83 step 2). Then: verify count
+  and mapping, es -forcemerge to 2-4 segments, snapshot naming the concrete index, re-check live whg
+  datasets, promote both aliases.
