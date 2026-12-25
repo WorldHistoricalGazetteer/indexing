@@ -493,3 +493,5 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   (--no-panphon). Its end-of-run snapshot is EXPECTED to report failure (§83 step 2). Then: verify count
   and mapping, es -forcemerge to 2-4 segments, snapshot naming the concrete index, re-check live whg
   datasets, promote both aliases.
+- 25 Dec 06:16 EST: embeddings 4995396 COMPLETED (76,221,435 in 80 min, no cache); name-index job 25215146 (-M smp,
+  log logs/whg-name-index-25215146.out) submitted and running.
