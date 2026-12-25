@@ -542,3 +542,5 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   (scripts/switch_do_es_backend.py still carries the old address).
 - 25 Dec: CRC `whg` alias moved to the reserved IP 168.144.13.214 (user's yes; strict check OK).
   switch_do_es_backend.py old address replaced. The NYC1 droplet has no bare-metal ES.
+- 25 Dec: retired the DO-local-search tooling (user's instruction): switch_do_es_backend.py, clone_do_indexes.py,
+  es -do-* commands and their CLAUDE.md section. Recoverable from git history.

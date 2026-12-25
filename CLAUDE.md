@@ -419,8 +419,7 @@ Browser → Django (DigitalOcean) → CRC Gateway (FastAPI) → Elasticsearch 9.
 The `es.sh` script is the primary management interface for the entire WHG
 Elasticsearch infrastructure. It is aliased as `es` in the user's shell
 (set up by `es -install`) and covers installation, production services,
-staging environments, the full Symphonym training pipeline, clustering,
-and DigitalOcean migration.
+staging environments, the full Symphonym training pipeline and clustering.
 
 ### Script modules
 
@@ -514,16 +513,6 @@ returns nothing. What replaced them:
 | `es -install` | Download + install ES and Kibana, set up alias |
 | `es -update` | `git pull` latest code |
 | `es -setup-security` | One-time TLS + password setup (after certbot) |
-
-### DigitalOcean backend switching
-
-| Command | Description |
-|---------|-------------|
-| `es -do-check` | Show current DO ES backend status |
-| `es -do-switch pitt` / `local` | Switch DO Django app between Pitt and local ES |
-| `es -do-revert` | Alias for `-do-switch local` |
-| `es -do-stop-es` / `-do-start-es` | Stop/start bare-metal ES on DO |
-| `es -do-clone` | Clone DO indexes to Pitt |
 
 ---
 
