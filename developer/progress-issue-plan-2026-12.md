@@ -566,3 +566,10 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   NEXT: step 4, website-led issues. Still open from the rebuild: #249 remainder, #288 source_year field
   (needs whg3), historical vs astronomical years in search/app, dated OSM names, un CHN/VNM outline gap;
   rollback copies and old prod indices not yet deleted.
+- 26 Dec: rebuild outcomes verified on the live index; closed #246 #258 #270 #389 #405; status comments on
+  #249 #288 #305 #277 #372. 33 issues (#103 onwards) remain open under repo:indexing. CLAUDE.md index table and
+  way-polygon warning updated.
+  STEP 4 REMAINDER is website work (whg3, owned by another session): #334 #341 #342 #214 #403 #179 and the
+  area-at-selection half of #277. Indexing-side still open: #249 mechanism 2 (audit), dated OSM names
+  (name:-2007 need timespans), un CHN/VNM outline gap, #369 (convert historical years to astronomical, with the
+  website switch).

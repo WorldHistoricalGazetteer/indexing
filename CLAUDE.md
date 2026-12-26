@@ -739,34 +739,21 @@ sbatch processing/es_staging.sbatch
   ES backend. **Always query the ALIAS (`places` / `toponyms`), never a dated
   name** — the example above does, deliberately.
 
-  Index names are dated and the generation moves. **Verified live 15 Sep 2026:**
+  Index names are dated and the generation moves. **Verified live 25 Dec 2026** (rebuild promoted
+  that day):
 
-  | alias | concrete index | built |
-  |-------|----------------|-------|
-  | `places` | `places_h3ccode-20260805t120000z` | created 2026-08-06, promoted 6 Aug |
-  | `toponyms` | `toponyms_v8-20260914t120000z` | promoted 15 Sep 2026 — Symphonym **v8**, 54.1 GB, **no `panphon_embedding`** |
+  | alias | concrete index |
+  |-------|----------------|
+  | `places` | `places_rebuild-20261222t100000z` (51,993,769) |
+  | `toponyms` | `toponyms_rebuild-20261222t100000z` (76,221,435), Symphonym **v8** |
 
-  🛑 **`toponyms_undscript-20260906t160000z` NO LONGER EXISTS** — deleted 15 Sep
-  once v8 was serving and the A/B capture was done (plan-symphonym-v8 §106). A
-  SUCCESS snapshot remains in `staging_repo` if it is ever needed back.
-  ⚠ **The v8 index carries NO `panphon_embedding` field.** Anything that KNNs over
-  it — `phonetics/extraction/es_knn_helper.py`, and through it the training-pair
-  generator — must read the rebuild's own index, its snapshot, or the DuckDB, not
-  production. A preflight now refuses rather than returning `[]`, which is what it
-  did silently before.
+  Root `timespans` on `places` is **nested**: query it with a `nested` query. The previous pair
+  (`places_h3ccode-20260805t120000z`, `toponyms_v8-20260914t120000z`) is kept for rollback until
+  deliberately deleted.
 
-  ⚠ **The asymmetry is correct, not a half-finished swap.** There is no
-  `toponyms_h3ccode-*`: the `h3ccode` run rebuilt **places only** — H3 is a
-  places-level field — so `toponyms` carries its own generation. A mismatched
-  pair is *also* what a missed alias swap looks like, so check before concluding
-  either way.
-
-  🛑 **THIS TABLE WAS 776,000 DOCUMENTS AND ONE GENERATION STALE FOR TWO DAYS**
-  (it named `toponyms_temporal-20260731t160000z` / 72,703,777 until 8 Sep), and
-  four sessions scoped work from it in that window. ⚠ **The warning below about
-  dated names rotting was already here and did not help** — it sits *under* the
-  table, and the table is what people read. A caveat placed after the thing it
-  qualifies is decoration.
+  ⚠ **The toponyms index carries NO `panphon_embedding` field.** Anything that KNNs over it
+  (`phonetics/extraction/es_knn_helper.py`, and through it the training-pair generator) must read
+  the rebuild's own index, its snapshot, or the DuckDB, not production.
 
   ⚠ **A dated name written here is a snapshot of a fact, and it rots.** This entry
   claimed `*_postbarrier-20260502` for four months after two promotions superseded
@@ -774,10 +761,10 @@ sbatch processing/es_staging.sbatch
   `_cat/aliases` — and treat any generation named in this file as a hint, never an
   answer.
 
-  ⚠ **Enrichment does NOT create a new generation.** The Sept 2026 work (h3_cover
+  ⚠ **Enrichment does NOT create a new generation** (a full rebuild does). The Sept 2026 work (h3_cover
   remediation, MultiPoint covers, field cleanup, the Symphonym re-embed) was
-  in-place `_bulk` updating of the indices above — which is why they still carry
-  August run-ids while containing September fixes. **Do not read an August name as
+  in-place `_bulk` updating of the then-current indices, which is why those carried
+  August run-ids while containing September fixes. **Do not read an old run-id as
   an out-of-date corpus.**
 - **Python 3.11+** required (uses `str | None` union syntax, match statements).
 - Key dependencies: `elasticsearch`, `httpx`, `fastapi`, `uvicorn`, `pydantic`,
@@ -823,23 +810,11 @@ To cleanly re-ingest an authority (e.g. adding new OSM tag keys):
 5. Rebuild the hard-link overlay (`processing/submit_hardlinks_slurm.py`) —
    **not** `es -cluster`, which no longer exists
 
-🛑 **OSM/OHM ONLY — A RE-INGEST DESTROYS 10.76 M WAY POLYGONS UNLESS THE HANDLER
-IS FIXED FIRST** ([`place#256`](https://github.com/WorldHistoricalGazetteer/place/issues/256)).
-`osm-places.py:305` and `ohm-places.py:313` build **every** way with
-`create_linestring`, area-tagged or not. The 10.5 M polygons restored in July
-(`place#145`) were an **in-place augmentation pass, not an ingest-handler fix** —
-measured 8 Sep 2026 as still present (`osm:w*` 10,078,925, `ohm:w*` 681,970).
-
-So a re-ingest silently returns every closed area-way to a LineString:
-`has_geom: true` with no usable polygon, `h3_cover` collapsed to one centroid
-hex, and **`containment=exact` degrading to a `repr_point` test with no error**.
-
-**Either** fix the handler first (port the `area()` handling from
-`processing/osm_way_area_geometry.py`, which is a working reference), **or**
-re-run `processing.osm_way_area_geometry` afterwards as a mandatory step, exactly
-as the relation boundary pass is re-run. ⚠ **The eligibility gates are
-source-specific — `osm` 7 tag keys, `ohm` 13; using the OSM set for OHM silently
-drops ~57 k ways.**
+✅ **OSM/OHM area ways are polygons since the 25 Dec 2026 rebuild**
+([`place#256`](https://github.com/WorldHistoricalGazetteer/place/issues/256), #406): `osm-places.py`
+and `ohm-places.py` build area-tagged closed ways as areas, so a re-ingest no longer needs the
+separate `osm_way_area_geometry` pass. The area eligibility gates still differ between the two
+sources.
 
 ### Incremental single-namespace add (one authority, between full rebuilds)
 
