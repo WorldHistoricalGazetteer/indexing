@@ -58,6 +58,7 @@ from typing import Any, Iterator
 
 import orjson
 
+from processing.type_schemes import native_identifier
 from processing.feature_ids import (
     encode_feature_id,
     encode_misc_feature_id,
@@ -1681,7 +1682,7 @@ def _build_staged_feature(
             props["population"] = int(pop)
         types = doc.get("types") or []
         if types and isinstance(types[0], dict):
-            fcode = types[0].get("identifier")
+            fcode = native_identifier(types[0])
             if isinstance(fcode, str) and fcode:
                 props["fcode"] = fcode
 
@@ -2318,7 +2319,7 @@ def _doc_belongs_to_bucket(
             return False, False
         types = doc.get("types") or []
         first = types[0] if types and isinstance(types[0], dict) else None
-        fcode = first.get("identifier") if first else None
+        fcode = native_identifier(first) if first else None
         return (isinstance(fcode, str) and fcode in cfg["fcodes"]), False
 
     if bucket.startswith(_WHG_BUCKET_PREFIX):

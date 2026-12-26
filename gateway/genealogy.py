@@ -102,7 +102,9 @@ def _is_area(hit) -> bool:
 
 
 def _is_country_type(hit) -> bool:
-    return any(str(t.get("identifier", "")).startswith("A.PCL") for t in (hit.types or []))
+    # sourceLabel carries class and code ("A.PCLI"); identifier never did.
+    return any(str(t.get(k, "")).startswith("A.PCL")
+               for t in (hit.types or []) for k in ("sourceLabel", "identifier"))
 
 
 async def resolve_country(comp: pc.Component, *, hint: str | None) -> dict:

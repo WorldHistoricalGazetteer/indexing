@@ -49,7 +49,11 @@ from processing.aat_data_lookup import (
 )
 from processing.manual_aat_maps import resolve_manual_aat
 from processing.index_freshness import record_aat_enrich
-from processing.type_schemes import add_type_schemes, load_concept_labels
+from processing.type_schemes import (
+    add_type_schemes,
+    load_concept_labels,
+    native_identifier,
+)
 from processing.settings import (
     STAGED_BASE_DIR,
     STAGED_RUN_MANIFEST_FILE_TEMPLATE,
@@ -179,7 +183,7 @@ def augment_doc(
         # curated {namespace+identifier} table (ukhc/clio/tm/dgsd/nl/dp/…), or the
         # whg free-text `sourceLabel` map. Injects aat_ids + paths without a
         # generated vocab file and without per-authority-script changes.
-        manual = resolve_manual_aat(namespace, entry.get("identifier"),
+        manual = resolve_manual_aat(namespace, native_identifier(entry),
                                     entry.get("sourceLabel"))
         if manual and not entry.get("aat_ids"):
             valid = keep_resolvable_aat_ids(manual, hierarchy)

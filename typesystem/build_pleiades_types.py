@@ -11,6 +11,7 @@ Usage:
     python -m typesystem.build_pleiades_types --es-host URL   # add doc counts
 """
 
+from urllib.parse import unquote
 import json
 import time
 from pathlib import Path
@@ -154,7 +155,8 @@ def add_es_counts(entries, es_host):
             },
         )
         buckets = resp["aggregations"]["types_nested"]["pl_only"]["by_identifier"]["buckets"]
-        counts = {b["key"]: b["doc_count"] for b in buckets}
+        # The key is the URI since place#305; the Pleiades term is its tail.
+        counts = {unquote(b["key"].rsplit("/", 1)[-1]): b["doc_count"] for b in buckets}
 
         for entry in entries:
             entry["count"] = counts.get(entry["value"], 0)

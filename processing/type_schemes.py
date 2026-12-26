@@ -8,11 +8,9 @@ Adds to each entry, where one exists:
 * ``uri``           — the concept's URI;
 * ``conceptLabel``  — the concept's human-readable label.
 
-``identifier``, ``label`` and ``sourceLabel`` are never changed: the gateway and
-website still read them. A source-local category (``chgis``, ``gb1900``,
-``trismegistos`` …) gets none of the four and keeps its wording in
-``sourceLabel``. Applied by ``processing.aat_enrich`` (every namespace on the way
-to ``final/``) and by the contributed-dataset job.
+``identifier`` becomes the URI wherever there is one (place#305); the code it
+replaces is recovered with :func:`native_identifier`. ``label`` and
+``sourceLabel`` are never changed.
 """
 
 from __future__ import annotations
@@ -21,7 +19,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from processing.aat_data_lookup import GEONAMES_FEATURE_CLASSES
 
@@ -79,9 +77,35 @@ def _aat(aat_id: str, hierarchy) -> tuple[str, str, str | None]:
     return AAT_SCHEME, f"{AAT_SCHEME}{aat_id}", label
 
 
+def native_identifier(entry: dict) -> str:
+    """The source's own code for a ``types[]`` entry: ``PPL``, ``stream``,
+    ``Q515``, ``aat:300008347`` (bare digits for TGN).
+
+    ``identifier`` holds the URI since place#305; everything keyed on the code
+    (AAT mappings, vocabulary labels, tile properties) reads it through here.
+    An entry still carrying a code is returned as it is.
+    """
+    identifier = str(entry.get("identifier") or "").strip()
+    if not identifier.startswith(("http://", "https://")):
+        return identifier
+    label = entry.get("label")
+    source_label = str(entry.get("sourceLabel") or "")
+    if label in GEONAMES_FEATURE_CLASSES and "." in source_label:
+        return source_label.partition(".")[2]
+    if label in ("osm", "ohm") and "=" in source_label:
+        return source_label.partition("=")[2]
+    if identifier.startswith(AAT_SCHEME):
+        tail = identifier[len(AAT_SCHEME):]
+        return tail if label == "tgn" else f"aat:{tail}"
+    for prefix in (WIKIDATA_SCHEME, PLEIADES_SCHEME + "/"):
+        if identifier.startswith(prefix):
+            return unquote(identifier[len(prefix):])
+    return identifier
+
+
 def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str | None, str | None]:
     """``(scheme, uri, conceptLabel)`` for one ``types[]`` entry."""
-    identifier = str(entry.get("identifier") or "").strip()
+    identifier = native_identifier(entry)
     label = entry.get("label")
     source_label = str(entry.get("sourceLabel") or "")
 
@@ -123,8 +147,9 @@ def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str |
 
 
 def add_type_schemes(doc: dict, labels: dict, hierarchy) -> dict:
-    """``doc`` with the vocabulary fields on its ``types[]``; unchanged (the
-    same object) if no entry has any."""
+    """``doc`` with the vocabulary fields on its ``types[]`` and ``identifier``
+    set to the URI where there is one (place#305); unchanged (the same object)
+    if no entry has any. Idempotent."""
     types = doc.get("types")
     if not isinstance(types, list) or not types:
         return doc
@@ -136,6 +161,8 @@ def add_type_schemes(doc: dict, labels: dict, hierarchy) -> dict:
                                        ("schemeVersion", SCHEME_VERSIONS.get(scheme)),
                                        ("uri", uri),
                                        ("conceptLabel", concept)) if v}
+            if uri:
+                extra["identifier"] = uri
             if extra:
                 entry = {**entry, **extra}
                 changed = True

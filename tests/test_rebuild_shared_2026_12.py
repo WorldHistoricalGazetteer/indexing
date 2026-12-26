@@ -38,9 +38,9 @@ class TypeSchemeTests(unittest.TestCase):
     def one(self, identifier, label, source_label):
         doc = _types({"identifier": identifier, "label": label, "sourceLabel": source_label})
         entry = add_type_schemes(doc, self.labels, self.hierarchy)["types"][0]
-        # Additive only.
+        # identifier takes the URI (place#305); label and sourceLabel stay.
         self.assertEqual((entry["identifier"], entry["label"], entry["sourceLabel"]),
-                         (identifier, label, source_label))
+                         (entry.get("uri", identifier), label, source_label))
         return entry.get("scheme"), entry.get("uri"), entry.get("conceptLabel")
 
     def test_osm_keeps_the_tag_key(self):

@@ -42,6 +42,7 @@ from collections import defaultdict
 
 from elasticsearch import Elasticsearch, helpers
 
+from processing.type_schemes import native_identifier
 from processing.settings import (
     TYPES_ES_HOST,
     TYPES_INDEX as SETTINGS_TYPES_INDEX,
@@ -331,7 +332,8 @@ def _aat_types_for_doc(
     for t in source_types:
         if t.get("label") == "aat":
             try:
-                existing_aat_ids.add(int(t["identifier"]))
+                existing_aat_ids.add(
+                    int(native_identifier(t).removeprefix("aat:")))
             except (ValueError, TypeError):
                 pass
 

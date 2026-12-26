@@ -24,8 +24,13 @@ class TypeFilterTerms(unittest.TestCase):
             self.assertIn("Q515", identifiers, value)
             self.assertEqual(uris, [uri], value)
 
-    def test_a_bare_code_without_a_vocabulary_is_unchanged(self):
-        self.assertEqual(type_filter_terms(["PPL", "stream"]), (["PPL", "stream"], []))
+    def test_bare_codes_reach_their_uris(self):
+        for value in ("PPL", "P.PPL"):
+            self.assertIn("https://www.geonames.org/ontology#P.PPL",
+                          type_filter_terms([value])[1], value)
+        uris = type_filter_terms(["stream"])[1]
+        self.assertIn("https://wiki.openstreetmap.org/wiki/Tag:waterway=stream", uris)
+        self.assertIn("https://pleiades.stoa.org/vocabularies/place-types/stream", uris)
 
     def test_other_uris_match_the_uri_field(self):
         uri = "https://wiki.openstreetmap.org/wiki/Tag:waterway=stream"

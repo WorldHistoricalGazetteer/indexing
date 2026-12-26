@@ -18,8 +18,14 @@ from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote
 
-from processing.type_schemes import AAT_SCHEME, GEONAMES_SCHEME, WIKIDATA_SCHEME
+from processing.type_schemes import (
+    AAT_SCHEME,
+    GEONAMES_SCHEME,
+    PLEIADES_SCHEME,
+    WIKIDATA_SCHEME,
+)
 from .fclass_aat import aat_ids_for
 from .config import (
     ES_BACKEND,
@@ -1396,14 +1402,48 @@ def format_hit_links(raw, cap: int = MAX_HIT_LINKS) -> tuple[list[dict], int]:
     return ordered[:cap], len(ordered)
 
 
+_OSM_TYPE_KEYS = ("place", "natural", "water", "waterway", "historic",
+                  "landuse", "boundary")
+_GEONAMES_FILE = Path(__file__).resolve().parents[1] / "typesystem" / "data" / "geonames.json"
+
+
+@lru_cache(maxsize=1)
+def _geonames_classes() -> dict[str, str]:
+    """``{"PPL": "P"}``: the feature class of each GeoNames feature code."""
+    try:
+        data = json.loads(_GEONAMES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        logger.warning("no GeoNames vocabulary at %s: bare codes match old "
+                       "identifiers only", _GEONAMES_FILE)
+        return {}
+    return {str(v["value"]): fclass
+            for fclass, block in data.items() if isinstance(block, dict)
+            for v in block.get("values") or () if v.get("value")}
+
+
+def _code_uris(code: str) -> list[str]:
+    """The URIs a bare source code may stand for."""
+    classes = _geonames_classes()
+    fclass, _, tail = code.partition(".")
+    if tail and classes.get(tail) == fclass:
+        return [f"{GEONAMES_SCHEME}#{code}"]
+    if code in classes:
+        return [f"{GEONAMES_SCHEME}#{classes[code]}.{code}"]
+    value = quote(code.replace(" ", "_"), safe="_-.")
+    return ([f"https://wiki.openstreetmap.org/wiki/Tag:{key}={value}"
+             for key in _OSM_TYPE_KEYS]
+            + [f"{PLEIADES_SCHEME}/{quote(code)}"])
+
+
 def type_filter_terms(types: list[str]) -> tuple[list[str], list[str]]:
     """``(identifiers, uris)`` a ``types`` filter should match (place#305).
 
     ``types.identifier`` is a bare code or ``aat:N`` today and becomes a URI at
     the breaking switch, which ``types.uri`` already is. Either spelling from a
     caller therefore has to be tried against both fields, before and after.
-    A bare GeoNames, OSM or Pleiades code names no vocabulary, so it cannot be
-    turned into a URI and matches ``identifier`` only.
+    A bare GeoNames code is looked up in the GeoNames vocabulary (``PPL`` is
+    ``P.PPL``); any other bare word is tried as an OSM tag value under each
+    type key and as a Pleiades term, so callers that send codes keep working.
     """
     identifiers: dict[str, None] = {}
     uris: dict[str, None] = {}
@@ -1427,6 +1467,8 @@ def type_filter_terms(types: list[str]) -> tuple[list[str], list[str]]:
             uris[WIKIDATA_SCHEME + v] = None
         elif v.startswith(("http://", "https://")):
             uris[v] = None
+        elif v:
+            uris.update(dict.fromkeys(_code_uris(v)))
     return list(identifiers), list(uris)
 
 

@@ -58,7 +58,8 @@ def query_es_types(es_host, min_count=1):
     )
     buckets = resp["aggregations"]["types_nested"]["wd_only"]["by_identifier"]["buckets"]
 
-    results = [(b["key"], b["doc_count"]) for b in buckets]
+    # The key is the URI since place#305; the Q-number is its tail.
+    results = [(b["key"].rsplit("/", 1)[-1], b["doc_count"]) for b in buckets]
     print(f"  -> Found {len(results)} distinct Q-items (min_count={min_count})")
     return results
 

@@ -193,7 +193,8 @@ def lookup_key_for_type_entry(vocab: str, type_entry: dict) -> str | None:
     if vocab in ("osm", "ohm", "gn"):
         key = type_entry.get("sourceLabel")
     elif vocab in ("wd", "pleiades", "un", "chgis"):
-        key = type_entry.get("identifier")
+        from processing.type_schemes import native_identifier  # imports this module
+        key = native_identifier(type_entry)
     else:
         return None
     return str(key) if key else None
