@@ -553,3 +553,11 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   REBUILDING them without it, job 12654211 (tiles_osm_nodrop.sbatch); do not push until re-compared.
   PUSH of the other 25 submitted: job 12654217 (push25.sbatch in the run dir; hash check at end of log).
   Rollback: plan-tile-channels-166.md §4.5 from /ix1/ishi/data/tiles-live-backup-20261225.
+- 26 Dec: RETILE COMPLETE: all 27 gazetteer layers live, hashes match (jobs 12654217, 12654621).
+  CORRECTION to the entry above: osm/osm_misc growth was NOT the --points-drop-rate flag; label passes always
+  use --drop-rate 1 since 3893699 (place#166), and live osm predated it (rebuild job 12654211 was unnecessary).
+  Named >500,000-byte exceptions, served whole (raw/gzip bytes, z/x/y TMS): osm 61 tiles (live had 5), worst
+  7/61/86 2,603,189/816,286; osm_misc 13 (had 2), worst 6/30/43 1,236,911/498,033; wd one new, 9/269/343.
+  Rollback: /ix1/ishi/data/tiles-live-backup-20261225 (§4.5).
+  Registry push: whole-run barrier is over-strict (boundary_merge "missing" for non-OSM), so pushing per
+  namespace; temporal_extent was stale for 23 namespaces (older than aat_enrich's final) - recomputing, job 12654281.
