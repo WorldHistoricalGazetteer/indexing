@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""One-off: move CHGIS and Cliopatria years from historical to astronomical (place#369).
+"""One-off: move CHGIS, Cliopatria and contributed (whg) years from historical to astronomical (place#369).
 
 ``staged NS``  rewrite staged/<NS>/final (run on CRC; keeps .pre369 copies)
 ``prepare``    save the live documents that change, before and after (on pitt)
 ``apply``      write the "after" values to the live places index
 ``revert``     write the "before" values back
+
+``prepare whg``, ``apply whg`` and ``revert whg`` do the same for contributed
+records, keeping their own before/after files.
 
 Running ``staged`` twice is refused; ``apply`` and ``revert`` write stored
 values, so they can be repeated.
@@ -21,8 +24,14 @@ import urllib.request
 from pathlib import Path
 
 NAMESPACES = ("chgis", "clio")
+#: Stand-ins for "unknown" in contributed data, not years: left as they are.
+PLACEHOLDERS = frozenset({-9999, -10_000, -99_999})
 LOGS = Path("/vast/ishi/elastic/logs")
-BEFORE, AFTER = LOGS / "years369_before.jsonl", LOGS / "years369_after.jsonl"
+
+
+def files(tag):
+    stem = "years369" + (f"_{tag}" if tag else "")
+    return LOGS / f"{stem}_before.jsonl", LOGS / f"{stem}_after.jsonl"
 
 
 def shift(node):
@@ -34,7 +43,7 @@ def shift(node):
                     for bound in ("start", "end"):
                         years = span.get(bound) or {}
                         for k, y in years.items():
-                            if isinstance(y, int) and -100_000 < y < 0:
+                            if isinstance(y, int) and -100_000 < y < 0 and y not in PLACEHOLDERS:
                                 years[k] = y + 1
                             elif not (y is None or isinstance(y, int)):
                                 raise ValueError(f"non-integer year {y!r}")
@@ -58,7 +67,7 @@ def close_year_zero(doc):
 
 def staged(namespace):
     from processing.staged_parquet import write_parquet_from_jsonl
-    assert namespace in NAMESPACES
+    assert namespace in NAMESPACES or namespace == "whg" or namespace.startswith("whg/datasets/")
     final = Path("/vast/ishi/staged") / namespace / "final"
     jsonl, parquet = final / "places.jsonl", final / "places.parquet"
     keep = final / "places.jsonl.pre369"
@@ -94,12 +103,13 @@ def es(path, body, kind="application/json"):
     return json.load(urllib.request.urlopen(request, timeout=120))
 
 
-def prepare():
+def prepare(tag):
+    BEFORE, AFTER = files(tag)
     if BEFORE.exists():
         sys.exit(f"{BEFORE} exists: prepare has already run")
     seen = changed = 0
     with BEFORE.open("w") as before, AFTER.open("w") as after:
-        for namespace in NAMESPACES:
+        for namespace in ((tag,) if tag else NAMESPACES):
             last = None
             while True:
                 body = {"size": 2000, "sort": [{"place_id": "asc"}],
@@ -139,7 +149,10 @@ if __name__ == "__main__":
     command = sys.argv[1]
     if command == "staged":
         staged(sys.argv[2])
-    elif command == "prepare":
-        prepare()
     else:
-        write({"apply": AFTER, "revert": BEFORE}[command])
+        tag = sys.argv[2] if len(sys.argv) > 2 else ""
+        if command == "prepare":
+            prepare(tag)
+        else:
+            before, after = files(tag)
+            write({"apply": after, "revert": before}[command])
