@@ -9,7 +9,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 
 - [ ] #334 v4 reconciliation pilot (no dataset had entered the lifecycle on 16 Nov)
 - [ ] #341 publication and per-dataset indexing: website boxes ticked 26 Dec; open, since no v4 publish has run on prod
-- [ ] #342 legacy link migration leftovers: overlay replay checked (below); Stephen to decide the `align_wdlocal` freeze release and the repair offer to an owner
+- [x] #342 leftovers: overlay replay checked (below); Stephen decided 26 Dec: do not release the `align_wdlocal` freeze; nothing more on the 21 links
 - [x] #214 `confidence` presence, and `/suggest/entity` merging two score scales (on prod 26 Dec, issue closed)
 - [x] #403 `namespaces_searched` derived from results on unrestricted queries (on prod 26 Dec, issue closed)
 - [x] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()` (on prod 26 Dec, issue closed)
