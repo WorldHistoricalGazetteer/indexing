@@ -14,7 +14,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] #403 `namespaces_searched` derived from results on unrestricted queries (on prod 26 Dec, issue closed)
 - [x] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()` (on prod 26 Dec, issue closed)
 - [x] #277 show a container's area when it is selected (website half) (on prod 26 Dec, issue closed)
-- [ ] #372 deployed to prod; tileset side checked; live removal test needs Stephen (public throwaway dataset)
+- [x] #372 deployed to prod; live removal verified 26 Dec (issue left open: its progress list is stale and one decision box is unticked)
 
 ## Indexing work — owner: `xmas-reindex`
 
@@ -29,9 +29,9 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [ ] #342: 21 Links into core datasets 20 and 1212 (own ids) need Stephen's decision; legacy
       `close_matches`/`place_link` rows into core datasets are still dropped
 - [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
-- [ ] #372 live removal test (whg:1815): withdrawal checked 26 Dec (search and tiles clean; suggest fixed, 2b5b2a3); awaiting delete
+- [x] #372 live removal test (whg:1815): publish, withdraw and delete all verified 26 Dec
 - [ ] Retraction leaves unattested name documents in `toponyms`; deleting them needs Stephen's yes
-- [ ] Dataset job indexed a stale download (1 of 3 on whg:1815): cause is the website download cache; `xmas-issues` fixing
+- [x] Dataset job indexed a stale download (1 of 3 on whg:1815): website cache fixed, on prod 2963753a0
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
 ## Needs both
