@@ -8,13 +8,13 @@ Companion record: `progress-issue-plan-2026-12.md`.
 ## Website work (`whg3`) — owner: `xmas-issues` unless said otherwise
 
 - [ ] #334 v4 reconciliation pilot (no dataset had entered the lifecycle on 16 Nov)
-- [ ] #341 publication and per-dataset indexing: website boxes and trigger tests
+- [ ] #341 publication and per-dataset indexing: website boxes ticked 26 Dec; open, since no v4 publish has run on prod
 - [ ] #342 legacy link migration leftovers (overlay replay unverified; unrepairable citations; `align_wdlocal`)
-- [ ] #214 `confidence` presence, and `/suggest/entity` merging two score scales (fixed on whg3 `staging`, not deployed)
-- [ ] #403 `namespaces_searched` derived from results on unrestricted queries (fixed on whg3 `staging`, not deployed)
-- [ ] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()`
-- [ ] #277 show a container's area when it is selected (website half)
-- [ ] #372 production deploy, and tileset removal on withdrawal (not yet checked from either side)
+- [x] #214 `confidence` presence, and `/suggest/entity` merging two score scales (on prod 26 Dec, issue closed)
+- [x] #403 `namespaces_searched` derived from results on unrestricted queries (on prod 26 Dec, issue closed)
+- [x] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()` (on prod 26 Dec, issue closed)
+- [x] #277 show a container's area when it is selected (website half) (on prod 26 Dec, issue closed)
+- [ ] #372 deployed to prod; tileset side checked; live removal test needs Stephen (public throwaway dataset)
 
 ## Indexing work — owner: `xmas-reindex`
 
