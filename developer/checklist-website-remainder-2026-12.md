@@ -20,7 +20,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 
 - [x] #179 gateway coverage endpoint: design, build, deploy (live 26 Dec; `gateway/coverage.py`)
 - [ ] #249 mechanism 2: editorial-notation audit of names
-- [ ] Dated OSM names (`name:-2007` and similar) need timespans
+- [x] Dated OSM/OHM names (`name:-2007` and similar) get their own timespans (code and tests; applies at the next extract)
 - [x] China/Vietnam outline gap: measured 26 Dec and accepted. 2,867 places fall between the two
       geoBoundaries outlines (window 102–108°E, 21.2–23.6°N); only 32 are coded VN while nearer China.
       Filling it would mean inventing boundary geometry.
