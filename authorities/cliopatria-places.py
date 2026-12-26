@@ -135,9 +135,16 @@ def process_cliopatria_feature(feature, seen_ids=None):
         props.get('FromYear') or props.get('from')
         or props.get('start') or props.get('Date')
     )
-    end_year = _parse_year(
-        props.get('ToYear') or props.get('to') or props.get('end')
-    )
+    # Not ``a or b``: a ``ToYear`` of 0 is falsy, and dropping it left seven
+    # polities open-ended (place#369). Cliopatria numbers years historically
+    # (no year 0); its 0 means "up to 1 CE", so the last year is 1 BCE (-1).
+    raw_end = next((props[k] for k in ('ToYear', 'to', 'end')
+                    if props.get(k) not in (None, '')), None)
+    end_year = _parse_year(raw_end)
+    # Those seven never had an end in their place_id; keep the ids unchanged.
+    id_end_year = None if end_year == 0 else end_year
+    if end_year == 0:
+        end_year = -1
 
     # Polity lifespans — `in` is correct (place#164 class C). `lifespan` also
     # closes a polity known only by its ToYear, which otherwise tests as
@@ -147,8 +154,8 @@ def process_cliopatria_feature(feature, seen_ids=None):
     # If there's a date range in the ID, use it to make the place_id unique
     if start_year is not None:
         place_id = f"{NAMESPACE}:{clean_id}_{start_year}"
-        if end_year is not None:
-            place_id = f"{NAMESPACE}:{clean_id}_{start_year}_{end_year}"
+        if id_end_year is not None:
+            place_id = f"{NAMESPACE}:{clean_id}_{start_year}_{id_end_year}"
 
     # Same polity at different times shares an id, so disambiguate with a
     # ``_v{n}`` suffix. This MUST happen before enrich_geometry below: that call

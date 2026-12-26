@@ -35,7 +35,8 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] Retraction deletes names nothing else attests (39febbf); the three test names deleted
 - [x] Dataset job indexed a stale download (1 of 3 on whg:1815): website cache fixed, on prod 2963753a0
 - [x] #369 historical sources (wd, pl, tgn, tm) converted to astronomical years: live since the 25 Dec rebuild (checked 26 Dec)
-- [ ] #369 establish the numbering of CHGIS, Cliopatria, OSM and contributed data
+- [x] #369 numbering established: CHGIS and Cliopatria historical; contributed data historical wherever testable; OSM has no stated convention (21 records)
+- [ ] #369 convert `chgis` and `clio` to astronomical years at ingest, together with the website (needs Stephen's yes)
 
 ## Needs both
 
