@@ -26,8 +26,9 @@ Companion record: `progress-issue-plan-2026-12.md`.
       Filling it would mean inventing boundary geometry.
 - [x] Hard-link publish pruned live links that never reached the overlay (found 26 Dec; fixed 2f7f1a8)
 - [x] #342 migrated Links: cause was core datasets; 149 of 170 now served (037693b)
-- [ ] #342: 21 Links into core datasets 20 and 1212 (own ids) need Stephen's decision; legacy
-      `close_matches`/`place_link` rows into core datasets are still dropped
+- [x] #342: the 21 unserved Links were withdrawn on prod (Stephen's decision, reported by `xmas-issues` 26 Dec);
+      active migrated Links 149, matching what is served. Legacy `close_matches`/`place_link` rows into core
+      datasets are still dropped
 - [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
 - [x] #372 live removal test (whg:1815): publish, withdraw and delete all verified 26 Dec
 - [x] Retraction deletes names nothing else attests (39febbf); the three test names deleted
