@@ -48,6 +48,7 @@ from processing.aat_data_lookup import (
     vocab_for_type_entry,
 )
 from processing.manual_aat_maps import resolve_manual_aat
+from processing.derived_names import add_derived_names
 from processing.index_freshness import record_aat_enrich
 from processing.type_schemes import (
     add_type_schemes,
@@ -372,6 +373,7 @@ def run_aat_enrich(
             docs_seen += 1
             new_doc, n_seen, n_aug = augment_doc(doc, mappings, hierarchy)
             new_doc = add_type_schemes(new_doc, concept_labels, hierarchy)
+            new_doc = add_derived_names(new_doc, namespace)
             if n_aug:
                 docs_augmented += 1
             types_seen += n_seen

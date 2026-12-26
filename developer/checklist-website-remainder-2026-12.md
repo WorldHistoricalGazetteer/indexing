@@ -19,7 +19,8 @@ Companion record: `progress-issue-plan-2026-12.md`.
 ## Indexing work — owner: `xmas-reindex`
 
 - [x] #179 gateway coverage endpoint: design, build, deploy (live 26 Dec; `gateway/coverage.py`)
-- [x] #249 audit done (`developer/toponym-audit-2026-12.md`); remedy awaits Stephen's decision
+- [x] #249 audit done (`developer/toponym-audit-2026-12.md`); plain forms built (`processing/derived_names.py`, runs in `aat_enrich`)
+- [ ] At the next full rebuild: the derived names go live; then have the dataset job add them too (`processing/local_dataset_job.py`)
 - [x] Dated OSM/OHM names (`name:-2007` and similar) get their own timespans (code and tests; applies at the next extract)
 - [x] China/Vietnam outline gap: measured 26 Dec and accepted. 2,867 places fall between the two
       geoBoundaries outlines (window 102–108°E, 21.2–23.6°N); only 32 are coded VN while nearer China.

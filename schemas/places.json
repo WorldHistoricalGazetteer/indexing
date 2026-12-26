@@ -55,6 +55,9 @@
               }
             }
           },
+          "derived": {
+            "type": "boolean"
+          },
           "historic_flag": {
             "type": "keyword"
           },
