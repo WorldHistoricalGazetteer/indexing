@@ -399,6 +399,8 @@ Browser → Django (DigitalOcean) → CRC Gateway (FastAPI) → Elasticsearch 9.
     and the builder (`spatial.ScopeInfo` / `spatial.build_scope_info`) are shared
     with `/api/search`; don't reintroduce a per-endpoint copy.
   - `GET /api/search/phonetic` — Symphonym KNN phonetic search
+  - `GET /api/coverage` — records per dataset × country × period (place#179), built in the background
+    and cached under `/vast/ishi/coverage`; see the `gateway/coverage.py` docstring for the two modes
   - `GET /api/embed`, `POST /api/embed` — Symphonym embedding generation
   - `GET /api/health` — gateway + ES cluster health check
 - **Processing** (`processing/`): Slurm-orchestrated scripts for fetching
