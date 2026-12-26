@@ -40,7 +40,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 
 - [x] #288 `source_year` live on prod 26 Dec (kain_par 1851, un 2025, nl 2026); the documentation table can now show it
 - [ ] #305 breaking switch: website ready; gateway filters take both forms (live 26 Dec); the `places` rewrite remains (needs Stephen's yes)
-- [ ] #369 website side of the year convention: DUE NOW (the index is already converted)
+- [x] #369 website side on prod 26 Dec (`xmas-issues`); search edges verified
 
 ## Not in scope here
 
