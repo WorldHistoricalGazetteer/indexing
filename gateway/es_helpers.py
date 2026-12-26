@@ -1215,10 +1215,38 @@ def _has_geometries(bounds: dict) -> bool:
 # Temporal filtering — the four-bound encoding (place#164, place#169)
 # ---------------------------------------------------------------------------
 
-#: Nested path carrying the timespans the place filter tests. Geometry- and
-#: relation-level timespans exist in the schema but have never been consulted
-#: here; see place#169 ("out of scope") before changing that.
-_TS = "toponyms.timespans"
+#: Where a place's dates can sit, each as the nested chain leading to them: on a
+#: name, on a geometry, or on the place itself. All three count. Until 26 Dec
+#: 2026 only names were read, so 287,820 places dated on their geometry alone
+#: (many of them in contributed datasets) behaved as undated. Relation-level
+#: timespans date a relationship, not the place, and are still not consulted.
+DATED_PATHS = (("toponyms", "toponyms.timespans"),
+               ("geometries", "geometries.timespans"),
+               ("timespans",))
+
+_BOUNDS = tuple(f"{side}.{qualifier}" for side in ("start", "end")
+                for qualifier in ("in", "earliest", "latest"))
+
+
+def nested_along(chain: tuple, query: dict) -> dict:
+    """``query`` wrapped in one ``nested`` per step of ``chain``, outermost first."""
+    for path in reversed(chain):
+        # ignore_unmapped: an index built before root timespans were nested
+        # must still answer on its other paths.
+        query = {"nested": {"path": path, "query": query, "ignore_unmapped": True}}
+    return query
+
+
+def dated_clause() -> dict:
+    """The place states at least one year, anywhere ``DATED_PATHS`` looks."""
+    return {"bool": {"should": [
+        nested_along(chain, {"bool": {
+            "should": [{"exists": {"field": f"{chain[-1]}.{b}"}} for b in _BOUNDS],
+            "minimum_should_match": 1,
+        }})
+        for chain in DATED_PATHS
+    ], "minimum_should_match": 1}}
+
 
 #: How a date window is matched against a place's temporal bounds.
 #:
@@ -1272,46 +1300,42 @@ def _temporal_filter(start_year: int | None, end_year: int | None,
     if mode not in TEMPORAL_MODES:
         mode = DEFAULT_TEMPORAL_MODE
     definite = mode == "definitely"
-    conditions: list[dict] = []
 
-    if end_year is not None:
-        # Started at/before the window ends. Possibly: the earliest it could have
-        # started. Definitely: the latest it could have started — an open-start
-        # feature (ukhc, un, vob_*, kain_par) has no definite start, so it can be
-        # *possibly* alive in a window but never *definitely* so.
-        conditions.append(_bound_clause(
-            f"{_TS}.start.earliest" if not definite else f"{_TS}.start.latest",
-            f"{_TS}.start.in", "lte", end_year, unbounded_passes=not definite,
-        ))
-    if start_year is not None:
-        # Still there at/after the window begins. Possibly: the latest it could
-        # have ended, absent meaning ongoing. Definitely: the earliest it could
-        # have ended.
-        conditions.append(_bound_clause(
-            f"{_TS}.end.latest" if not definite else f"{_TS}.end.earliest",
-            f"{_TS}.end.in", "gte", start_year, unbounded_passes=not definite,
-        ))
+    def overlaps(ts: str) -> dict:
+        """One timespan at ``ts`` overlaps the window."""
+        conditions: list[dict] = []
+        if end_year is not None:
+            # Started at/before the window ends. Possibly: the earliest it could
+            # have started. Definitely: the latest it could have started — an
+            # open-start feature (ukhc, un, vob_*, kain_par) has no definite
+            # start, so it can be *possibly* alive in a window but never
+            # *definitely* so.
+            conditions.append(_bound_clause(
+                f"{ts}.start.earliest" if not definite else f"{ts}.start.latest",
+                f"{ts}.start.in", "lte", end_year, unbounded_passes=not definite,
+            ))
+        if start_year is not None:
+            # Still there at/after the window begins. Possibly: the latest it
+            # could have ended, absent meaning ongoing. Definitely: the earliest
+            # it could have ended.
+            conditions.append(_bound_clause(
+                f"{ts}.end.latest" if not definite else f"{ts}.end.earliest",
+                f"{ts}.end.in", "gte", start_year, unbounded_passes=not definite,
+            ))
+        return {"bool": {"must": conditions}}
 
-    match = {"nested": {"path": "toponyms", "query": {
-        "nested": {"path": _TS, "query": {"bool": {"must": conditions}}},
-    }}}
+    # Any one timespan, wherever it sits, is enough.
+    match = {"bool": {"should": [
+        nested_along(chain, overlaps(chain[-1])) for chain in DATED_PATHS
+    ], "minimum_should_match": 1}}
     if not undated:
         return match
 
     # `undated` admits places carrying no temporal information at all, so a date
-    # filter doesn't silently drop every undated record. The probe must name all
+    # filter doesn't silently drop every undated record. The probe names all
     # six sub-fields: testing `in` alone (as it did until place#169) reads every
     # re-encoded attestation — which carries only earliest/latest — as undated.
-    no_timespans = {"bool": {"must_not": {"nested": {"path": "toponyms", "query": {
-        "nested": {"path": _TS, "query": {"bool": {
-            "should": [
-                {"exists": {"field": f"{_TS}.{side}.{qualifier}"}}
-                for side in ("start", "end")
-                for qualifier in ("in", "earliest", "latest")
-            ],
-            "minimum_should_match": 1,
-        }}},
-    }}}}}
+    no_timespans = {"bool": {"must_not": [dated_clause()]}}
     return {"bool": {"should": [match, no_timespans], "minimum_should_match": 1}}
 
 

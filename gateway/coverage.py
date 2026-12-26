@@ -45,7 +45,10 @@ from starlette.responses import JSONResponse
 
 from .bounded_io import IoGuard
 from .config import ES_BACKEND, IX3_BASE, PLACES_INDEX
-from .es_helpers import ES_HEADERS, _temporal_filter, es_auth
+from .es_helpers import (
+    _BOUNDS, DATED_PATHS, ES_HEADERS, _temporal_filter, dated_clause, es_auth,
+    nested_along,
+)
 
 logger = logging.getLogger("gateway.coverage")
 
@@ -75,20 +78,7 @@ PERIODS: list[tuple[str, Optional[int], Optional[int]]] = (
     + [("2001-", 2001, None)]
 )
 
-_BOUNDS = ("start.in", "start.earliest", "start.latest",
-           "end.in", "end.earliest", "end.latest")
-#: Where a date can sit, with the nested chain leading to it.
-_DATED_PATHS = (("toponyms", "toponyms.timespans"),
-                ("geometries", "geometries.timespans"),
-                ("timespans",))
-
 _read_guard = IoGuard("coverage cache")
-
-
-def _nested(chain: tuple, query: dict) -> dict:
-    for path in reversed(chain):
-        query = {"nested": {"path": path, "query": query}}
-    return query
 
 
 def _any_bound(path: str, clause: Callable[[str], dict]) -> dict:
@@ -99,23 +89,15 @@ def _any_bound(path: str, clause: Callable[[str], dict]) -> dict:
 def _evidence_clause(first: Optional[int], last: Optional[int]) -> dict:
     """Records with one timespan whose stated years overlap ``first..last``."""
     should = []
-    for chain in _DATED_PATHS:
+    for chain in DATED_PATHS:
         path = chain[-1]
         conditions = []
         if last is not None:
             conditions.append(_any_bound(path, lambda f: {"range": {f: {"lte": last}}}))
         if first is not None:
             conditions.append(_any_bound(path, lambda f: {"range": {f: {"gte": first}}}))
-        should.append(_nested(chain, {"bool": {"filter": conditions}}))
+        should.append(nested_along(chain, {"bool": {"filter": conditions}}))
     return {"bool": {"should": should, "minimum_should_match": 1}}
-
-
-def _dated_clause(mode: str) -> dict:
-    # `possibly` mirrors the search filter, which reads name-level dates only.
-    chains = _DATED_PATHS[:1] if mode == "possibly" else _DATED_PATHS
-    return {"bool": {"should": [
-        _nested(c, _any_bound(c[-1], lambda f: {"exists": {"field": f}})) for c in chains
-    ], "minimum_should_match": 1}}
 
 
 def _period_clause(mode: str, first: Optional[int], last: Optional[int]) -> dict:
@@ -123,7 +105,7 @@ def _period_clause(mode: str, first: Optional[int], last: Optional[int]) -> dict
         return _evidence_clause(first, last)
     # The search filter admits a record with no dates at all only when asked to.
     return {"bool": {"filter": [
-        _temporal_filter(first, last, "possibly", False), _dated_clause(mode)]}}
+        _temporal_filter(first, last, "possibly", False), dated_clause()]}}
 
 
 def _composite(search: Callable[[dict], dict], query: Optional[dict],
@@ -174,7 +156,7 @@ def build_table(search: Callable[[dict], dict], mode: str) -> list[dict]:
             cc, {"total": 0, "undated": 0, "periods": {}})
 
     passes = [("total", None, None),
-              ("undated", {"bool": {"must_not": [_dated_clause(mode)]}}, None)]
+              ("undated", {"bool": {"must_not": [dated_clause()]}}, None)]
     passes += [("period", _period_clause(mode, a, b), key) for key, a, b in PERIODS]
 
     for kind, query, period in passes:

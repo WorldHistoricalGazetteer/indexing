@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import unittest
 
-from gateway.es_helpers import build_places_filter
+from gateway.es_helpers import _temporal_filter, build_places_filter
 
 TS = "toponyms.timespans"
 
@@ -63,7 +63,8 @@ def timespan_query(start_year, end_year, mode="possibly"):
         ["gn:1"], None, None, start_year, end_year, temporal_mode=mode,
     )
     clause = [f for f in body["query"]["bool"]["filter"] if "timespans" in json.dumps(f)][0]
-    return clause["nested"]["query"]["nested"]["query"]
+    # The name-level branch; the others are the same bounds on other paths.
+    return clause["bool"]["should"][0]["nested"]["query"]["nested"]["query"]
 
 
 def span(**kwargs) -> dict:
@@ -184,6 +185,27 @@ class TestUndatedProbe(unittest.TestCase):
         for side in ("start", "end"):
             for qualifier in ("in", "earliest", "latest"):
                 self.assertIn(f"{TS}.{side}.{qualifier}", blob)
+
+
+class TestEveryDatedPath(unittest.TestCase):
+    """A date on a geometry or on the place counts as much as one on a name."""
+
+    def test_the_same_bounds_on_all_three_paths(self):
+        for mode in ("possibly", "definitely"):
+            branches = _temporal_filter(1500, 1600, mode, False)["bool"]["should"]
+            blobs = [json.dumps(b) for b in branches]
+            self.assertEqual(len(blobs), 3)
+            geometry = blobs[1].replace("geometries", "toponyms")
+            self.assertEqual(geometry, blobs[0])
+            self.assertIn('"timespans.start.', blobs[2])
+            self.assertNotIn("toponyms.", blobs[2])
+
+    def test_undated_means_undated_everywhere(self):
+        undated = _temporal_filter(1500, 1600, "possibly", True)["bool"]["should"][1]
+        blob = json.dumps(undated)
+        for field in ("toponyms.timespans.end.latest",
+                      "geometries.timespans.start.in", '"timespans.start.in"'):
+            self.assertIn(field, blob)
 
 
 if __name__ == "__main__":

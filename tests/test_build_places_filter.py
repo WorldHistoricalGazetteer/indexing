@@ -25,8 +25,10 @@ class TestUndatedTemporalFilter(unittest.TestCase):
         # Exactly one clause references timespans, and it is NOT a should-wrapper.
         temporal = [f for f in _filters(body) if "timespans" in json.dumps(f)]
         self.assertEqual(len(temporal), 1)
-        self.assertIn("nested", temporal[0])
-        self.assertNotIn("should", json.dumps(temporal[0])[:60])
+        # One nested branch per dated path, and no "no timespans" alternative.
+        branches = temporal[0]["bool"]["should"]
+        self.assertEqual([b["nested"]["path"] for b in branches],
+                         ["toponyms", "geometries", "timespans"])
 
     def test_undated_wraps_range_or_no_timespans(self):
         body = build_places_filter(["gn:1"], None, None, 1500, 1600, undated=True)
