@@ -40,7 +40,8 @@ Companion record: `progress-issue-plan-2026-12.md`.
 ## Needs both
 
 - [x] #288 `source_year` live on prod 26 Dec (kain_par 1851, un 2025, nl 2026); the documentation table can now show it
-- [ ] #305 breaking switch: website ready; gateway filters take both forms (live 26 Dec); the `places` rewrite remains (needs Stephen's yes)
+- [x] #305 identifiers are URIs in the live `places` index (26 Dec); API docs updated
+- [ ] #305 remainder: `types.label` still names the vocabulary; categories with no vocabulary keep their old identifier
 - [x] #369 website side on prod 26 Dec (`xmas-issues`); search edges verified
 
 ## Not in scope here
