@@ -561,3 +561,8 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   Rollback: /ix1/ishi/data/tiles-live-backup-20261225 (§4.5).
   Registry push: whole-run barrier is over-strict (boundary_merge "missing" for non-OSM), so pushing per
   namespace; temporal_extent was stale for 23 namespaces (older than aat_enrich's final) - recomputing, job 12654281.
+- 26 Dec: REGISTRY PUSH COMPLETE (job 12654706): all 27 namespaces (87 whg rows, matching the live index
+  exactly) HTTP 200 on prod and dev. Plan step 3 (rebuild → tiles → registry) is DONE.
+  NEXT: step 4, website-led issues. Still open from the rebuild: #249 remainder, #288 source_year field
+  (needs whg3), historical vs astronomical years in search/app, dated OSM names, un CHN/VNM outline gap;
+  rollback copies and old prod indices not yet deleted.
