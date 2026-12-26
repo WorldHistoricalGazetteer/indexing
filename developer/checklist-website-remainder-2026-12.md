@@ -29,8 +29,9 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [ ] #342: 21 Links into core datasets 20 and 1212 (own ids) need Stephen's decision; legacy
       `close_matches`/`place_link` rows into core datasets are still dropped
 - [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
-- [ ] #372 live removal test (whg:1815, approved by Stephen): published state checked 26 Dec; awaiting withdrawal
-- [ ] Dataset job can report success on a partial download: 1 of 3 on whg:1815 (07:35, 07:38), 3 of 3 at 07:41; cause not yet known
+- [ ] #372 live removal test (whg:1815): withdrawal checked 26 Dec (search and tiles clean; suggest fixed, 2b5b2a3); awaiting delete
+- [ ] Retraction leaves unattested name documents in `toponyms`; deleting them needs Stephen's yes
+- [ ] Dataset job indexed a stale download (1 of 3 on whg:1815): cause is the website download cache; `xmas-issues` fixing
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
 ## Needs both
