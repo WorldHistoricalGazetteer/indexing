@@ -174,7 +174,13 @@
             "type": "keyword"
           },
           "label": {
-            "type": "text"
+            "type": "text",
+            "fields": {
+              "keyword": {
+                "type": "keyword",
+                "ignore_above": 256
+              }
+            }
           },
           "sourceLabel": {
             "type": "keyword"

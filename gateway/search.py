@@ -359,6 +359,16 @@ class SuggestResponse(BaseModel):
 # GET /api/suggest — fast typeahead on toponyms only
 # ---------------------------------------------------------------------------
 
+def _with_categories(facets: list[dict], buckets: list[dict]) -> list[dict]:
+    """``facets`` plus one entry per category bucket, commonest first."""
+    extra = [{
+        "identifier": b.get("key", ""),
+        "label": next((x["key"] for x in b.get("label", {}).get("buckets", [])), ""),
+        "count": b.get("doc_count", 0),
+    } for b in buckets]
+    return sorted(facets + extra, key=lambda f: -f["count"])[:50]
+
+
 @router.get("/suggest", response_model=SuggestResponse)
 async def suggest(
     q: str = Query(..., min_length=2, description="Prefix to search for"),
@@ -773,6 +783,22 @@ async def search(req: SearchRequest):
                             }
                         }
                     },
+                    # Source categories with no vocabulary have no identifier;
+                    # their wording is the facet key (place#305).
+                    "by_category": {
+                        "filter": {"bool": {"must_not": [
+                            {"exists": {"field": "types.identifier"}},
+                        ]}},
+                        "aggs": {"by_identifier": {
+                            "terms": {"field": "types.label.keyword", "size": 50,
+                                      "exclude": [""]},
+                            "aggs": {
+                                "label": {"terms": {"field": "types.sourceLabel", "size": 1}},
+                                "unmapped": {"filter": {"bool": {"must_not": {
+                                    "exists": {"field": "types.aat_ids"}}}}},
+                            },
+                        }},
+                    },
                     # AAT-based type facets — aggregate on the mapped AAT concept
                     # ids (cross-source, friendly labels resolved from the `types`
                     # index post-query). Replaces the raw-identifier facets in the
@@ -1017,6 +1043,11 @@ async def search(req: SearchRequest):
             "count": count,
         })
 
+    # Categories with no vocabulary, keyed by their wording (place#305).
+    categories = (aggs.get("type_facets", {}).get("by_category", {})
+                  .get("by_identifier", {}).get("buckets", []))
+    facets.types = _with_categories(facets.types, categories)
+
     # AAT type facets — aggregate on the mapped AAT concept ids and resolve
     # friendly labels from the `types` index (one lookup). Gives the AAT-aware
     # type filter its human-readable, cross-source facet (§7).
@@ -1042,6 +1073,9 @@ async def search(req: SearchRequest):
             "label": label_buckets[0]["key"] if label_buckets else "",
             "count": bucket.get("doc_count", 0),
         })
+    facets.custom_types = _with_categories(
+        facets.custom_types,
+        [b for b in categories if b.get("unmapped", {}).get("doc_count")])
 
     # Country facets
     country_agg = aggs.get("country_facets", {}).get("buckets", [])

@@ -158,7 +158,7 @@ def audit(es: Elasticsearch, *, places="places", toponyms="toponyms") -> dict:
 
     # --- 6. types / AAT -----------------------------------------------------
     typed = _count(es, places, {"nested": {"path": "types", "query": {
-        "exists": {"field": "types.identifier"}}}})
+        "exists": {"field": "types.label"}}}})
     report["places_with_types"] = typed
 
     return {"report": report, "findings": findings}

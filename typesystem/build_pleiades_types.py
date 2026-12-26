@@ -140,7 +140,7 @@ def add_es_counts(entries, es_host):
                     "nested": {"path": "types"},
                     "aggs": {
                         "pl_only": {
-                            "filter": {"term": {"types.label": "pleiades"}},
+                            "filter": {"term": {"types.scheme": "https://pleiades.stoa.org/vocabularies/place-types"}},
                             "aggs": {
                                 "by_identifier": {
                                     "terms": {

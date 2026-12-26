@@ -167,8 +167,16 @@ def load_aat_hierarchy(data_dir: Path) -> dict[int, dict[str, Any]]:
     return {int(k): v for k, v in raw.items() if isinstance(v, dict)}
 
 
-def vocab_for_type_entry(label: str | None) -> str | None:
-    """Map a doc's ``types[i].label`` field to its vocab key."""
+_NAMESPACE_VOCABS = {"osm": "osm", "ohm": "ohm", "gn": "gn", "wd": "wd",
+                     "pl": "pleiades", "un": "un", "chgis": "chgis"}
+
+
+def vocab_for_type_entry(label: str | None, namespace: str | None = None) -> str | None:
+    """The vocab key for a ``types[]`` entry: from a source-name ``label`` as
+    extracted, else from the record's ``namespace``, since a stored entry's
+    ``label`` is readable (place#305)."""
+    if namespace in _NAMESPACE_VOCABS:
+        return _NAMESPACE_VOCABS[namespace]
     if not isinstance(label, str):
         return None
     if label == "osm":

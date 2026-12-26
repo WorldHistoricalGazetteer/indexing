@@ -1577,50 +1577,40 @@ def build_places_filter(
     if ccodes:
         filter_clauses.append({"terms": {"ccodes": ccodes}})
 
-    # Feature-class filter — nested on types.label (GeoNames stores fclass there)
-    #
-    # ``types.label`` is mapped ``text``, so it is ANALYSED at index time and the
-    # standard analyser lowercases: the letter ``P`` is indexed as the term ``p``.
-    # ``terms`` does not analyse its input, so the documented uppercase form
-    # (``["P", "A"]``) matched nothing at all — 0 hits corpus-wide, with or
-    # without a spatial constraint, for as long as the parameter has existed
-    # (place#267). Lowercasing here is what makes the query agree with the index.
-    #
-    # ⚠ Correct for GeoNames feature classes because they are single ASCII
-    # letters, which the standard analyser reduces to exactly one lowercase
-    # token. It is NOT a general fix for filtering ``types.label``: a ``terms``
-    # clause can never match a multi-token value such as ``deserted settlement``
-    # whatever its case. Those exist only under ``whg`` (contributed LPF), and
-    # the durable fix is a ``keyword`` sub-field — a mapping change plus a
-    # backfill over 51.2M documents, deliberately NOT done here.
-    # Deprecated in favour of ``aat_types`` (place#286): the letter matches
-    # GeoNames records directly and, through FCLASS_AAT, every AAT-typed source.
+    # Feature-class filter (deprecated in favour of ``aat_types``, place#286).
+    # The GeoNames URI carries the class letter — ``#P.PPL``, or ``#P`` for a
+    # record with no feature code; FCLASS_AAT covers every AAT-typed source.
     if fclasses:
-        letters = {
-            "nested": {
-                "path": "types",
-                "query": {"terms": {
-                    "types.label": [f.lower() for f in fclasses]}},
-            }
-        }
+        # The label clause serves records not yet restated (place#305).
+        by_uri = [{"nested": {"path": "types", "query": {"terms": {
+            "types.label": [f.lower() for f in fclasses]}}}}]
+        for f in fclasses:
+            letter = f.upper()
+            by_uri += [
+                {"nested": {"path": "types", "query": {"prefix": {
+                    "types.uri": f"{GEONAMES_SCHEME}#{letter}."}}}},
+                {"nested": {"path": "types", "query": {"term": {
+                    "types.uri": f"{GEONAMES_SCHEME}#{letter}"}}}},
+            ]
         ids = aat_ids_for(fclasses)
-        # types.label stops being the letter at the breaking switch (place#305);
-        # the GeoNames URI carries it either side of that.
-        by_uri = [{"nested": {"path": "types", "query": {"prefix": {
-            "types.uri": f"{GEONAMES_SCHEME}#{f.upper()}."}}}} for f in fclasses]
         filter_clauses.append({"bool": {
-            "should": [letters] + by_uri + ([_aat_type_clause(ids)] if ids else []),
+            "should": by_uri + ([_aat_type_clause(ids)] if ids else []),
             "minimum_should_match": 1,
         }})
 
-    # Type filter — nested on types.identifier and types.uri
+    # Type filter — nested on types.identifier and types.uri, and on the wording
+    # of a source category that has no vocabulary (place#305).
     if types:
         identifiers, uris = type_filter_terms(types)
-        query = {"terms": {"types.identifier": identifiers}}
+        should = [
+            {"terms": {"types.identifier": identifiers}},
+            {"bool": {"filter": {"terms": {"types.label.keyword": identifiers}},
+                      "must_not": {"exists": {"field": "types.uri"}}}},
+        ]
         if uris:
-            query = {"bool": {"should": [query, {"terms": {"types.uri": uris}}],
-                              "minimum_should_match": 1}}
-        filter_clauses.append({"nested": {"path": "types", "query": query}})
+            should.append({"terms": {"types.uri": uris}})
+        filter_clauses.append({"nested": {"path": "types", "query": {
+            "bool": {"should": should, "minimum_should_match": 1}}}})
 
     # Hierarchical AAT type filter — a place matches if any type's aat_paths
     # contains the requested concept id (i.e. the concept OR any descendant, since

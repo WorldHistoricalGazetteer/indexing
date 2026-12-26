@@ -221,7 +221,7 @@ def augment_doc(
                 augmented += 1
                 changed = True
                 continue
-        vocab = vocab_for_type_entry(entry.get("label"))
+        vocab = vocab_for_type_entry(entry.get("label"), namespace)
         if vocab is None:
             new_types.append(entry)
             continue

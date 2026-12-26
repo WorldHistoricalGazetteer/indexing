@@ -330,7 +330,8 @@ def _aat_types_for_doc(
     """
     existing_aat_ids: set[int] = set()
     for t in source_types:
-        if t.get("label") == "aat":
+        if t.get("label") == "aat" or str(t.get("identifier")).startswith(
+                "http://vocab.getty.edu/aat/"):
             try:
                 existing_aat_ids.add(
                     int(native_identifier(t).removeprefix("aat:")))

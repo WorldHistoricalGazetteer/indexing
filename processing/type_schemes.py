@@ -8,9 +8,11 @@ Adds to each entry, where one exists:
 * ``uri``           — the concept's URI;
 * ``conceptLabel``  — the concept's human-readable label.
 
-``identifier`` becomes the URI wherever there is one (place#305); the code it
-replaces is recovered with :func:`native_identifier`. ``label`` and
-``sourceLabel`` are never changed.
+``identifier`` becomes the URI wherever there is one, and ``label`` stops naming
+the source: it is the concept's label, else the source's own wording (place#305).
+A source category with no vocabulary therefore has no ``identifier``; its wording
+is in ``label``. ``sourceLabel`` is never changed. The source's code is recovered
+with :func:`native_identifier`.
 """
 
 from __future__ import annotations
@@ -37,7 +39,23 @@ _SCHEMES_BY_PREFIX = (
     ("www.wikidata.org/entity/", WIKIDATA_SCHEME),
     ("www.geonames.org/ontology", GEONAMES_SCHEME),
     ("pleiades.stoa.org/vocabularies/place-types", PLEIADES_SCHEME),
+    ("wiki.openstreetmap.org/wiki/Tag:", OSM_SCHEME),
 )
+OSM_TAG = "https://wiki.openstreetmap.org/wiki/Tag:"
+#: ``label`` values that only name the source a type came from.
+SOURCE_LABELS = GEONAMES_FEATURE_CLASSES | frozenset({
+    "aat", "alcedo", "chgis", "cliopatria", "dgsd", "dplace", "gb1900", "hgis",
+    "indexvillaris", "kain_par", "nativeland", "ohm", "osm", "ottgaz", "ottnfs",
+    "periodo", "pleiades", "tgn", "trismegistos", "ukhc", "un", "vob_cty",
+    "vob_lgd", "vob_rc", "vob_rd", "wikidata",
+})
+#: GeoNames feature classes, for the records that carry a class and no code.
+GEONAMES_CLASS_LABELS = {
+    "A": "country, state, region", "H": "stream, lake", "L": "parks, area",
+    "P": "city, village", "R": "road, railroad", "S": "spot, building, farm",
+    "T": "mountain, hill, rock", "U": "undersea", "V": "forest, heath",
+}
+_AAT_BARE = re.compile(r"^3\d{8}$")
 _AAT_CURIE = re.compile(r"^aat:(\d+)$")
 _QID = re.compile(r"^Q\d+$")
 #: OSM values that say only "this key applies", so are no label.
@@ -79,24 +97,30 @@ def _aat(aat_id: str, hierarchy) -> tuple[str, str, str | None]:
 
 def native_identifier(entry: dict) -> str:
     """The source's own code for a ``types[]`` entry: ``PPL``, ``stream``,
-    ``Q515``, ``aat:300008347`` (bare digits for TGN).
+    ``Q515``, ``aat:300008347`` (bare digits for TGN), or a source's category.
 
-    ``identifier`` holds the URI since place#305; everything keyed on the code
-    (AAT mappings, vocabulary labels, tile properties) reads it through here.
-    An entry still carrying a code is returned as it is.
+    ``identifier`` holds the URI since place#305, and is absent for a category
+    with no vocabulary, whose wording is in ``label``. Everything keyed on the
+    code (AAT mappings, vocabulary labels, tile properties) reads it through
+    here. An entry still carrying a code is returned as it is.
     """
     identifier = str(entry.get("identifier") or "").strip()
+    label = str(entry.get("label") or "")
+    source_label = str(entry.get("sourceLabel") or "")
+    if not identifier:
+        return "" if entry.get("uri") or label in SOURCE_LABELS else label
     if not identifier.startswith(("http://", "https://")):
         return identifier
-    label = entry.get("label")
-    source_label = str(entry.get("sourceLabel") or "")
-    if label in GEONAMES_FEATURE_CLASSES and "." in source_label:
-        return source_label.partition(".")[2]
-    if label in ("osm", "ohm") and "=" in source_label:
-        return source_label.partition("=")[2]
+    if identifier.startswith(GEONAMES_SCHEME + "#"):
+        tail = unquote(identifier[len(GEONAMES_SCHEME) + 1:])
+        return tail.partition(".")[2] or tail
+    if identifier.startswith(OSM_TAG):
+        if "=" in source_label:
+            return source_label.partition("=")[2]
+        return unquote(identifier[len(OSM_TAG):]).partition("=")[2]
     if identifier.startswith(AAT_SCHEME):
         tail = identifier[len(AAT_SCHEME):]
-        return tail if label == "tgn" else f"aat:{tail}"
+        return tail if source_label.startswith("getty-tgn") else f"aat:{tail}"
     for prefix in (WIKIDATA_SCHEME, PLEIADES_SCHEME + "/"):
         if identifier.startswith(prefix):
             return unquote(identifier[len(prefix):])
@@ -105,6 +129,9 @@ def native_identifier(entry: dict) -> str:
 
 def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str | None, str | None]:
     """``(scheme, uri, conceptLabel)`` for one ``types[]`` entry."""
+    raw = str(entry.get("identifier") or "").strip()
+    if entry.get("scheme") and raw.startswith(("http://", "https://")):
+        return entry["scheme"], raw, entry.get("conceptLabel")
     identifier = native_identifier(entry)
     label = entry.get("label")
     source_label = str(entry.get("sourceLabel") or "")
@@ -123,6 +150,9 @@ def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str |
     # TGN place types ARE AAT concepts.
     if label in ("tgn", "aat") and identifier.isdigit():
         return _aat(identifier, hierarchy)
+    # Contributed data gives bare AAT ids.
+    if label not in SOURCE_LABELS and _AAT_BARE.match(identifier):
+        return _aat(identifier, hierarchy)
     if label == "wikidata" and _QID.match(identifier):
         return WIKIDATA_SCHEME, f"{WIKIDATA_SCHEME}{identifier}", labels.get("wd", {}).get(identifier)
     if label == "pleiades" and identifier:
@@ -130,6 +160,9 @@ def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str |
                 labels.get("pl", {}).get(identifier))
     if label in GEONAMES_FEATURE_CLASSES:
         fclass, _, code = source_label.partition(".")
+        if source_label == label and identifier == label:
+            return (GEONAMES_SCHEME, f"{GEONAMES_SCHEME}#{label}",
+                    GEONAMES_CLASS_LABELS.get(label))
         if fclass == label and code:
             return (GEONAMES_SCHEME, f"{GEONAMES_SCHEME}#{quote(source_label)}",
                     labels.get("gn", {}).get(source_label))
@@ -146,25 +179,34 @@ def type_scheme(entry: dict, labels: dict, hierarchy) -> tuple[str | None, str |
     return None, None, None
 
 
+def _restated(entry: dict, labels: dict, hierarchy) -> dict:
+    """One ``types[]`` entry in its place#305 form."""
+    scheme, uri, concept = type_scheme(entry, labels, hierarchy)
+    out = dict(entry)
+    for key, value in (("scheme", scheme),
+                       ("schemeVersion", SCHEME_VERSIONS.get(scheme)),
+                       ("uri", uri), ("conceptLabel", concept), ("identifier", uri)):
+        if value:
+            out[key] = value
+    if entry.get("label") in SOURCE_LABELS:
+        source_label = str(entry.get("sourceLabel") or "")
+        code = native_identifier(entry)
+        if entry["label"] in ("osm", "ohm") or entry["label"] in GEONAMES_FEATURE_CLASSES:
+            code = source_label or code
+        out["label"] = concept or entry.get("conceptLabel") or code or source_label
+        # A category with no vocabulary: it is now in ``label``.
+        if not uri and out["label"] == out.get("identifier"):
+            del out["identifier"]
+    if out.get("identifier") == "":
+        del out["identifier"]
+    return out
+
+
 def add_type_schemes(doc: dict, labels: dict, hierarchy) -> dict:
-    """``doc`` with the vocabulary fields on its ``types[]`` and ``identifier``
-    set to the URI where there is one (place#305); unchanged (the same object)
-    if no entry has any. Idempotent."""
+    """``doc`` with its ``types[]`` in the place#305 form; unchanged (the same
+    object) if nothing differs. Idempotent."""
     types = doc.get("types")
     if not isinstance(types, list) or not types:
         return doc
-    out, changed = [], False
-    for entry in types:
-        if isinstance(entry, dict):
-            scheme, uri, concept = type_scheme(entry, labels, hierarchy)
-            extra = {k: v for k, v in (("scheme", scheme),
-                                       ("schemeVersion", SCHEME_VERSIONS.get(scheme)),
-                                       ("uri", uri),
-                                       ("conceptLabel", concept)) if v}
-            if uri:
-                extra["identifier"] = uri
-            if extra:
-                entry = {**entry, **extra}
-                changed = True
-        out.append(entry)
-    return {**doc, "types": out} if changed else doc
+    out = [_restated(e, labels, hierarchy) if isinstance(e, dict) else e for e in types]
+    return {**doc, "types": out} if out != types else doc

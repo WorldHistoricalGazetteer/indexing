@@ -38,9 +38,9 @@ class TypeSchemeTests(unittest.TestCase):
     def one(self, identifier, label, source_label):
         doc = _types({"identifier": identifier, "label": label, "sourceLabel": source_label})
         entry = add_type_schemes(doc, self.labels, self.hierarchy)["types"][0]
-        # identifier takes the URI (place#305); label and sourceLabel stay.
-        self.assertEqual((entry["identifier"], entry["label"], entry["sourceLabel"]),
-                         (entry.get("uri", identifier), label, source_label))
+        # identifier takes the URI and label stops naming the source (place#305).
+        self.assertEqual((entry["identifier"], entry["sourceLabel"]),
+                         (entry.get("uri", identifier), source_label))
         return entry.get("scheme"), entry.get("uri"), entry.get("conceptLabel")
 
     def test_osm_keeps_the_tag_key(self):
@@ -69,11 +69,15 @@ class TypeSchemeTests(unittest.TestCase):
         self.assertEqual(self.one("aat:300008791", "ottnfs", "island"), want)
         self.assertEqual(self.one("http://vocab.getty.edu/aat/300008791", "island", "x"), want)
 
-    def test_local_categories_get_nothing_and_doc_is_not_copied(self):
+    def test_local_categories_move_to_label_and_have_no_identifier(self):
         doc = _types({"identifier": "named-place", "label": "gb1900", "sourceLabel": "map-label"},
                      {"identifier": "villages and small towns", "label": "chgis", "sourceLabel": "村镇"},
                      {"identifier": "place", "label": "tgn", "sourceLabel": "getty-tgn"})
-        self.assertIs(add_type_schemes(doc, self.labels, self.hierarchy), doc)
+        once = add_type_schemes(doc, self.labels, self.hierarchy)
+        self.assertEqual([(t.get("identifier"), t["label"]) for t in once["types"]],
+                         [(None, "named-place"), (None, "villages and small towns"),
+                          (None, "place")])
+        self.assertIs(add_type_schemes(once, self.labels, self.hierarchy), once)
 
     def test_schema_maps_every_field_written(self):
         props = json.loads((ROOT / "schemas/places.json").read_text())

@@ -25,7 +25,7 @@ WD_BATCH_SIZE = 50
 
 def query_es_types(es_host, min_count=1):
     """
-    Query ES for all distinct types.identifier values where types.label = 'wikidata'.
+    Query ES for all distinct types.identifier values in the Wikidata scheme.
     Returns list of (qid, count) tuples sorted by count descending.
     """
     from typesystem.es_client import create_client
@@ -41,7 +41,7 @@ def query_es_types(es_host, min_count=1):
                 "nested": {"path": "types"},
                 "aggs": {
                     "wd_only": {
-                        "filter": {"term": {"types.label": "wikidata"}},
+                        "filter": {"term": {"types.scheme": "http://www.wikidata.org/entity/"}},
                         "aggs": {
                             "by_identifier": {
                                 "terms": {
