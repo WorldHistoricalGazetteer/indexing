@@ -1753,6 +1753,11 @@ def build_suggest_query(prefix: str, size: int = 10) -> dict:
                     {"match": {"name.prefix": {"query": prefix}}},
                     {"term": {"name.raw": {"value": prefix.lower(), "boost": 5}}},
                 ],
+                # A name no place attests is one whose records were withdrawn
+                # (retraction strips the attestation and leaves the document).
+                # Offering it would publish what was withdrawn.
+                "minimum_should_match": 1,
+                "filter": [{"exists": {"field": "attestations"}}],
             }
         },
         "_source": ["name"],
