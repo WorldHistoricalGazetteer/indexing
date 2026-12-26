@@ -117,6 +117,12 @@ class TestScopedPrefilter(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(light, "no pre-filter request covering the discovery window was sent")
         self.assertEqual(1000, light[0]["size"])
 
+    async def test_filtered_search_prefilters_the_whole_window(self):
+        """place#412: a type or country filter must not be applied after the pool cut."""
+        for kw in ({"types": ["PPLC"]}, {"ccodes": ["FI"]}, {"start_year": 1500}):
+            client = await self._run(**kw)
+            self.assertTrue([b for b in client.places_bodies if b.get("size", 0) >= 1000], kw)
+
     async def test_unscoped_search_sends_no_prefilter(self):
         client = await self._run()
         self.assertFalse([b for b in client.places_bodies if b.get("size", 0) >= 1000])

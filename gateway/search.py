@@ -486,6 +486,10 @@ async def search(req: SearchRequest):
         scope = spatial.build_scope_info(
             region=region, contained_in=req.contained_in, bounds=req.bounds)
         spatially_scoped = region is not None or bool(req.bounds)
+        # A places-side filter narrows as a scope does (place#412): discovery must
+        # reach past the matches it will throw away.
+        places_filtered = bool(req.types or req.fclasses or req.aat_types or req.ccodes
+                               or req.start_year is not None or req.end_year is not None)
 
         # place#400: `bounds` used to be silently DROPPED whenever `contained_in`
         # was also sent. It is now intersected with it, refined in Python after
@@ -602,7 +606,7 @@ async def search(req: SearchRequest):
                                 exclude_prefixes, include_prefixes, match_names)
             else:
                 text_body = build_toponym_query(
-                    req.query, req.mode, size=discovery_window(wildcard_mode, spatially_scoped),
+                    req.query, req.mode, size=discovery_window(wildcard_mode, spatially_scoped or places_filtered),
                     namespaces=req.namespaces or None
                 )
                 if wildcard_mode:
@@ -676,8 +680,9 @@ async def search(req: SearchRequest):
                 raise
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"Wildcard importance ranking failed (non-fatal): {e}")
-        elif spatially_scoped and place_scores and not pure_spatial:
-            # AREA SCOPE MUST NOT BE APPLIED AFTER THE POOL IS CUT (place#357). `pool_k` below keeps only
+        elif place_scores and not pure_spatial and (
+                spatially_scoped or (places_filtered and len(place_scores) > pool_k)):
+            # NO FILTER MAY BE APPLIED AFTER THE POOL IS CUT (place#357, place#412). `pool_k` below keeps only
             # the top (offset+size)*4 candidates by discovery score, and the area filter ran on that
             # slice, so a common substring ('Loh' in Uusimaa: Lohja ranks ~1000th worldwide) lost every
             # in-area match to out-of-area names with a higher score. Like the wildcard pass above, ask

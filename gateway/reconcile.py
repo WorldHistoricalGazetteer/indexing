@@ -252,6 +252,9 @@ router = APIRouter(prefix="/api", tags=["Reconciliation"])
 MAX_VARIANTS = 10
 
 
+#: Discovered places the filters are tested against before the pool is cut.
+FILTER_WINDOW = 5000
+
 def _aat_types(types) -> list[int] | None:
     """The AAT concept ids in a `types` list, as integers.
 
@@ -1126,6 +1129,31 @@ async def _reconcile_search(req: ReconcileRequest, st):
         # reconcile sent the whole set and let ES's doc-order `size` cut choose,
         # which silently dropped the correct match once `variants` grew the pool
         # past the window (place#197).
+        # Filters must see the discovered set BEFORE the pool cut (place#412), or
+        # a match ranked below it is lost. Ids only, no geometry; if the pass
+        # fails, the cut falls back to discovery score as before.
+        if not pure_spatial and len(place_scores) > pool_k and (
+                req.types or req.fclasses or req.ccodes or region is not None or req.bounds
+                or req.start_year is not None or req.end_year is not None):
+            try:
+                window_ids = _rank_candidate_ids(place_scores, FILTER_WINDOW)
+                light = _build_places_filter(
+                    place_ids=window_ids, ccodes=req.ccodes,
+                    bounds=(req.bounds if region is None else None), region=region,
+                    start_year=req.start_year, end_year=req.end_year, undated=req.undated,
+                    size=len(window_ids), exclude_namespaces=req.exclude_namespaces or None,
+                    namespaces=req.namespaces, fclasses=req.fclasses,
+                    types=_native_types(req.types), aat_types=_aat_types(req.types),
+                    area_only=req.area_only, geom="none", links=False)
+                lresp = await client.post(f"{ES_BACKEND}/{PLACES_INDEX}/_search",
+                                          json=light, auth=auth, headers=ES_HEADERS)
+                lresp.raise_for_status()
+                passing = {(h.get("_source") or {}).get("place_id")
+                           for h in lresp.json().get("hits", {}).get("hits", [])}
+                place_scores = {pid: s for pid, s in place_scores.items() if pid in passing}
+            except Exception as e:  # noqa: BLE001
+                logger.warning("reconcile: filter pre-pass failed (non-fatal): %s", e)
+
         fetch_ids = None if pure_spatial else _rank_candidate_ids(place_scores, pool_k)
 
         places_body = _build_places_filter(
