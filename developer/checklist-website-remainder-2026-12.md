@@ -10,8 +10,8 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [ ] #334 v4 reconciliation pilot (no dataset had entered the lifecycle on 16 Nov)
 - [ ] #341 publication and per-dataset indexing: website boxes and trigger tests
 - [ ] #342 legacy link migration leftovers (overlay replay unverified; unrepairable citations; `align_wdlocal`)
-- [ ] #214 `confidence` presence, and `/suggest/entity` merging two score scales
-- [ ] #403 `namespaces_searched` derived from results on unrestricted queries
+- [ ] #214 `confidence` presence, and `/suggest/entity` merging two score scales (fixed on whg3 `staging`, not deployed)
+- [ ] #403 `namespaces_searched` derived from results on unrestricted queries (fixed on whg3 `staging`, not deployed)
 - [ ] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()`
 - [ ] #277 show a container's area when it is selected (website half)
 - [ ] #372 production deploy, and tileset removal on withdrawal (not yet checked from either side)
@@ -22,6 +22,11 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [ ] #249 mechanism 2: editorial-notation audit of names
 - [ ] Dated OSM names (`name:-2007` and similar) need timespans
 - [ ] China/Vietnam outline gap in the `un` boundaries
+- [x] Hard-link publish pruned live links that never reached the overlay (found 26 Dec; fixed 2f7f1a8)
+- [ ] #342: 150 of 170 migrated Links are not in the overlay; find out why (waiting on the rows from `xmas-issues`)
+- [ ] Search date filter ignores geometry dates: 287,820 places are dated only there, many contributed
+      datasets (found 26 Dec; place#169 had left this out of scope)
+- [ ] #372 live tileset removal has never run: needs a throwaway dataset published then withdrawn
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
 ## Needs both
