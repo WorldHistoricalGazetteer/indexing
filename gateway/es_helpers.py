@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
+from processing.type_schemes import AAT_SCHEME, GEONAMES_SCHEME, WIKIDATA_SCHEME
 from .fclass_aat import aat_ids_for
 from .config import (
     ES_BACKEND,
@@ -1395,6 +1396,40 @@ def format_hit_links(raw, cap: int = MAX_HIT_LINKS) -> tuple[list[dict], int]:
     return ordered[:cap], len(ordered)
 
 
+def type_filter_terms(types: list[str]) -> tuple[list[str], list[str]]:
+    """``(identifiers, uris)`` a ``types`` filter should match (place#305).
+
+    ``types.identifier`` is a bare code or ``aat:N`` today and becomes a URI at
+    the breaking switch, which ``types.uri`` already is. Either spelling from a
+    caller therefore has to be tried against both fields, before and after.
+    A bare GeoNames, OSM or Pleiades code names no vocabulary, so it cannot be
+    turned into a URI and matches ``identifier`` only.
+    """
+    identifiers: dict[str, None] = {}
+    uris: dict[str, None] = {}
+    for value in types:
+        v = value.strip()
+        identifiers[v] = None
+        aat = None
+        if v.startswith(AAT_SCHEME):
+            aat = v[len(AAT_SCHEME):]
+        elif v.startswith("aat:"):
+            aat = v[4:]
+        elif v.isdigit() and len(v) == 9:
+            aat = v
+        if aat and aat.isdigit():
+            identifiers[f"aat:{aat}"] = identifiers[aat] = None
+            uris[AAT_SCHEME + aat] = None
+        elif v.startswith(WIKIDATA_SCHEME):
+            identifiers[v[len(WIKIDATA_SCHEME):]] = None
+            uris[v] = None
+        elif re.fullmatch(r"Q\d+", v):
+            uris[WIKIDATA_SCHEME + v] = None
+        elif v.startswith(("http://", "https://")):
+            uris[v] = None
+    return list(identifiers), list(uris)
+
+
 def _aat_type_clause(ids: list[int]) -> dict:
     """Places with a type on one of ``ids`` or on a descendant of one."""
     # Match an AAT concept however the source happens to store it. The three
@@ -1415,6 +1450,7 @@ def _aat_type_clause(ids: list[int]) -> dict:
                     [{"terms": {"types.aat_ids": ids}}]
                     + [{"terms": {"types.identifier":
                                   [f"aat:{i}" for i in ids] + [str(i) for i in ids]}}]
+                    + [{"terms": {"types.uri": [f"{AAT_SCHEME}{i}" for i in ids]}}]
                     + [{"wildcard": {"types.aat_paths": f"*{i}*"}} for i in ids]
                 ),
                 "minimum_should_match": 1,
@@ -1460,7 +1496,8 @@ def build_places_filter(
             ``text`` field (see the clause below; place#267).
         types: AAT type identifiers (e.g. ``["aat:300008347"]``) or
             source-vocabulary identifiers.  Translates to a nested
-            ``types.identifier`` terms filter.
+            ``types.identifier`` terms filter; URIs match ``types.uri``
+            (``type_filter_terms``).
         extra_source: Additional ``_source`` fields beyond the default set.
         geom: ``"full"`` (default) returns ``geometries.geom`` and
             ``geometries.repr_point``; ``"repr_point"`` returns only the
@@ -1525,19 +1562,23 @@ def build_places_filter(
             }
         }
         ids = aat_ids_for(fclasses)
+        # types.label stops being the letter at the breaking switch (place#305);
+        # the GeoNames URI carries it either side of that.
+        by_uri = [{"nested": {"path": "types", "query": {"prefix": {
+            "types.uri": f"{GEONAMES_SCHEME}#{f.upper()}."}}}} for f in fclasses]
         filter_clauses.append({"bool": {
-            "should": [letters] + ([_aat_type_clause(ids)] if ids else []),
+            "should": [letters] + by_uri + ([_aat_type_clause(ids)] if ids else []),
             "minimum_should_match": 1,
         }})
 
-    # Type identifier filter — nested on types.identifier
+    # Type filter — nested on types.identifier and types.uri
     if types:
-        filter_clauses.append({
-            "nested": {
-                "path": "types",
-                "query": {"terms": {"types.identifier": types}},
-            }
-        })
+        identifiers, uris = type_filter_terms(types)
+        query = {"terms": {"types.identifier": identifiers}}
+        if uris:
+            query = {"bool": {"should": [query, {"terms": {"types.uri": uris}}],
+                              "minimum_should_match": 1}}
+        filter_clauses.append({"nested": {"path": "types", "query": query}})
 
     # Hierarchical AAT type filter — a place matches if any type's aat_paths
     # contains the requested concept id (i.e. the concept OR any descendant, since

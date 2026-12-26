@@ -63,6 +63,7 @@ from typing import Literal, Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from processing.type_schemes import AAT_SCHEME
 from . import spatial
 from .result_cache import RESULT_CACHE_SIZE, RESULT_CACHE_TTL, TTLCache
 from .titles import display_title
@@ -273,6 +274,8 @@ def _aat_types(types) -> list[int] | None:
         raw = str(t).strip()
         if raw.lower().startswith("aat:"):
             raw = raw[4:]
+        elif raw.startswith(AAT_SCHEME):
+            raw = raw[len(AAT_SCHEME):]
         if raw.isdigit():
             out.append(int(raw))
     return out or None
@@ -285,6 +288,7 @@ def _native_types(types) -> list[str] | None:
         return None
     out = [str(t) for t in types
            if not str(t).strip().lower().startswith("aat:")
+           and not str(t).strip().startswith(AAT_SCHEME)
            and not str(t).strip().isdigit()]
     return out or None
 # ``VARIANT_SCORE_WEIGHT`` now lives in es_helpers (re-exported above) so
