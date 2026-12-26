@@ -547,3 +547,9 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
 - 25 Dec: all 27 tile builds and the live backup (27 files match live) COMPLETED; build-log gates PASS.
   Verification job 12653573 (tileverify.py in the run dir: channels, coverage, newly-oversize tiles, fields
   lost vs backup) submitted. Push only after reading its report.
+- 26 Dec: verification read. Coverage holes identical in live (regional layers); chgis -6,122 is the deliberate
+  place#246 fix (longitude 0 placeholders); nl -37 is the withheld-footprint fix. wd: one new >500 kB tile
+  (9/269/343). osm/osm_misc were bloated by --points-drop-rate 1 reaching label passes (live built without):
+  REBUILDING them without it, job 12654211 (tiles_osm_nodrop.sbatch); do not push until re-compared.
+  PUSH of the other 25 submitted: job 12654217 (push25.sbatch in the run dir; hash check at end of log).
+  Rollback: plan-tile-channels-166.md §4.5 from /ix1/ishi/data/tiles-live-backup-20261225.
