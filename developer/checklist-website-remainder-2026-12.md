@@ -33,13 +33,14 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] #372 live removal test (whg:1815): publish, withdraw and delete all verified 26 Dec
 - [x] Retraction deletes names nothing else attests (39febbf); the three test names deleted
 - [x] Dataset job indexed a stale download (1 of 3 on whg:1815): website cache fixed, on prod 2963753a0
-- [ ] #369 convert historical years to astronomical (must switch together with the website)
+- [x] #369 historical sources (wd, pl, tgn, tm) converted to astronomical years: live since the 25 Dec rebuild (checked 26 Dec)
+- [ ] #369 establish the numbering of CHGIS, Cliopatria, OSM and contributed data
 
 ## Needs both
 
 - [x] #288 `source_year` live on prod 26 Dec (kain_par 1851, un 2025, nl 2026); the documentation table can now show it
 - [ ] #305 breaking switch
-- [ ] #369 website side of the year convention
+- [ ] #369 website side of the year convention: DUE NOW (the index is already converted)
 
 ## Not in scope here
 
