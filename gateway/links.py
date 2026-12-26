@@ -55,6 +55,7 @@ from pydantic import BaseModel, Field
 
 # Reuse the canonical contract — do NOT re-derive it here (handoff §"target schema").
 from processing.staging_contract import validate_hard_link_row
+from processing.whg_id_map import translate_core_pair
 from clustering.sqlite_overlay import _INSERT_SQL, _row_tuple, initialise_schema
 
 from .bounded_io import IoGuard
@@ -247,9 +248,11 @@ async def post_link(body: LinkRow) -> dict:
     ordering), then ``INSERT OR IGNORE`` into the live-delta. Returns
     ``201`` with ``{"inserted": bool}`` — ``false`` on a duplicate.
     """
+    # An end in a core mirror of an authority is read as the authority's record.
+    place_a, place_b = translate_core_pair(body.place_a, body.place_b)
     row = {
-        "place_a": body.place_a,
-        "place_b": body.place_b,
+        "place_a": place_a,
+        "place_b": place_b,
         "relation_type": body.relation_type,
         "source_category": _SOURCE_CATEGORY,  # always contributor here
         "source_id": body.source_id,
@@ -279,7 +282,8 @@ async def delete_link(body: LinkKey) -> dict:
     """
     deleted = await asyncio.to_thread(
         _guarded, _delete_row,
-        body.place_a, body.place_b, body.relation_type, body.source_id)
+        *translate_core_pair(body.place_a, body.place_b),  # as stored by POST
+        body.relation_type, body.source_id)
     logger.info("link revoke %s %s %s..%s deleted=%s",
                 body.relation_type, body.source_id,
                 body.place_a, body.place_b, deleted)

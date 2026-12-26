@@ -122,7 +122,12 @@ from typing import Any, Iterable
 from clustering.sqlite_overlay import builder, insert_rows
 from processing.staging_contract import HARD_LINK_RELATION_TYPES
 from processing.whg_id_map import (
-    IdMapUnavailable, WhgIdMap, default_id_map_path, load_id_map)
+    IdMapUnavailable,
+    WhgIdMap,
+    default_id_map_path,
+    from_core_mirror,
+    load_id_map,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -448,7 +453,7 @@ def _attestation_to_hard_link(
     # untouched, a legacy one is translated, an unrecognised one is dropped.
     resolved: list[str] = []
     for endpoint in (place_a, place_b):
-        new_id, disposition = id_map.resolve_legacy_id(endpoint)
+        new_id, disposition = id_map.resolve_legacy_id(from_core_mirror(endpoint))
         if dispositions is not None:
             dispositions[disposition] = dispositions.get(disposition, 0) + 1
         if new_id is None:

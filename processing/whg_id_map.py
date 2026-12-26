@@ -52,6 +52,30 @@ SCHEMA = "whg-id-map/1"
 NAMESPACE = "whg"
 ID_MAP_FILENAME = "id_map.jsonl"
 
+#: Core website datasets that are partial copies of an authority indexed in its
+#: own right, and whose ``src_id`` IS that authority's id (checked against the
+#: website 26 Dec 2026: dataset 16 "Getty TGN (partial)", 17 "Pleiades
+#: (partial)"). Core datasets are never indexed, so a link naming
+#: ``whg:16:<id>`` reaches nothing unless it is read as ``tgn:<id>`` (place#342).
+CORE_MIRRORS = {"16": "tgn", "17": "pl"}
+
+
+def from_core_mirror(place_id: str) -> str:
+    """``whg:16:7016735`` → ``tgn:7016735``; any other id is returned unchanged."""
+    parts = place_id.split(":", 2)
+    if len(parts) == 3 and parts[0] == NAMESPACE and parts[1] in CORE_MIRRORS and parts[2]:
+        return f"{CORE_MIRRORS[parts[1]]}:{parts[2]}"
+    return place_id
+
+
+def translate_core_pair(place_a: str, place_b: str) -> tuple[str, str]:
+    """Both ends through :func:`from_core_mirror`, re-ordered only if one moved
+    (so an already mis-ordered pair is still rejected by the row validator)."""
+    a, b = from_core_mirror(place_a), from_core_mirror(place_b)
+    if (a, b) != (place_a, place_b) and a > b:
+        a, b = b, a
+    return a, b
+
 
 class IdMapUnavailable(RuntimeError):
     """The id map is missing, empty or malformed.
