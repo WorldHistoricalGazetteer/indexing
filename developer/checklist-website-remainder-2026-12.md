@@ -37,7 +37,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 
 ## Needs both
 
-- [ ] #288 `source_year` (needs a website registry field first)
+- [x] #288 `source_year` live on prod 26 Dec (kain_par 1851, un 2025, nl 2026); the documentation table can now show it
 - [ ] #305 breaking switch
 - [ ] #369 website side of the year convention
 
