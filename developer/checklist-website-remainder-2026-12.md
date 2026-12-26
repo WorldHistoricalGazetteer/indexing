@@ -26,9 +26,9 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] #342 migrated Links: cause was core datasets; 149 of 170 now served (037693b)
 - [ ] #342: 21 Links into core datasets 20 and 1212 (own ids) need Stephen's decision; legacy
       `close_matches`/`place_link` rows into core datasets are still dropped
-- [ ] Search date filter ignores geometry dates: 287,820 places are dated only there, many contributed
-      datasets (found 26 Dec; place#169 had left this out of scope)
-- [ ] #372 live tileset removal has never run: needs a throwaway dataset published then withdrawn
+- [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
+- [ ] #372 live removal test (whg:1815, approved by Stephen): published state checked 26 Dec; awaiting withdrawal
+- [ ] Dataset job reports success when the download holds fewer records than the dataset (1 of 3 on whg:1815)
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
 ## Needs both
