@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 
 from processing.helpers import language_subtag_or_none
+from processing.temporal import attested_at, lifespan
 
 #: Name-bearing keys besides ``name`` and ``name:<language>``, best first.
 # A language code is two or three letters, perhaps with a script or variant.
@@ -74,3 +75,39 @@ def unlisted_names(tags) -> list[tuple[str, str]]:
             seen.add(value)
             out.append(("und", value))
     return out
+
+
+# ---------------- DATED NAMES ----------------
+# `name:-2007`, `name:de:1945-1990`, `old_name:1938`: a former name with the
+# years it was in use in the key. Three or four digits, so that a numbered key
+# (`name:en1`) is never read as a year.
+_DATED_KEY = re.compile(
+    r"^(?:name|old_name):(?:(?P<lang>[^:]+):)?"
+    r"(?:(?P<start>\d{3,4})?(?P<dash>-)(?P<end>\d{3,4})?|(?P<year>\d{3,4}))$")
+
+
+def dated_names(key: str, value: str) -> list[tuple[str, str, list]]:
+    """``(language, name, timespans)`` for a date-suffixed name tag, else ``[]``.
+
+    The timespans are the NAME's, not the feature's: ``a-b`` was in use from a to
+    b, ``-b`` until b, ``a-`` from a, and a bare year is attested in that year.
+    A language part that is not a language leaves the tag unread.
+    """
+    m = _DATED_KEY.match(key)
+    if not m:
+        return []
+    lang = "und"
+    if m["lang"]:
+        lang = language_subtag_or_none(m["lang"])
+        if lang is None:
+            return []
+    if m["year"]:
+        spans = attested_at(int(m["year"]))
+    else:
+        start, end = (int(v) if v else None for v in (m["start"], m["end"]))
+        if start is None and end is None:
+            return []
+        if start is not None and end is not None and start > end:
+            return []
+        spans = lifespan(start, end)
+    return [(lang, name, spans) for name in _values(value)]

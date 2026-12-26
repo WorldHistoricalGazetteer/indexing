@@ -20,7 +20,7 @@ import shapely.wkb as wkblib
 from shapely.geometry import mapping
 
 
-from processing.osm_names import display_name, unlisted_names
+from processing.osm_names import dated_names, display_name, unlisted_names
 from processing.helpers import (
     node_location_storage, enrich_geometry, write_staged_place_doc,
                                language_subtag_or_none, record_rejected_name_subkey,
@@ -154,6 +154,9 @@ def create_doc(osm_id, osm_type, tags, geometry):
                 'timespans': ts,
             })
 
+    for lang, val, own in tags.get('dated_names', ()):
+        toponyms.append({'toponym_id': f"{val}@{lang}", 'timespans': own})
+
     # Base document
     doc = {
         'place_id': place_id,
@@ -241,6 +244,10 @@ def process_tags(tags):
     result['names'] = unlisted_names(tags)
 
     for tag in tags:
+        dated = dated_names(tag.k, tag.v)
+        if dated:
+            result.setdefault('dated_names', []).extend(dated)
+            continue
         if tag.k.startswith('name:'):
             subkey = tag.k[5:]
             lang = language_subtag_or_none(subkey)

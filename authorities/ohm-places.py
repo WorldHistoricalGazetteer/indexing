@@ -25,7 +25,7 @@ import osmium
 import shapely.wkb as wkblib
 from shapely.geometry import mapping
 
-from processing.osm_names import display_name, unlisted_names
+from processing.osm_names import dated_names, display_name, unlisted_names
 from processing.helpers import (
     node_location_storage, enrich_geometry, write_staged_place_doc,
                                language_subtag_or_none, record_rejected_name_subkey,
@@ -195,6 +195,9 @@ def create_doc(osm_id, osm_type, tags, geometry):
                 entry['timespans'] = timespans
             toponyms.append(entry)
 
+    for lang, val, own in tags.get('dated_names', ()):
+        toponyms.append({'toponym_id': f"{val}@{lang}", 'timespans': own})
+
     # Base document
     doc = {
         'place_id': place_id,
@@ -264,6 +267,10 @@ def process_tags(tags):
     wanted_keys = set(TYPE_TAG_KEYS) | EXTRA_TAG_KEYS
 
     for tag in tags:
+        dated = dated_names(tag.k, tag.v)
+        if dated:
+            result.setdefault('dated_names', []).extend(dated)
+            continue
         if tag.k.startswith('name:'):
             # Same two defects as osm-places.py, and ohm uses the OSM tag schema
             # by design so it inherited both: every `name:*` subkey minted a
