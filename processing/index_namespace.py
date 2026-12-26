@@ -566,9 +566,16 @@ _AUGMENT_SCRIPT = (
 # are equal, so nothing survives and the behaviour is exactly the old one; for
 # a dataset strip a toponym still attested by another whg dataset keeps ``whg``
 # in ``namespaces``, which is what a dataset-scoped removal must do.
+#
+# ``drop_orphans`` (retraction only, place#372): a name that nothing attests
+# once the withdrawn records are gone is itself withdrawn data, so the document
+# is deleted. Never on a replace, which strips and re-adds: deleting there would
+# throw away embeddings the re-add keeps.
 _STRIP_NS_SCRIPT = (
     "if (ctx._source.attestations != null) { "
     "ctx._source.attestations.removeIf(a -> a.startsWith(params.prefix)); } "
+    "if (params.drop_orphans && (ctx._source.attestations == null "
+    "|| ctx._source.attestations.isEmpty())) { ctx.op = 'delete'; return; } "
     "boolean still = false; "
     "if (ctx._source.attestations != null) { "
     "for (a in ctx._source.attestations) { "
@@ -581,10 +588,12 @@ _STRIP_NS_SCRIPT = (
 )
 
 
-def strip_script_params(namespace: str, place_prefix: str) -> dict[str, str]:
+def strip_script_params(namespace: str, place_prefix: str,
+                        drop_orphans: bool = False) -> dict:
     """The ``params`` for :data:`_STRIP_NS_SCRIPT` — one place to build them,
     so the namespace-wide and dataset-scoped callers cannot drift."""
-    return {"prefix": place_prefix, "ns_prefix": f"{namespace}:", "ns": namespace}
+    return {"prefix": place_prefix, "ns_prefix": f"{namespace}:", "ns": namespace,
+            "drop_orphans": drop_orphans}
 
 
 # ---------------------------------------------------------------------------
@@ -629,7 +638,8 @@ def delete_places_by_prefix(es, index: str, place_prefix: str, *, execute: bool)
 
 
 def strip_attestations_by_prefix(es, index: str, namespace: str, place_prefix: str,
-                                 *, execute: bool) -> int | None:
+                                 *, execute: bool,
+                                 drop_orphans: bool = False) -> int | None:
     """update_by_query stripping attestations under ``place_prefix`` from the
     toponyms index, counting the affected toponyms before and after."""
     before, total = count_prefix(es, index, "attestations", place_prefix)
@@ -644,12 +654,16 @@ def strip_attestations_by_prefix(es, index: str, namespace: str, place_prefix: s
         body={
             "query": {"prefix": {"attestations": place_prefix}},
             "script": {"source": _STRIP_NS_SCRIPT, "lang": "painless",
-                       "params": strip_script_params(namespace, place_prefix)},
+                       "params": strip_script_params(namespace, place_prefix,
+                                                     drop_orphans)},
         },
         conflicts="proceed", refresh=False, slices="auto",
         wait_for_completion=True,
     )
     updated = int(resp.get("updated", 0))
+    if drop_orphans:
+        print(f"[toponyms]   deleted {int(resp.get('deleted', 0)):,} name(s) "
+              f"nothing else attests")
     es.indices.refresh(index=index)
     after, total_after = count_prefix(es, index, "attestations", place_prefix)
     print(f"[toponyms]   stripped from {updated:,} toponyms; prefix now matches "
@@ -785,7 +799,8 @@ def plan_and_index_toponyms(es, index, namespace, attest_records, *, replace, ex
     print(f"\n[toponyms] target index: {index}")
     if retract:
         print(f"[toponyms] RETRACT: strip {place_prefix!r} attestations (no re-add)")
-        strip_attestations_by_prefix(es, index, namespace, place_prefix, execute=execute)
+        strip_attestations_by_prefix(es, index, namespace, place_prefix, execute=execute,
+                                     drop_orphans=True)
         return None
 
     topids = [r["toponym_id"] for r in attest_records]

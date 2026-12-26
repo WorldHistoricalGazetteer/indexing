@@ -105,11 +105,16 @@ class FakeES:
         self.calls.append(("update_by_query", index, body["query"], body["script"]["params"]))
         params = body["script"]["params"]
         ids = self._matching(index, body["query"])
+        deleted = 0
         for _id in ids:
             src = self.docs[index][_id]
             att = src.get("attestations")
             if att is not None:
                 src["attestations"] = [a for a in att if not a.startswith(params["prefix"])]
+            if params["drop_orphans"] and not src.get("attestations"):
+                del self.docs[index][_id]
+                deleted += 1
+                continue
             still = any(a.startswith(params["ns_prefix"]) for a in (src.get("attestations") or []))
             if not still:
                 if src.get("namespaces") is not None:
@@ -117,7 +122,7 @@ class FakeES:
                 if src.get("primary_namespace") == params["ns"]:
                     src["primary_namespace"] = (src["namespaces"][0]
                                                 if src.get("namespaces") else None)
-        return {"updated": len(ids)}
+        return {"updated": len(ids) - deleted, "deleted": deleted}
 
     def mget(self, index, body, _source=False):
         return {"docs": [{"_id": i, "found": i in self.docs[index]} for i in body["ids"]]}
@@ -241,7 +246,9 @@ class TestPrefix(unittest.TestCase):
         self.assertIn("a.startsWith(params.prefix)", ixn._STRIP_NS_SCRIPT)
         self.assertIn("a.startsWith(params.ns_prefix)", ixn._STRIP_NS_SCRIPT)
         self.assertEqual(ixn.strip_script_params("whg", "whg:1:"),
-                         {"prefix": "whg:1:", "ns_prefix": "whg:", "ns": "whg"})
+                         {"prefix": "whg:1:", "ns_prefix": "whg:", "ns": "whg",
+                          "drop_orphans": False})
+        self.assertIn("ctx.op = 'delete'", ixn._STRIP_NS_SCRIPT)
         # A namespace-wide strip is the old behaviour: both prefixes equal.
         self.assertEqual(ixn.strip_script_params("ukhc", "ukhc:")["ns_prefix"], "ukhc:")
 
@@ -265,6 +272,7 @@ class TestReplaceOneDataset(_DatasetSandbox):
         # 'whg' left its namespaces. Gamma is new, created without embedding.
         self.assertEqual(sorted(tops["Alpha@en"]["attestations"]), ["gn:1", "whg:12:a", "whg:1:a"])
         self.assertIn("whg", tops["Alpha@en"]["namespaces"])
+        # A replace never deletes: the orphan stays, with its embedding.
         self.assertEqual(tops["Beta@en"]["attestations"], [])
         self.assertNotIn("whg", tops["Beta@en"]["namespaces"])
         self.assertIsNone(tops["Beta@en"]["primary_namespace"])
@@ -272,7 +280,8 @@ class TestReplaceOneDataset(_DatasetSandbox):
         self.assertNotIn("embedding", tops["Gamma@en"])
         self.assertEqual(tops["Xi@en"]["attestations"], ["whg:2:x"])   # other dataset untouched
         ubq = [c for c in self.es.calls if c[0] == "update_by_query"]
-        self.assertEqual(ubq[0][3], {"prefix": "whg:1:", "ns_prefix": "whg:", "ns": "whg"})
+        self.assertEqual(ubq[0][3], {"prefix": "whg:1:", "ns_prefix": "whg:", "ns": "whg",
+                                     "drop_orphans": False})
 
     def test_dataset_requires_whg_namespace(self):
         with self.assertRaises(SystemExit) as cm:
@@ -304,12 +313,13 @@ class TestRetract(_DatasetSandbox):
         self.assertIn("'whg:1:': 2 of 5 docs (before)", out)
         self.assertIn("deleted 2; prefix now matches 0 of 3 docs (after)", out)
         self.assertIn("'whg:1:': 2 of 3 toponyms (before)", out)
-        self.assertIn("stripped from 2 toponyms; prefix now matches 0 of 3 (after)", out)
+        # Beta was attested by whg:1 alone, so its name goes with it.
+        self.assertIn("deleted 1 name(s) nothing else attests", out)
+        self.assertIn("stripped from 1 toponyms; prefix now matches 0 of 2 (after)", out)
         self.assertEqual([c for c in self.es.calls if c[0] == "bulk"], [], "retract re-added")
         tops = self.es.docs["toponyms_x"]
         self.assertEqual(tops["Alpha@en"]["attestations"], ["whg:12:a", "gn:1"])
-        self.assertEqual(tops["Beta@en"]["attestations"], [])
-        self.assertNotIn("whg", tops["Beta@en"]["namespaces"])
+        self.assertNotIn("Beta@en", tops)
         self.assertIn("whg", tops["Alpha@en"]["namespaces"])
 
         # NOW the refusal: whg:12 is published, so it is indexable, so it

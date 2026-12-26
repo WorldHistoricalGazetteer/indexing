@@ -449,7 +449,7 @@ class TestRetract(_RunnerSandbox):
         self.assertIn("--execute", call[1])
         self.assertNotIn("--replace", call[1])
         self.assertEqual(sorted(self.es.docs["places_x"]), ["whg:1:a"])
-        self.assertEqual(self.es.docs["toponyms_x"]["Old@en"]["attestations"], [])
+        self.assertNotIn("Old@en", self.es.docs["toponyms_x"], "withdrawn name left behind")
         self.assertFalse(self.marker().exists(), "retract left the marker")
         side = json.loads((self.staged / "whg" / "datasets" / DS / "dataset.json").read_text())
         self.assertEqual(side["dataset_status"], ldj.RETRACTED_STATUS)
