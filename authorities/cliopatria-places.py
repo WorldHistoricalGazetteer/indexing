@@ -30,7 +30,7 @@ from processing.helpers import (
     write_staged_place_doc,
 )
 from processing.settings import DATA_DIR
-from processing.temporal import lifespan
+from processing.temporal import lifespan, to_astronomical
 
 CLIOPATRIA_URL = (
     "https://github.com/Seshat-Global-History-Databank/cliopatria/"
@@ -146,16 +146,21 @@ def process_cliopatria_feature(feature, seen_ids=None):
     if end_year == 0:
         end_year = -1
 
+    # place_ids keep the source's historical years; the dates are converted to
+    # the index's astronomical numbering (place#369).
+    hist_start = start_year
+    start_year, end_year = to_astronomical(start_year), to_astronomical(end_year)
+
     # Polity lifespans — `in` is correct (place#164 class C). `lifespan` also
     # closes a polity known only by its ToYear, which otherwise tests as
     # definitely alive at no year at all.
     timespans = lifespan(start_year, end_year)
 
     # If there's a date range in the ID, use it to make the place_id unique
-    if start_year is not None:
-        place_id = f"{NAMESPACE}:{clean_id}_{start_year}"
+    if hist_start is not None:
+        place_id = f"{NAMESPACE}:{clean_id}_{hist_start}"
         if id_end_year is not None:
-            place_id = f"{NAMESPACE}:{clean_id}_{start_year}_{id_end_year}"
+            place_id = f"{NAMESPACE}:{clean_id}_{hist_start}_{id_end_year}"
 
     # Same polity at different times shares an id, so disambiguate with a
     # ``_v{n}`` suffix. This MUST happen before enrich_geometry below: that call

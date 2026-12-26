@@ -132,7 +132,7 @@ class ChgisTests(unittest.TestCase):
         self.assertEqual(self.chgis.build_timespans(0, 0), [])
         self.assertEqual(self.chgis.build_timespans(742, 0), [{"start": {"in": 742}}])
         self.assertEqual(self.chgis.build_timespans(0, 538), lifespan(end=538))
-        self.assertEqual(self.chgis.build_timespans(-222, 9999), [{"start": {"in": -222}}])
+        self.assertEqual(self.chgis.build_timespans(-222, 9999), [{"start": {"in": -221}}])  # astronomical, place#369
 
 
 class GeonamesNameTests(unittest.TestCase):

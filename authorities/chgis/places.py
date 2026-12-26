@@ -27,7 +27,7 @@ from processing.helpers import (
     merge_place_docs,
     write_staged_place_doc,
 )
-from processing.temporal import lifespan
+from processing.temporal import lifespan, to_astronomical
 
 NAMESPACE = "chgis"
 DIR = Path(__file__).resolve().parent
@@ -158,8 +158,10 @@ def build_timespans(beg_yr, end_yr):
     TGAZ writes 0 for a year it does not know (103 begin and 284 end years in
     the 2018 dump, 215 of the latter "ending" before they began): place#246.
     """
-    beg = int(beg_yr) if beg_yr not in (None, 0) else None
-    end = int(end_yr) if end_yr not in (None, 0, STILL_EXISTING) else None
+    # TGAZ numbers years historically (-221 is 221 BC, its Qin commanderies),
+    # so convert to the index's astronomical numbering (place#369).
+    beg = to_astronomical(int(beg_yr)) if beg_yr not in (None, 0) else None
+    end = to_astronomical(int(end_yr)) if end_yr not in (None, 0, STILL_EXISTING) else None
     if beg is None:
         return lifespan(end=end)
     ts = {"start": {"in": beg}}
