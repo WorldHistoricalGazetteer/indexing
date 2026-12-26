@@ -748,8 +748,8 @@ sbatch processing/es_staging.sbatch
   | `toponyms` | `toponyms_rebuild-20261222t100000z` (76,221,435), Symphonym **v8** |
 
   Root `timespans` on `places` is **nested**: query it with a `nested` query. The previous pair
-  (`places_h3ccode-20260805t120000z`, `toponyms_v8-20260914t120000z`) is kept for rollback until
-  deliberately deleted.
+  (`places_h3ccode-20260805t120000z`, `toponyms_v8-20260914t120000z`) was deleted from prod on
+  26 Dec 2026; it survives only in snapshots (`prod_repo`).
 
   ⚠ **The toponyms index carries NO `panphon_embedding` field.** Anything that KNNs over it
   (`phonetics/extraction/es_knn_helper.py`, and through it the training-pair generator) must read

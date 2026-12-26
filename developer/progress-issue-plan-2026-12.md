@@ -573,3 +573,8 @@ One check open before the load: fewer `h3_cover` cells in osm/ohm than live
   area-at-selection half of #277. Indexing-side still open: #249 mechanism 2 (audit), dated OSM names
   (name:-2007 need timespans), un CHN/VNM outline gap, #369 (convert historical years to astronomical, with the
   website switch).
+- 26 Dec: with the user's yes, deleted places_h3ccode-20260805t120000z and toponyms_v8-20260914t120000z from
+  prod (checked first: no alias, SUCCESS snapshots in prod_repo incl. prod-weekly-20261220). Health green,
+  /vast free 269 GB (ES disk 73%). The 25 Dec alias-repoint ROLLBACK no longer applies: restore from snapshot.
+  Still on /ix1, not deleted: rollback/staged-rebuild-20261222T100000Z (94 GB, only copy),
+  data/tiles-live-backup-20261225 (4.9 GB), data/tiles-rebuild-20261222 (16 GB).
