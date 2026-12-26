@@ -308,19 +308,30 @@ def ship_to_pitt(
 
 # Remote snippet: open the gateway's live-delta read-write (WAL-aware, with a
 # busy timeout so it coexists with the running gateway's writer) and delete
-# every row whose ``asserted_at`` is at or before the batch harvest start.
+# every row that the freshly published batch overlay also holds and whose ``asserted_at`` is at or before the batch harvest start.
 # Rows with ``asserted_at > cutoff`` OR ``asserted_at IS NULL`` are left in
 # place — they may have been created *during* this build and are not guaranteed
 # to be in the freshly shipped batch overlay, so pruning them would risk a
-# lost write. Prints a one-line JSON result on stdout.
+# lost write. The overlay test is what makes the delete safe: a harvest can
+# leave a forwarded row out (25 Dec 2026: 150 of 170 attestations named places
+# its id map did not know), and the date alone would then destroy the only copy
+# the gateway has. Prints a one-line JSON result on stdout.
+_PRUNE_SQL = (
+    "DELETE FROM hard_link_assertions "
+    "WHERE asserted_at IS NOT NULL AND asserted_at <= ? AND EXISTS ("
+    "SELECT 1 FROM batch.hard_link_assertions AS b "
+    "WHERE b.place_a = hard_link_assertions.place_a "
+    "AND b.place_b = hard_link_assertions.place_b "
+    "AND b.relation_type = hard_link_assertions.relation_type "
+    "AND b.source_id = hard_link_assertions.source_id)"
+)
 _PRUNE_REMOTE_PY = (
     "import json,sqlite3,sys;"
-    "db,cutoff=sys.argv[1],sys.argv[2];"
-    "c=sqlite3.connect(db,timeout=30,isolation_level=None);"
+    "db,cutoff,batch=sys.argv[1],sys.argv[2],sys.argv[3];"
+    "c=sqlite3.connect(db,timeout=30,isolation_level=None,uri=True);"
     "c.execute('PRAGMA busy_timeout=30000');"
-    "n=c.execute("
-    "'DELETE FROM hard_link_assertions "
-    "WHERE asserted_at IS NOT NULL AND asserted_at <= ?',(cutoff,)).rowcount;"
+    "c.execute('ATTACH DATABASE ? AS batch',('file:'+batch+'?mode=ro',));"
+    f"n=c.execute({_PRUNE_SQL!r},(cutoff,)).rowcount;"
     "c.close();"
     "print(json.dumps({'deleted':n,'cutoff':cutoff,'db':db}))"
 )
@@ -332,6 +343,7 @@ def prune_live_delta(
     remote_host: str,
     live_db_path: str,
     cutoff_iso: str,
+    batch_db_path: str,
     ssh_options: str | None = None,
 ) -> dict[str, str]:
     """Prune the gateway live-delta on Pitt after a successful batch ship.
@@ -362,6 +374,8 @@ def prune_live_delta(
         + shlex.quote(str(live_db_path))
         + " "
         + shlex.quote(cutoff_iso)
+        + " "
+        + shlex.quote(str(batch_db_path))
     )
     ssh_cmd = ["ssh"]
     if ssh_options:
@@ -472,6 +486,7 @@ def prune_live_delta_local(
     *,
     live_db_path: str | Path,
     cutoff_iso: str,
+    batch_db_path: str | Path,
 ) -> dict[str, Any]:
     """Prune the gateway live-delta on a locally-mounted path.
 
@@ -486,14 +501,13 @@ def prune_live_delta_local(
         return {"deleted": 0, "cutoff": cutoff_iso, "db": str(live),
                 "skipped": "live delta not present"}
 
-    conn = sqlite3.connect(str(live), timeout=30, isolation_level=None)
+    conn = sqlite3.connect(str(live), timeout=30, isolation_level=None,
+                           uri=True)
     try:
         conn.execute("PRAGMA busy_timeout=30000")
-        deleted = conn.execute(
-            "DELETE FROM hard_link_assertions "
-            "WHERE asserted_at IS NOT NULL AND asserted_at <= ?",
-            (cutoff_iso,),
-        ).rowcount
+        conn.execute("ATTACH DATABASE ? AS batch",
+                     (f"{Path(batch_db_path).resolve().as_uri()}?mode=ro",))
+        deleted = conn.execute(_PRUNE_SQL, (cutoff_iso,)).rowcount
     finally:
         conn.close()
     return {"deleted": deleted, "cutoff": cutoff_iso, "db": str(live)}

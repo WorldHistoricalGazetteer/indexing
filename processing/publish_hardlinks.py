@@ -99,7 +99,8 @@ def publish(
         # happened, so a prune failure must not fail the job.
         try:
             result["prune"] = prune_live_delta_local(
-                live_db_path=live_db, cutoff_iso=cutoff_iso)
+                live_db_path=live_db, cutoff_iso=cutoff_iso,
+                batch_db_path=result["published_path"])
         except Exception as exc:  # noqa: BLE001 - deliberately swallowed
             result["prune"] = {"error": str(exc), "cutoff": cutoff_iso}
             print(f"WARNING: live-delta prune failed: {exc}", file=sys.stderr)

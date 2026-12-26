@@ -159,16 +159,22 @@ class TestLiveDeltaPruneSnippet(unittest.TestCase):
             _contrib("p:after1", "2026-07-11T12:00:00.5+00:00"),  # after → kept
             _contrib("p:after2", "2026-07-12T00:00:00+00:00"),   # after → kept
             _contrib("p:nullts", None),                           # NULL → kept
+            _contrib("p:unmapped", "2026-07-10T00:00:00+00:00"),  # not in batch → kept
         ]
         with builder(self.db_path) as conn:
             insert_rows(conn, rows)
+        # The published overlay holds every row except the one it could not map.
+        self.batch_path = Path(self.tmp.name) / "hard_links.sqlite"
+        with builder(self.batch_path) as conn:
+            insert_rows(conn, [r for r in rows if r["place_a"] != "p:unmapped"])
 
     def tearDown(self):
         self.tmp.cleanup()
 
     def _run_prune(self, cutoff: str) -> int:
         result = subprocess.run(
-            [sys.executable, "-c", _PRUNE_REMOTE_PY, str(self.db_path), cutoff],
+            [sys.executable, "-c", _PRUNE_REMOTE_PY, str(self.db_path), cutoff,
+             str(self.batch_path)],
             capture_output=True, text=True, check=True,
         )
         import json
@@ -181,7 +187,7 @@ class TestLiveDeltaPruneSnippet(unittest.TestCase):
             survivors = {r[0] for r in conn.execute(
                 "SELECT place_a FROM hard_link_assertions").fetchall()}
         # in-flight (after cutoff) + NULL-asserted rows survive
-        self.assertEqual(survivors, {"p:after1", "p:after2", "p:nullts"})
+        self.assertEqual(survivors, {"p:after1", "p:after2", "p:nullts", "p:unmapped"})
 
     def test_null_asserted_never_pruned(self):
         # Even a far-future cutoff leaves the NULL row (no insertion timestamp
@@ -190,7 +196,7 @@ class TestLiveDeltaPruneSnippet(unittest.TestCase):
         with builder(self.db_path) as conn:
             survivors = {r[0] for r in conn.execute(
                 "SELECT place_a FROM hard_link_assertions").fetchall()}
-        self.assertEqual(survivors, {"p:nullts"})
+        self.assertEqual(survivors, {"p:nullts", "p:unmapped"})
 
 
 def _contrib(place_a: str, asserted_at: str | None) -> dict:

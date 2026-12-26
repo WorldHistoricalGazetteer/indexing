@@ -79,18 +79,26 @@ class PublishLocalIsAtomic(unittest.TestCase):
 
 class PruneLiveDeltaLocal(unittest.TestCase):
 
-    def _make_db(self, path: Path, rows):
-        conn = sqlite3.connect(str(path))
-        conn.execute("CREATE TABLE hard_link_assertions ("
-                     "place_a TEXT, place_b TEXT, asserted_at TEXT)")
-        conn.executemany("INSERT INTO hard_link_assertions VALUES (?,?,?)",
-                         rows)
-        conn.commit()
-        conn.close()
+    def _make_db(self, path: Path, rows, batch_rows=None):
+        """The live delta at ``path`` and a published overlay holding
+        ``batch_rows`` (by default every live row)."""
+        for target, content in ((path, rows), (self.batch,
+                                rows if batch_rows is None else batch_rows)):
+            conn = sqlite3.connect(str(target))
+            conn.execute("CREATE TABLE hard_link_assertions ("
+                         "place_a TEXT, place_b TEXT, asserted_at TEXT,"
+                         " relation_type TEXT DEFAULT 'closeMatch',"
+                         " source_id TEXT DEFAULT 'contributor:1')")
+            conn.executemany("INSERT INTO hard_link_assertions "
+                             "(place_a, place_b, asserted_at) VALUES (?,?,?)",
+                             content)
+            conn.commit()
+            conn.close()
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.db = Path(self.tmp.name) / "hard_links_live.sqlite"
+        self.batch = Path(self.tmp.name) / "hard_links.sqlite"
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -102,7 +110,8 @@ class PruneLiveDeltaLocal(unittest.TestCase):
             ("a:2", "b:2", "2026-08-06T10:00:00+00:00"),   # at cutoff
         ])
         res = prune_live_delta_local(
-            live_db_path=self.db, cutoff_iso="2026-08-06T10:00:00+00:00")
+            live_db_path=self.db, cutoff_iso="2026-08-06T10:00:00+00:00",
+            batch_db_path=self.batch)
         self.assertEqual(res["deleted"], 2)
 
     def test_rows_asserted_during_the_build_survive(self):
@@ -116,19 +125,31 @@ class PruneLiveDeltaLocal(unittest.TestCase):
             ("a:3", "b:3", None),                          # unknown
         ])
         prune_live_delta_local(live_db_path=self.db,
-                               cutoff_iso="2026-08-06T10:00:00+00:00")
+                               cutoff_iso="2026-08-06T10:00:00+00:00",
+            batch_db_path=self.batch)
         conn = sqlite3.connect(str(self.db))
         left = {r[0] for r in conn.execute(
             "SELECT place_a FROM hard_link_assertions")}
         conn.close()
         self.assertEqual(left, {"a:2", "a:3"})
 
+    def test_a_row_the_overlay_left_out_survives(self):
+        from clustering.sqlite_overlay import prune_live_delta_local
+        old = "2026-08-06T00:00:00+00:00"
+        self._make_db(self.db, [("a:1", "b:1", old), ("a:2", "b:2", old)],
+                      batch_rows=[("a:1", "b:1", old)])
+        res = prune_live_delta_local(live_db_path=self.db,
+                                     cutoff_iso="2026-08-06T10:00:00+00:00",
+                                     batch_db_path=self.batch)
+        self.assertEqual(res["deleted"], 1)
+
     def test_absent_live_delta_is_not_an_error(self):
         """Best-effort: a prune failure must never block the ship marker."""
         from clustering.sqlite_overlay import prune_live_delta_local
         res = prune_live_delta_local(
             live_db_path=Path(self.tmp.name) / "nope.sqlite",
-            cutoff_iso="2026-08-06T10:00:00+00:00")
+            cutoff_iso="2026-08-06T10:00:00+00:00",
+            batch_db_path=self.batch)
         self.assertEqual(res["deleted"], 0)
         self.assertIn("skipped", res)
 

@@ -252,6 +252,7 @@ def _build_sbatch(
             f"            remote_host={pitt_host!r},",
             f"            live_db_path={pitt_live_db!r},",
             "            cutoff_iso=cutoff,",
+            f"            batch_db_path={f'{pitt_dir}/{pitt_filename}'!r},",
             "        )",
             "        print('pruned live-delta:', json.dumps(result['prune']))",
             "    except Exception as exc:",
