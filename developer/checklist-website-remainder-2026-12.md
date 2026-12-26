@@ -30,7 +30,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
       `close_matches`/`place_link` rows into core datasets are still dropped
 - [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
 - [ ] #372 live removal test (whg:1815, approved by Stephen): published state checked 26 Dec; awaiting withdrawal
-- [ ] Dataset job reports success when the download holds fewer records than the dataset (1 of 3 on whg:1815)
+- [ ] Dataset job can report success on a partial download: 1 of 3 on whg:1815 (07:35, 07:38), 3 of 3 at 07:41; cause not yet known
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
 ## Needs both
