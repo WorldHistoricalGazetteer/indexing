@@ -14,7 +14,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] #403 `namespaces_searched` derived from results on unrestricted queries (on prod 26 Dec, issue closed)
 - [x] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()` (on prod 26 Dec, issue closed)
 - [x] #277 show a container's area when it is selected (website half) (on prod 26 Dec, issue closed)
-- [x] #372 deployed to prod; live removal verified 26 Dec (issue left open: its progress list is stale and one decision box is unticked)
+- [x] #372 closed 26 Dec: removal verified; the backlog was published 3–4 Dec (42 datasets, from the job records)
 
 ## Indexing work — owner: `xmas-reindex`
 
@@ -30,7 +30,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
       `close_matches`/`place_link` rows into core datasets are still dropped
 - [x] Search date filter reads geometry and place dates as well as name dates (deployed 26 Dec, b987604)
 - [x] #372 live removal test (whg:1815): publish, withdraw and delete all verified 26 Dec
-- [ ] Retraction leaves unattested name documents in `toponyms`; deleting them needs Stephen's yes
+- [x] Retraction deletes names nothing else attests (39febbf); the three test names deleted
 - [x] Dataset job indexed a stale download (1 of 3 on whg:1815): website cache fixed, on prod 2963753a0
 - [ ] #369 convert historical years to astronomical (must switch together with the website)
 
