@@ -1,0 +1,36 @@
+# Checklist: what was not done in the December 2026 issue plan
+
+Started 26 December 2026. Worked jointly by two sessions:
+`xmas-reindex` (this repo) and `xmas-issues` (website repo, `whg3`).
+Each session edits only its own repo. Tick a box only when the change is verified.
+Companion record: `progress-issue-plan-2026-12.md`.
+
+## Website work (`whg3`) — owner: `xmas-issues` unless said otherwise
+
+- [ ] #334 v4 reconciliation pilot (no dataset had entered the lifecycle on 16 Nov)
+- [ ] #341 publication and per-dataset indexing: website boxes and trigger tests
+- [ ] #342 legacy link migration leftovers (overlay replay unverified; unrepairable citations; `align_wdlocal`)
+- [ ] #214 `confidence` presence, and `/suggest/entity` merging two score scales
+- [ ] #403 `namespaces_searched` derived from results on unrestricted queries
+- [ ] #179 website half: admin panel reads coverage from the gateway; retire `_contributed_coverage()`
+- [ ] #277 show a container's area when it is selected (website half)
+- [ ] #372 production deploy, and tileset removal on withdrawal (not yet checked from either side)
+
+## Indexing work — owner: `xmas-reindex`
+
+- [ ] #179 gateway coverage endpoint: design, build, deploy
+- [ ] #249 mechanism 2: editorial-notation audit of names
+- [ ] Dated OSM names (`name:-2007` and similar) need timespans
+- [ ] China/Vietnam outline gap in the `un` boundaries
+- [ ] #369 convert historical years to astronomical (must switch together with the website)
+
+## Needs both
+
+- [ ] #288 `source_year` (needs a website registry field first)
+- [ ] #305 breaking switch
+- [ ] #369 website side of the year convention
+
+## Not in scope here
+
+Rollback files on `/ix1` (rollback set 94 GB, tile backup 4.9 GB, tile build 16 GB):
+kept for now; deleting them needs Stephen's yes.
