@@ -37,6 +37,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 - [x] #369 historical sources (wd, pl, tgn, tm) converted to astronomical years: live since the 25 Dec rebuild (checked 26 Dec)
 - [x] #369 numbering established: CHGIS and Cliopatria historical; contributed data historical wherever testable; OSM has no stated convention (21 records)
 - [x] #369 `chgis` and `clio` converted to astronomical years with the website (26 Dec, live)
+- [x] #369 contributed data converted to astronomical years, website database, live index and tiles; delimited uploads now stored as ISO (26 Dec, live)
 - [ ] At the next full rebuild: `chgis` and `clio` must be re-extracted; only their `final/` staged files were converted
 
 ## Needs both
