@@ -44,7 +44,7 @@ Companion record: `progress-issue-plan-2026-12.md`.
 
 - [x] #288 `source_year` live on prod 26 Dec (kain_par 1851, un 2025, nl 2026); the documentation table can now show it
 - [x] #305 identifiers are URIs in the live `places` index (26 Dec); API docs updated
-- [ ] #305 remainder: `types.label` still names the vocabulary; categories with no vocabulary keep their old identifier
+- [x] #305 remainder (27 Dec): `types.label` is readable; categories with no vocabulary have no identifier
 - [x] #369 website side on prod 26 Dec (`xmas-issues`); search edges verified
 
 ## Not in scope here
