@@ -1532,10 +1532,8 @@ def build_places_filter(
             ``exclude_namespaces`` for any overlap.  A ``whg:<dataset_id>``
             entry scopes to one contributed dataset (``places_scope_filter``).
         fclasses: GeoNames feature-class letters (e.g. ``["P", "A"]``).
-            Translates to a nested ``types.label`` terms filter — GeoNames
-            stores the feature class in the ``label`` field of its type entry.
-            Case-insensitive: the values are lowercased to match the analysed
-            ``text`` field (see the clause below; place#267).
+            Matches the class letter in the GeoNames URI in ``types.uri``, or
+            the AAT types that stand for that class. Case-insensitive.
         types: AAT type identifiers (e.g. ``["aat:300008347"]``) or
             source-vocabulary identifiers.  Translates to a nested
             ``types.identifier`` terms filter; URIs match ``types.uri``
@@ -1581,9 +1579,7 @@ def build_places_filter(
     # The GeoNames URI carries the class letter — ``#P.PPL``, or ``#P`` for a
     # record with no feature code; FCLASS_AAT covers every AAT-typed source.
     if fclasses:
-        # The label clause serves records not yet restated (place#305).
-        by_uri = [{"nested": {"path": "types", "query": {"terms": {
-            "types.label": [f.lower() for f in fclasses]}}}}]
+        by_uri = []
         for f in fclasses:
             letter = f.upper()
             by_uri += [
